@@ -1268,6 +1268,14 @@
         renderEpisodes();
       });
 
+      const dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'ep-mini-btn';
+      dlBtn.title = 'Λήψη επεισοδίου (MP3)';
+      dlBtn.setAttribute('aria-label', `Λήψη ${ep.title}`);
+      dlBtn.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+      dlBtn.addEventListener('click', () => downloadEpisode(ep, dlBtn));
+
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
       playBtn.className = 'play-btn';
@@ -1284,7 +1292,7 @@
         }
       });
 
-      actions.append(favBtn, doneBtn, playBtn);
+      actions.append(favBtn, doneBtn, dlBtn, playBtn);
       main.append(info, actions);
       card.appendChild(main);
 
@@ -1308,6 +1316,72 @@
     });
 
     listEl.appendChild(frag);
+  }
+
+  // Episode MP3 download (direct -> Worker proxy -> fallback open in tab)
+  function safeFilename(title, audioUrl) {
+    const clean = (title || 'episode')
+      .replace(/[\\/:*?"<>|]+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 90) || 'episode';
+    const m = (audioUrl || '').split('?')[0].match(/\.(mp3|m4a|ogg|wav|aac)$/i);
+    const ext = m ? m[0].toLowerCase() : '.mp3';
+    return clean + ext;
+  }
+
+  async function downloadEpisode(ep, btn) {
+    if (!ep?.audioUrl) return;
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+    }
+    setStatus(`Λήψη: ${ep.title}...`);
+
+    const filename = safeFilename(ep.title, ep.audioUrl);
+    const proxy = getCustomProxy();
+    const urls = [ep.audioUrl];
+    if (proxy) {
+      const sep = proxy.includes('?') ? '&' : '?';
+      urls.push(`${proxy}${sep}url=${encodeURIComponent(ep.audioUrl)}`);
+    }
+
+    let ok = false;
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) continue;
+        const blob = await res.blob();
+        if (!blob || blob.size < 1024) continue;
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+        ok = true;
+        break;
+      } catch {}
+    }
+
+    if (!ok) {
+      window.open(ep.audioUrl, '_blank', 'noopener');
+      setStatus(`Άνοιγμα αρχείου ήχου για αποθήκευση: ${ep.title}`);
+    } else {
+      setStatus(`Ολοκληρώθηκε η λήψη: ${filename} ✓`);
+      setTimeout(() => {
+        if ($('statusText').textContent.includes(filename)) setStatus('');
+      }, 4000);
+    }
+
+    if (btn) {
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.innerHTML = origHtml;
+    }
   }
 
   // Audio playback & Media Session
