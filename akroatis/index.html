@@ -635,9 +635,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         Εγκατάσταση
       </button>
-      <button type="button" class="btn sm" id="backupBtn" title="Εισαγωγή / Εξαγωγή OPML & Backup">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        OPML / Backup
+      <button type="button" class="btn sm" id="backupBtn" title="Ρυθμίσεις, Proxy, OPML &amp; Backup">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Ρυθμίσεις
       </button>
       <button type="button" class="btn icon-only" id="themeBtn" title="Αλλαγή θέματος" aria-label="Αλλαγή θέματος">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
@@ -741,13 +741,22 @@
   <audio id="audioPlayer" preload="metadata"></audio>
 </div>
 
-<!-- Backup / OPML Dialog -->
+<!-- Settings / Backup / OPML Dialog -->
 <dialog id="backupDialog">
   <div class="modal-head">
-    <h3 class="modal-title">Βιβλιοθήκη, OPML &amp; Backup</h3>
+    <h3 class="modal-title">Ρυθμίσεις, Proxy &amp; Backup</h3>
     <button type="button" class="btn sm" id="closeBackupBtn">×</button>
   </div>
   <div class="modal-body">
+    <div class="sec-box">
+      <strong style="font-size:0.88rem">Ιδιωτικός CORS Proxy (Cloudflare Worker)</strong>
+      <span class="sec-note">Για feeds χωρίς CORS (π.χ. Lifo, ιδιωτικά feeds επί πληρωμή). Δικό σου Worker URL, π.χ. <code>https://ichothiki-proxy.xxx.workers.dev</code></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input class="input plain" id="proxyUrlInput" type="text" inputmode="url" placeholder="https://....workers.dev" style="flex:1;min-width:180px">
+        <button type="button" class="btn primary sm" id="saveProxyBtn">Αποθήκευση</button>
+      </div>
+      <span class="sec-note" id="proxyMsg"></span>
+    </div>
     <div class="sec-box">
       <strong style="font-size:0.88rem">Εξαγωγή</strong>
       <span class="sec-note">Κατέβασε τις συνδρομές σου σε OPML (συμβατό με όλες τις εφαρμογές podcast) ή πλήρες JSON backup (συνδρομές + πρόοδος + αγαπημένα).</span>
@@ -788,6 +797,7 @@
   const FAVS_KEY   = 'akroatis_favs_v1';
   const LAST_KEY   = 'akroatis_last_v1';
   const THEME_KEY  = 'akroatis_theme_v1';
+  const PROXY_KEY  = 'akroatis_proxy_v1';
   const UNLOCK_KEY = 'akroatis_unlocked_v1';
   const MASTER_PIN_HASH = '93624134248532a17fc8df90cf88be4dfa2f6c3b7e1bc25a80bdc0ce4cabdce2';
 
@@ -908,36 +918,51 @@
     }
   }
 
+  function getCustomProxy() {
+    return (localStorage.getItem(PROXY_KEY) || '').trim().replace(/\/+$/, '');
+  }
+
   // Multi-fallback CORS RSS fetcher (έλεγχος ότι η απάντηση είναι όντως XML/RSS, όχι HTML error page)
   async function fetchFeedText(url) {
+    const customProxy = getCustomProxy();
     const attempts = [
       async () => {
         const res = await fetchWithTimeout(url, 8000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.text();
-      },
+      }
+    ];
+    if (customProxy) {
+      attempts.push(async () => {
+        const sep = customProxy.includes('?') ? '&' : '?';
+        const res = await fetchWithTimeout(`${customProxy}${sep}url=${encodeURIComponent(url)}`, 15000);
+        if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+        return await res.text();
+      });
+    }
+    attempts.push(
       async () => {
-        const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, 12000);
+        const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, 10000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.text();
       },
       async () => {
-        const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, 12000);
+        const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, 10000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         return data?.contents || '';
       },
       async () => {
-        const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, 12000);
+        const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, 10000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.text();
       },
       async () => {
-        const res = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(url)}`, 12000);
+        const res = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(url)}`, 10000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.text();
       }
-    ];
+    );
     let lastErr = null;
     for (const run of attempts) {
       try {
@@ -947,6 +972,9 @@
       } catch (err) {
         lastErr = err;
       }
+    }
+    if (!customProxy) {
+      throw new Error('Ο server του feed δεν επιτρέπει CORS. Βάλε τον δικό σου Cloudflare Worker στις «Ρυθμίσεις».');
     }
     throw lastErr || new Error('Αποτυχία φόρτωσης του RSS feed.');
   }
@@ -1471,9 +1499,26 @@
     applyTheme(document.body.classList.contains('light') ? 'dark' : 'light');
   });
 
-  // Backup / OPML Modal
-  $('backupBtn').addEventListener('click', () => { $('backupMsg').textContent = ''; $('backupDialog').showModal(); });
+  // Settings / Backup / OPML Modal
+  $('backupBtn').addEventListener('click', () => {
+    $('backupMsg').textContent = '';
+    $('proxyMsg').textContent = '';
+    $('proxyUrlInput').value = getCustomProxy();
+    $('backupDialog').showModal();
+  });
   $('closeBackupBtn').addEventListener('click', () => $('backupDialog').close());
+  $('saveProxyBtn').addEventListener('click', () => {
+    let val = $('proxyUrlInput').value.trim().replace(/\/+$/, '');
+    if (val && !/^https?:\/\//i.test(val)) val = 'https://' + val;
+    if (val) {
+      localStorage.setItem(PROXY_KEY, val);
+      $('proxyUrlInput').value = val;
+      $('proxyMsg').textContent = 'Αποθηκεύτηκε ο ιδιωτικός CORS Proxy ✓';
+    } else {
+      localStorage.removeItem(PROXY_KEY);
+      $('proxyMsg').textContent = 'Ο ιδιωτικός proxy αφαιρέθηκε.';
+    }
+  });
 
   function downloadFile(filename, content, mime) {
     const blob = new Blob([content], { type: mime });
@@ -1504,8 +1549,8 @@
   });
 
   $('exportJsonBtn').addEventListener('click', () => {
-    const payload = { version: 1, exportedAt: new Date().toISOString(), subs, progress, favs };
-    downloadFile(`akroatis-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), 'application/json');
+    const payload = { version: 1, exportedAt: new Date().toISOString(), proxy: getCustomProxy(), subs, progress, favs };
+    downloadFile(`ichothiki-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), 'application/json');
     $('backupMsg').textContent = 'Το πλήρες backup JSON κατέβηκε.';
   });
 
@@ -1516,6 +1561,10 @@
       const text = await file.text();
       if (file.name.toLowerCase().endsWith('.json')) {
         const data = JSON.parse(text);
+        if (typeof data.proxy === 'string' && data.proxy.trim()) {
+          localStorage.setItem(PROXY_KEY, data.proxy.trim());
+          $('proxyUrlInput').value = data.proxy.trim();
+        }
         if (Array.isArray(data.subs)) subs = data.subs;
         if (data.progress && typeof data.progress === 'object') progress = { ...progress, ...data.progress };
         if (data.favs && typeof data.favs === 'object') favs = { ...favs, ...data.favs };
