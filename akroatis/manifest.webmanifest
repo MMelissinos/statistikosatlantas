@@ -1,8 +1,8 @@
 {
   "id": "/akroatis/",
-  "name": "Ακροατής της Γλαύκας · RSS Podcast Player",
-  "short_name": "Ακροατής",
-  "description": "Ιδιωτικός RSS Podcast Player του Στατιστικού Άτλαντα. Συνδρομές, πρόοδος ακρόασης και έλεγχος από οθόνη κλειδώματος.",
+  "name": "Ηχοθήκη · RSS Podcast Player",
+  "short_name": "Ηχοθήκη",
+  "description": "Ιδιωτική Ηχοθήκη podcasts (RSS). Συνδρομές, πρόοδος ακρόασης και έλεγχος από οθόνη κλειδώματος.",
   "start_url": "/akroatis/",
   "scope": "/akroatis/",
   "display": "standalone",

@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#131026">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ακροατής">
+<meta name="apple-mobile-web-app-title" content="Ηχοθήκη">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png?v=1">
-<title>Ακροατής της Γλαύκας · RSS Podcast Player</title>
+<title>Ηχοθήκη · Podcast Player</title>
 <style>
   @font-face { font-family: "GFS Didot"; src: url(../xartis/fonts/GFSDidot-Regular.ttf) format("truetype"); font-display: swap; }
   @font-face { font-family: "Commissioner"; src: url(../xartis/fonts/Commissioner-GrLat.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -610,10 +610,10 @@
 <!-- PIN Lock Screen -->
 <div class="lock-screen" id="lockScreen" hidden>
   <form class="lock-card" id="unlockForm" autocomplete="off">
-    <img src="icon-192.png?v=1" alt="Ακροατής της Γλαύκας">
+    <img src="icon-192.png?v=1" alt="Ηχοθήκη">
     <div>
-      <h1>Ακροατής της Γλαύκας</h1>
-      <p>Ιδιωτικός RSS Podcast Player</p>
+      <h1>Ηχοθήκη</h1>
+      <p>Ιδιωτικό Podcast Player</p>
     </div>
     <input class="input plain" id="unlockPin" type="password" autocomplete="current-password" placeholder="Εισαγωγή κωδικού..." required>
     <button type="submit" class="btn primary" style="width:100%;padding:11px">Είσοδος</button>
@@ -624,10 +624,10 @@
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <img src="icon-192.png?v=1" alt="Ακροατής της Γλαύκας">
+      <img src="icon-192.png?v=1" alt="Ηχοθήκη">
       <div>
-        <div class="brand-title">Ακροατής της Γλαύκας</div>
-        <div class="brand-sub">Ιδιωτικός RSS Podcast Player · v5</div>
+        <div class="brand-title">Ηχοθήκη</div>
+        <div class="brand-sub">Στατιστικός Άτλαντας · Podcast Player</div>
       </div>
     </div>
     <div class="top-actions">
@@ -1322,8 +1322,8 @@
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: ep.title,
-        artist: ep.podcastTitle || 'Ακροατής της Γλαύκας',
-        album: 'Ακροατής της Γλαύκας',
+        artist: ep.podcastTitle || 'Ηχοθήκη',
+        album: 'Ηχοθήκη',
         artwork: [{ src: ep.image || 'icon-512.png?v=1', sizes: '512x512', type: 'image/png' }]
       });
       navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
@@ -1492,7 +1492,7 @@
     const lines = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<opml version="2.0">',
-      '  <head><title>Ακροατής της Γλαύκας — Συνδρομές</title></head>',
+      '  <head><title>Ηχοθήκη — Συνδρομές Podcasts</title></head>',
       '  <body>'
     ];
     subs.forEach((s) => {
