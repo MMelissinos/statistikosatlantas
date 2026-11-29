@@ -1,0 +1,33 @@
+{
+  "id": "/glafka/",
+  "name": "Γλαύκα — Στατιστικός Άτλαντας",
+  "short_name": "Γλαύκα",
+  "description": "Ενιαία εφαρμογή της Γλαύκας: Αναγνώστης, Ηχοθήκη, Νυχτερινή Γλαύκα, Ραντάρ, Πινακοθήκη και Στατιστικός Χάρτης.",
+  "start_url": "/glafka/",
+  "scope": "/glafka/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1628",
+  "theme_color": "#0B1628",
+  "lang": "el",
+  "icons": [
+    {
+      "src": "icon-192.png?v=root1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png?v=root1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png?v=root1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
