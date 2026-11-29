@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glafka-shell-v6';
+const CACHE_NAME = 'glafka-shell-v7';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !url.pathname.startsWith('/glafka/')) return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
