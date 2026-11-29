@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glauka-skaki-v4';
+const CACHE_NAME = 'glauka-skaki-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -41,6 +41,21 @@ self.addEventListener('fetch', (event) => {
           return resp;
         })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('.png')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-cache' })
+        .then((resp) => {
+          if (resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(event.request))
     );
     return;
   }
