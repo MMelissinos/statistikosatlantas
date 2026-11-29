@@ -178,11 +178,11 @@
     .bottom-nav {
       flex: 0 0 auto;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       align-items: stretch;
       background: var(--bar);
       border-top: 1px solid var(--bar-border);
-      padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+      padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
       z-index: 20;
       user-select: none;
     }
@@ -217,7 +217,7 @@
     }
 
     .nav-btn span {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 600;
       line-height: 1.1;
       white-space: nowrap;
@@ -297,6 +297,10 @@
     <main id="viewport" aria-label="Ενεργή εφαρμογή"></main>
 
     <nav class="bottom-nav" id="bottomNav" aria-label="Εφαρμογές Γλαύκας">
+      <button class="nav-btn" data-app="eidiseis" title="Ειδήσεις (RSS)">
+        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="6" x2="18" y2="6"/><line x1="10" y1="10" x2="18" y2="10"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        <span>Ειδήσεις</span>
+      </button>
       <button class="nav-btn" data-app="anagnostis" title="Αναγνώστης άρθρων">
         <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>Άρθρα</span>
@@ -332,6 +336,7 @@
     const LAST_TAB_KEY = 'glafka_last_tab_v1';
 
     const APPS = {
+      eidiseis:    { url: '/eidiseis/',    title: 'Ειδήσεις — Γλαύκα' },
       anagnostis:  { url: '/anagnostis/',  title: 'Αναγνώστης — Γλαύκα' },
       akroatis:    { url: '/akroatis/',    title: 'Ηχοθήκη — Γλαύκα' },
       nyxta:       { url: '/nyxta/',       title: 'Νυχτερινή Γλαύκα' },

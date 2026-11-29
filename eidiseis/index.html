@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="el" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0B1628">
+  <title>Ειδήσεις — Γλαύκα</title>
+  <style>
+    :root {
+      --bg: #0B1628;
+      --card: #102038;
+      --surface: #152946;
+      --surface-hover: #1B3357;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #E8EEF7;
+      --muted: #8FA3BF;
+      --accent: #F2B450;
+      --accent-soft: rgba(242, 180, 80, 0.14);
+      --blue: #40A9FF;
+      --blue-soft: rgba(64, 169, 255, 0.14);
+      --danger: #FF6B6B;
+      --danger-soft: rgba(255, 107, 107, 0.14);
+      --success: #3DDC97;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --reader-font-size: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --surface: #ECE8DF;
+      --surface-hover: #E2DDD1;
+      --border: rgba(20, 33, 51, 0.10);
+      --border-strong: rgba(20, 33, 51, 0.20);
+      --text: #142133;
+      --muted: #5A6B82;
+      --accent: #C78214;
+      --accent-soft: rgba(199, 130, 20, 0.12);
+      --blue: #0F6CBD;
+      --blue-soft: rgba(15, 108, 189, 0.10);
+      --danger: #C93B3B;
+      --danger-soft: rgba(201, 59, 59, 0.10);
+      --success: #1E8E5A;
+      --shadow: 0 8px 24px rgba(20, 33, 51, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .svg-icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .lock-screen {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-screen.visible { display: flex; }
+
+    .lock-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .lock-card h1 { margin: 14px 0 8px; font-size: 1.2rem; }
+    .lock-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 14px 48px;
+    }
+    .app-shell.hidden { display: none; }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 14px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand img {
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface); border-color: var(--border-strong); }
+    .icon-btn.primary {
+      background: var(--accent-soft);
+      border-color: rgba(242, 180, 80, 0.35);
+      color: var(--accent);
+    }
+    .icon-btn.spinning .svg-icon { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .search-source-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .search-wrap { position: relative; flex: 1 1 220px; min-width: 0; }
+    .search-wrap .svg-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .search-input {
+      width: 100%; height: 40px; padding: 0 34px 0 38px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--card); font-size: 0.92rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .clear-search {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; border: none; background: transparent;
+      color: var(--muted); cursor: pointer; display: none;
+      align-items: center; justify-content: center; border-radius: 6px;
+    }
+    .clear-search.visible { display: inline-flex; }
+
+    .source-select {
+      flex: 0 1 210px; min-width: 150px; height: 40px; padding: 0 12px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--card); font-size: 0.9rem; outline: none; cursor: pointer;
+    }
+
+    .category-pills {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+    }
+    .category-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease;
+    }
+    .pill:hover { background: var(--surface); color: var(--text); }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); font-weight: 600; }
+    .tab-count { padding: 1px 6px; border-radius: 999px; background: var(--surface); font-size: 0.76rem; color: var(--text); }
+
+    .mark-all-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-size: 0.84rem; cursor: pointer;
+    }
+    .mark-all-btn:hover { color: var(--text); background: var(--surface); }
+
+    .fetch-banner {
+      display: none; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; margin-bottom: 14px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 107, 107, 0.35); background: var(--danger-soft);
+      font-size: 0.85rem; color: var(--text);
+    }
+    .fetch-banner.visible { display: flex; }
+    .fetch-banner-text { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .fetch-banner-text .svg-icon { color: var(--danger); margin-top: 2px; }
+    .fetch-banner-close { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 2px; }
+
+    .meta-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; font-size: 0.8rem; color: var(--muted);
+    }
+
+    .news-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1040px) { .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .news-card {
+      display: flex; flex-direction: column; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+      cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .news-card:hover { border-color: var(--border-strong); background: var(--surface); transform: translateY(-1px); }
+    .news-card.is-read { opacity: 0.72; }
+
+    .card-thumb { width: 100%; aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .card-body { display: flex; flex-direction: column; gap: 8px; padding: 14px; flex: 1; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+    .card-source-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .news-card.is-read .unread-dot { display: none; }
+    .card-source { font-weight: 600; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-date { white-space: nowrap; flex-shrink: 0; }
+    .card-title { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.35; color: var(--text); }
+    .card-summary {
+      margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.48;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-footer { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cat-tag {
+      font-size: 0.74rem; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .card-actions { display: flex; align-items: center; gap: 4px; }
+    .mini-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .mini-btn.fav-active { color: var(--accent); }
+    .mini-btn.fav-active .svg-icon { fill: var(--accent); }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted);
+    }
+    .empty-state h2 { margin: 12px 0 6px; font-size: 1.05rem; color: var(--text); }
+    .empty-state p { margin: 0; font-size: 0.9rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(5, 10, 20, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: var(--radius);
+      box-shadow: var(--shadow); width: 100%; max-width: 760px; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
+    }
+    .modal-title { margin: 0; font-size: 1rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .modal-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .modal-body { padding: 18px 16px 22px; overflow-y: auto; flex: 1; }
+
+    .reader-hero {
+      width: 100%; max-height: 320px; object-fit: cover;
+      border-radius: var(--radius-sm); margin-bottom: 14px; background: var(--surface);
+    }
+    .reader-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;
+    }
+    .reader-meta strong { color: var(--accent); }
+    .reader-article-title { margin: 0 0 14px; font-size: 1.32rem; line-height: 1.3; }
+    .reader-content { font-size: var(--reader-font-size); line-height: 1.68; color: var(--text); word-break: break-word; }
+    .reader-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; }
+    .reader-content p { margin: 0 0 12px; }
+    .reader-content blockquote {
+      margin: 12px 0; padding: 8px 14px; border-left: 3px solid var(--accent);
+      background: var(--surface); border-radius: 0 8px 8px 0;
+    }
+
+    .modal-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 13px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+      font-size: 0.86rem; font-weight: 500; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-hover); text-decoration: none; }
+    .btn.accent { background: var(--accent); border-color: var(--accent); color: #0B1628; font-weight: 650; }
+    .btn.blue { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .btn.danger { background: var(--danger-soft); border-color: rgba(255, 107, 107, 0.35); color: var(--danger); }
+
+    .section-block { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .section-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .section-block h3 { margin: 0 0 10px; font-size: 0.96rem; color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 560px) { .form-grid.add-feed-grid { grid-template-columns: 1.2fr 1.6fr 1fr auto; } }
+    .field-input, .field-select {
+      height: 38px; padding: 0 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); font-size: 0.88rem; outline: none; width: 100%;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--blue); }
+    .helper-text { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+    .feed-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .feed-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface);
+    }
+    .feed-item-info { min-width: 0; flex: 1; }
+    .feed-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .feed-item-name { font-weight: 600; font-size: 0.9rem; }
+    .feed-item-url { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .feed-status-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: var(--danger-soft); color: var(--danger); }
+    .feed-status-badge.ok { background: rgba(61, 220, 151, 0.14); color: var(--success); }
+    .feed-item-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: var(--bg); border: 1px solid var(--border-strong);
+      border-radius: 999px; cursor: pointer; transition: 0.2s;
+    }
+    .slider::before {
+      content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px;
+      background: var(--muted); border-radius: 50%; transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--blue-soft); border-color: var(--blue); }
+    .switch input:checked + .slider::before { transform: translateX(18px); background: var(--blue); }
+
+    .backup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .font-ctrl { display: inline-flex; align-items: center; gap: 4px; }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <img src="icon-art-192.png?v=art1" alt="Ειδήσεις" width="64" height="64" style="border-radius:50%">
+      <h1>Ειδήσεις — Γλαύκα</h1>
+      <p>Άνοιξε την εφαρμογή μέσα από τη <strong>Γλαύκα</strong> για πρόσβαση στις ειδήσεις σου.</p>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell">
+    <header class="app-header">
+      <div class="header-row">
+        <div class="brand">
+          <img src="icon-art-192.png?v=art1" alt="Ειδήσεις" width="38" height="38">
+          <h1 class="brand-title">Ειδήσεις</h1>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="icon-btn" type="button" title="Ανανέωση ροών" aria-label="Ανανέωση ροών">
+            <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <button id="sourcesBtn" class="icon-btn primary" type="button" title="Πηγές &amp; Ρυθμίσεις" aria-label="Πηγές και Ρυθμίσεις">
+            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button id="themeBtn" class="icon-btn" type="button" title="Αλλαγή θέματος" aria-label="Αλλαγή θέματος">
+            <svg id="themeIcon" class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Φίλτρα ειδήσεων">
+      <div class="search-source-row">
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Αναζήτηση σε τίτλους, περιλήψεις, πηγές..." autocomplete="off">
+          <button id="clearSearchBtn" class="clear-search" type="button" aria-label="Καθαρισμός αναζήτησης">
+            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <select id="sourceSelect" class="source-select" aria-label="Φίλτρο πηγής">
+          <option value="all">Όλες οι πηγές</option>
+        </select>
+      </div>
+
+      <div id="categoryPills" class="category-pills" role="tablist" aria-label="Κατηγορίες"></div>
+
+      <div class="status-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="all" type="button">Όλες <span id="countAll" class="tab-count">0</span></button>
+          <button class="tab-btn" data-tab="unread" type="button">Αδιάβαστες <span id="countUnread" class="tab-count">0</span></button>
+          <button class="tab-btn" data-tab="fav" type="button">Αγαπημένα <span id="countFav" class="tab-count">0</span></button>
+        </div>
+        <button id="markAllReadBtn" class="mark-all-btn" type="button">
+          <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Όλες διαβασμένες
+        </button>
+      </div>
+    </section>
+
+    <div id="fetchBanner" class="fetch-banner" role="alert">
+      <div class="fetch-banner-text">
+        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="fetchBannerMsg"></span>
+      </div>
+      <button id="fetchBannerClose" class="fetch-banner-close" type="button" aria-label="Κλείσιμο ειδοποίησης">
+        <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="meta-strip">
+      <span id="metaSummary">Φόρτωση...</span>
+      <span id="metaUpdated"></span>
+    </div>
+
+    <main id="newsContainer"></main>
+  </div>
+
+  <!-- Reader Modal -->
+  <div id="readerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="readerModalTitle" class="modal-title">Ανάγνωση</h2>
+        <div class="modal-header-actions">
+          <div class="font-ctrl">
+            <button id="fontMinusBtn" class="icon-btn" type="button" title="Μικρότερα γράμματα">A-</button>
+            <button id="fontPlusBtn" class="icon-btn" type="button" title="Μεγαλύτερα γράμματα">A+</button>
+          </div>
+          <button id="readerCloseBtn" class="icon-btn" type="button" aria-label="Κλείσιμο">
+            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="readerBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="readerFavBtn" class="btn" type="button">Αγαπημένο</button>
+          <button id="readerUnreadBtn" class="btn" type="button">Μη αναγνωσμένο</button>
+        </div>
+        <a id="readerOpenLink" class="btn accent" href="#" target="_blank" rel="noopener noreferrer">
+          Άνοιγμα πλήρους άρθρου
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sources & Settings Modal -->
+  <div id="sourcesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sourcesModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="sourcesModalTitle" class="modal-title">Πηγές &amp; Ρυθμίσεις</h2>
+        <button id="sourcesCloseBtn" class="icon-btn" type="button" aria-label="Κλείσιμο">
+          <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="section-block">
+          <h3>Προσθήκη νέας πηγής RSS / Atom</h3>
+          <form id="addFeedForm" class="form-grid add-feed-grid">
+            <input id="newFeedName" class="field-input" type="text" placeholder="Όνομα πηγής" required>
+            <input id="newFeedUrl" class="field-input" type="url" placeholder="https://example.com/feed/" required>
+            <select id="newFeedCat" class="field-select">
+              <option value="Ελλάδα">Ελλάδα</option>
+              <option value="Οικονομία">Οικονομία</option>
+              <option value="Κόσμος">Κόσμος</option>
+              <option value="Τεχνολογία">Τεχνολογία</option>
+              <option value="Δεδομένα">Δεδομένα</option>
+            </select>
+            <button class="btn accent" type="submit">Προσθήκη</button>
+          </form>
+        </div>
+
+        <div class="section-block">
+          <h3>Ενεργές &amp; ανενεργές πηγές</h3>
+          <div id="feedList" class="feed-list"></div>
+        </div>
+
+        <div class="section-block">
+          <h3>CORS Proxy</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="proxyInput" class="field-input" style="flex:1;min-width:220px" type="url" placeholder="https://ichothiki-proxy.statistikosatlantas.workers.dev/?url=">
+            <button id="saveProxyBtn" class="btn blue" type="button">Αποθήκευση</button>
+          </div>
+          <p class="helper-text">Προεπιλογή: ο ιδιωτικός Cloudflare Worker proxy της Γλαύκας. Άφησέ το κενό για απευθείας κλήσεις.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Εισαγωγή &amp; Εξαγωγή (OPML / JSON)</h3>
+          <div class="backup-row">
+            <button id="exportOpmlBtn" class="btn" type="button">Εξαγωγή OPML</button>
+            <button id="exportJsonBtn" class="btn" type="button">Εξαγωγή JSON</button>
+            <label class="btn blue" style="cursor:pointer">
+              Εισαγωγή OPML / JSON
+              <input id="importFileInput" type="file" accept=".opml,.xml,.json" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const GLAFKA_HASH = 'e5b3e229c08b5534e833b1873e561cee3800e29a827862d01312329d6a030d43';
+      const DEFAULT_PROXY = 'https://ichothiki-proxy.statistikosatlantas.workers.dev/?url=';
+      const CATEGORIES = ['Όλες', 'Ελλάδα', 'Οικονομία', 'Κόσμος', 'Τεχνολογία', 'Δεδομένα'];
+
+      const KEYS = {
+        feeds: 'eidiseis_feeds_v1',
+        read: 'eidiseis_read_v1',
+        fav: 'eidiseis_fav_v1',
+        cache: 'eidiseis_cache_v1',
+        proxy: 'eidiseis_proxy_v1',
+        theme: 'eidiseis_theme_v1',
+        font: 'eidiseis_font_v1',
+        updated: 'eidiseis_updated_v1'
+      };
+
+      const STARTER_FEEDS = [
+        { id: 'sa', name: 'Στατιστικός Άτλαντας', url: 'https://statistikosatlantas.com/feed/', category: 'Δεδομένα', enabled: true },
+        { id: 'naft', name: 'Ναυτεμπορική', url: 'https://www.naftemporiki.gr/feed/', category: 'Οικονομία', enabled: true },
+        { id: 'kath', name: 'Καθημερινή', url: 'https://www.kathimerini.gr/infeeds/rss/nx-rss-feed.xml', category: 'Ελλάδα', enabled: true },
+        { id: 'ot', name: 'Οικονομικός Ταχυδρόμος', url: 'https://www.ot.gr/feed/', category: 'Οικονομία', enabled: true },
+        { id: 'bbc', name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'Κόσμος', enabled: true },
+        { id: 'ars', name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'Τεχνολογία', enabled: true }
+      ];
+
+      // Gate check only when opened outside Glafka iframe
+      if (window.self === window.top) {
+        let unlocked = false;
+        try { unlocked = localStorage.getItem('glafka_unlocked_v1') === GLAFKA_HASH; } catch {}
+        if (!unlocked) {
+          document.getElementById('lockScreen').classList.add('visible');
+          document.getElementById('appShell').classList.add('hidden');
+          return;
+        }
+      }
+
+      const $ = (id) => document.getElementById(id);
+
+      const loadJSON = (k, fallback) => {
+        try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : fallback; }
+        catch { return fallback; }
+      };
+      const saveJSON = (k, val) => {
+        try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
+      };
+
+      let feeds = loadJSON(KEYS.feeds, null);
+      if (!Array.isArray(feeds) || !feeds.length) {
+        feeds = STARTER_FEEDS.map((f) => ({ ...f }));
+        saveJSON(KEYS.feeds, feeds);
+      }
+      let readSet = new Set(loadJSON(KEYS.read, []));
+      let favSet = new Set(loadJSON(KEYS.fav, []));
+      let articles = loadJSON(KEYS.cache, []);
+      let feedErrors = {};
+      let activeCategory = 'Όλες';
+      let activeSource = 'all';
+      let activeTab = 'all';
+      let searchQuery = '';
+      let currentArticleId = null;
+      let isFetching = false;
+
+      // Theme & Font Size
+      const applyTheme = (theme) => {
+        const t = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem(KEYS.theme, t); } catch {}
+        $('themeIcon').innerHTML = t === 'light'
+          ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+          : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      };
+      applyTheme(localStorage.getItem(KEYS.theme) || 'dark');
+
+      let readerFontSize = Math.min(24, Math.max(13, parseInt(localStorage.getItem(KEYS.font) || '16', 10) || 16));
+      document.documentElement.style.setProperty('--reader-font-size', readerFontSize + 'px');
+
+      const getProxy = () => {
+        const v = localStorage.getItem(KEYS.proxy);
+        return v === null ? DEFAULT_PROXY : v.trim();
+      };
+
+      const safeUrl = (u) => {
+        if (!u || typeof u !== 'string') return '';
+        try {
+          const parsed = new URL(u.trim());
+          return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
+        } catch { return ''; }
+      };
+
+      const sanitizeHtml = (html) => {
+        const doc = new DOMParser().parseFromString(html || '', 'text/html');
+        doc.querySelectorAll('script, style, iframe, object, embed, form, input, button, link, meta').forEach((el) => el.remove());
+        doc.querySelectorAll('*').forEach((el) => {
+          [...el.attributes].forEach((attr) => {
+            const name = attr.name.toLowerCase();
+            if (name.startsWith('on') || name === 'style' || name === 'srcset') {
+              el.removeAttribute(attr.name);
+            } else if (name === 'href' || name === 'src') {
+              const clean = safeUrl(attr.value);
+              if (!clean) el.removeAttribute(attr.name);
+              else el.setAttribute(attr.name, clean);
+            }
+          });
+          if (el.tagName === 'A') {
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+          }
+          if (el.tagName === 'IMG') {
+            el.setAttribute('loading', 'lazy');
+          }
+        });
+        return doc.body.innerHTML;
+      };
+
+      const stripHtml = (html) => {
+        const doc = new DOMParser().parseFromString(html || '', 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      };
+
+      const formatRelativeDate = (ts) => {
+        if (!ts || isNaN(ts)) return '';
+        const diffSec = Math.floor((Date.now() - ts) / 1000);
+        if (diffSec < 60) return 'μόλις τώρα';
+        if (diffSec < 3600) return `πριν ${Math.floor(diffSec / 60)} λεπτά`;
+        const d = new Date(ts);
+        const now = new Date();
+        const hhmm = d.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
+        if (d.toDateString() === now.toDateString()) return `Σήμερα ${hhmm}`;
+        const yest = new Date(now); yest.setDate(now.getDate() - 1);
+        if (d.toDateString() === yest.toDateString()) return `Χθες ${hhmm}`;
+        return d.toLocaleDateString('el-GR', { day: 'numeric', month: 'short' });
+      };
+
+      const extractThumb = (node, rawHtml) => {
+        const media = node.querySelector('media\\:content, content, media\\:thumbnail, thumbnail');
+        if (media) {
+          const u = safeUrl(media.getAttribute('url'));
+          if (u) return u;
+        }
+        const enc = node.querySelector('enclosure');
+        if (enc && (enc.getAttribute('type') || '').startsWith('image/')) {
+          const u = safeUrl(enc.getAttribute('url'));
+          if (u) return u;
+        }
+        if (rawHtml) {
+          const m = rawHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+          if (m) return safeUrl(m[1]);
+        }
+        return '';
+      };
+
+      const parseFeedXml = (xmlText, feed) => {
+        const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+        if (xml.querySelector('parsererror')) throw new Error('Μη έγκυρο XML');
+        const isAtom = !!xml.querySelector('feed > entry');
+        const nodes = isAtom ? [...xml.querySelectorAll('entry')] : [...xml.querySelectorAll('item')];
+        const out = [];
+
+        for (const node of nodes.slice(0, 45)) {
+          const title = stripHtml(node.querySelector('title')?.textContent || '');
+          if (!title) continue;
+
+          let link = '';
+          if (isAtom) {
+            const alt = node.querySelector('link[rel="alternate"]') || node.querySelector('link');
+            link = safeUrl(alt?.getAttribute('href') || alt?.textContent || '');
+          } else {
+            link = safeUrl(node.querySelector('link')?.textContent || '');
+          }
+          const guid = (node.querySelector('guid, id')?.textContent || link || `${feed.id}:${title}`).trim();
+          const dateStr = node.querySelector('pubDate, published, updated, dc\\:date')?.textContent || '';
+          const ts = dateStr ? Date.parse(dateStr) : 0;
+
+          const contentNode = node.querySelector('content\\:encoded, encoded, content, description, summary');
+          const descNode = node.querySelector('description, summary');
+          const rawFull = contentNode?.textContent || descNode?.textContent || '';
+          const rawSummary = descNode?.textContent || rawFull;
+          const summary = stripHtml(rawSummary).slice(0, 260);
+          const cleanHtml = sanitizeHtml(rawFull);
+          const thumb = extractThumb(node, rawFull);
+
+          out.push({
+            id: link ? link.replace(/#.*$/, '').replace(/\/$/, '') : guid,
+            title,
+            link,
+            ts: isNaN(ts) ? 0 : ts,
+            summary,
+            html: cleanHtml,
+            thumb,
+            feedId: feed.id,
+            source: feed.name,
+            category: feed.category || 'Ελλάδα'
+          });
+        }
+        return out;
+      };
+
+      const fetchSingleFeed = async (feed) => {
+        const proxy = getProxy();
+        const target = proxy ? proxy + encodeURIComponent(feed.url) : feed.url;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 12000);
+        try {
+          const res = await fetch(target, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          return parseFeedXml(text, feed);
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+
+      const refreshAllFeeds = async () => {
+        if (isFetching) return;
+        isFetching = true;
+        $('refreshBtn').classList.add('spinning');
+        $('metaSummary').textContent = 'Ανανέωση ροών...';
+        feedErrors = {};
+
+        const active = feeds.filter((f) => f.enabled);
+        const results = await Promise.allSettled(active.map((f) => fetchSingleFeed(f)));
+
+        const byId = new Map();
+        // Keep favorites even if older than current feed window
+        for (const a of articles) {
+          if (favSet.has(a.id)) byId.set(a.id, a);
+        }
+
+        const failedNames = [];
+        results.forEach((res, idx) => {
+          const f = active[idx];
+          if (res.status === 'fulfilled') {
+            for (const item of res.value) {
+              if (!byId.has(item.id)) byId.set(item.id, item);
+            }
+          } else {
+            const msg = res.reason?.name === 'AbortError' ? 'Timeout (12″)' : (res.reason?.message || 'Σφάλμα');
+            feedErrors[f.id] = msg;
+            failedNames.push(`${f.name} (${msg})`);
+          }
+        });
+
+        articles = [...byId.values()]
+          .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+          .slice(0, 260);
+
+        saveJSON(KEYS.cache, articles);
+        const nowStr = new Date().toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
+        try { localStorage.setItem(KEYS.updated, nowStr); } catch {}
+
+        if (failedNames.length) {
+          $('fetchBannerMsg').textContent = `Απέτυχε η φόρτωση: ${failedNames.join(' · ')}`;
+          $('fetchBanner').classList.add('visible');
+        } else {
+          $('fetchBanner').classList.remove('visible');
+        }
+
+        isFetching = false;
+        $('refreshBtn').classList.remove('spinning');
+        renderAll();
+      };
+
+      const getFiltered = () => {
+        const q = searchQuery.trim().toLowerCase();
+        return articles.filter((a) => {
+          if (activeCategory !== 'Όλες' && a.category !== activeCategory) return false;
+          if (activeSource !== 'all' && a.feedId !== activeSource) return false;
+          if (activeTab === 'unread' && readSet.has(a.id)) return false;
+          if (activeTab === 'fav' && !favSet.has(a.id)) return false;
+          if (q) {
+            const hay = `${a.title} ${a.summary} ${a.source}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      };
+
+      const renderCategories = () => {
+        const wrap = $('categoryPills');
+        wrap.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.onclick = () => { activeCategory = cat; renderAll(); };
+          wrap.appendChild(btn);
+        });
+      };
+
+      const renderSourceSelect = () => {
+        const sel = $('sourceSelect');
+        const prev = activeSource;
+        sel.innerHTML = '<option value="all">Όλες οι πηγές</option>';
+        feeds.filter((f) => f.enabled).forEach((f) => {
+          const opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = f.name;
+          sel.appendChild(opt);
+        });
+        sel.value = [...sel.options].some((o) => o.value === prev) ? prev : 'all';
+        activeSource = sel.value;
+      };
+
+      const renderCounts = (filteredLen) => {
+        const unreadTotal = articles.filter((a) => !readSet.has(a.id)).length;
+        const favTotal = articles.filter((a) => favSet.has(a.id)).length;
+        $('countAll').textContent = articles.length;
+        $('countUnread').textContent = unreadTotal;
+        $('countFav').textContent = favTotal;
+        $('metaSummary').textContent = `${filteredLen} ειδήσεις`;
+        const upd = localStorage.getItem(KEYS.updated);
+        $('metaUpdated').textContent = upd ? `Ενημέρωση ${upd}` : '';
+      };
+
+      const renderNews = () => {
+        const list = getFiltered();
+        renderCounts(list.length);
+        const container = $('newsContainer');
+        container.innerHTML = '';
+
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `
+            <svg class="svg-icon" style="width:36px;height:36px" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+            <h2>Δεν βρέθηκαν ειδήσεις</h2>
+            <p>Δοκίμασε άλλο φίλτρο ή πάτα ανανέωση για νέες ροές.</p>
+          `;
+          container.appendChild(empty);
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'news-grid';
+
+        list.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'news-card' + (readSet.has(item.id) ? ' is-read' : '');
+
+          if (item.thumb) {
+            const thumbDiv = document.createElement('div');
+            thumbDiv.className = 'card-thumb';
+            const img = document.createElement('img');
+            img.src = item.thumb;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.onerror = () => thumbDiv.remove();
+            thumbDiv.appendChild(img);
+            card.appendChild(thumbDiv);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'card-body';
+
+          const meta = document.createElement('div');
+          meta.className = 'card-meta';
+          const sw = document.createElement('div');
+          sw.className = 'card-source-wrap';
+          sw.innerHTML = '<span class="unread-dot"></span>';
+          const srcSpan = document.createElement('span');
+          srcSpan.className = 'card-source';
+          srcSpan.textContent = item.source;
+          sw.appendChild(srcSpan);
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'card-date';
+          dateSpan.textContent = formatRelativeDate(item.ts);
+          meta.append(sw, dateSpan);
+
+          const h3 = document.createElement('h3');
+          h3.className = 'card-title';
+          h3.textContent = item.title;
+
+          const p = document.createElement('p');
+          p.className = 'card-summary';
+          p.textContent = item.summary;
+
+          const footer = document.createElement('div');
+          footer.className = 'card-footer';
+          const tag = document.createElement('span');
+          tag.className = 'cat-tag';
+          tag.textContent = item.category;
+
+          const actions = document.createElement('div');
+          actions.className = 'card-actions';
+
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = 'mini-btn' + (favSet.has(item.id) ? ' fav-active' : '');
+          favBtn.title = 'Αγαπημένο';
+          favBtn.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+          favBtn.onclick = (e) => {
+            e.stopPropagation();
+            toggleFav(item.id);
+          };
+
+          const extLink = document.createElement('a');
+          extLink.className = 'mini-btn';
+          extLink.href = item.link || '#';
+          extLink.target = '_blank';
+          extLink.rel = 'noopener noreferrer';
+          extLink.title = 'Άνοιγμα στο σάιτ';
+          extLink.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+          extLink.onclick = (e) => {
+            e.stopPropagation();
+            markRead(item.id, true);
+          };
+
+          actions.append(favBtn, extLink);
+          footer.append(tag, actions);
+          body.append(meta, h3, p, footer);
+          card.appendChild(body);
+          card.onclick = () => openReader(item.id);
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      };
+
+      const renderAll = () => {
+        renderCategories();
+        renderSourceSelect();
+        renderNews();
+      };
+
+      const markRead = (id, state = true) => {
+        if (state) readSet.add(id);
+        else readSet.delete(id);
+        saveJSON(KEYS.read, [...readSet].slice(-1000));
+        renderNews();
+      };
+
+      const toggleFav = (id) => {
+        if (favSet.has(id)) favSet.delete(id);
+        else favSet.add(id);
+        saveJSON(KEYS.fav, [...favSet]);
+        renderNews();
+        if (currentArticleId === id) updateReaderButtons(id);
+      };
+
+      const updateReaderButtons = (id) => {
+        const isFav = favSet.has(id);
+        $('readerFavBtn').textContent = isFav ? 'Αφαίρεση από αγαπημένα' : 'Αγαπημένο';
+        $('readerFavBtn').className = isFav ? 'btn blue' : 'btn';
+      };
+
+      const openReader = (id) => {
+        const item = articles.find((a) => a.id === id);
+        if (!item) return;
+        currentArticleId = id;
+        markRead(id, true);
+
+        $('readerModalTitle').textContent = item.source;
+        const body = $('readerBody');
+        body.innerHTML = '';
+
+        if (item.thumb) {
+          const img = document.createElement('img');
+          img.className = 'reader-hero';
+          img.src = item.thumb;
+          img.alt = '';
+          img.onerror = () => img.remove();
+          body.appendChild(img);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'reader-meta';
+        const strong = document.createElement('strong');
+        strong.textContent = item.source;
+        const sep = document.createTextNode(` · ${item.category} · ${formatRelativeDate(item.ts)}`);
+        meta.append(strong, sep);
+
+        const h2 = document.createElement('h2');
+        h2.className = 'reader-article-title';
+        h2.textContent = item.title;
+
+        const content = document.createElement('div');
+        content.className = 'reader-content';
+        content.innerHTML = item.html || `<p>${item.summary}</p>`;
+
+        body.append(meta, h2, content);
+        $('readerOpenLink').href = item.link || '#';
+        updateReaderButtons(id);
+        $('readerModal').classList.add('open');
+      };
+
+      const renderFeedList = () => {
+        const wrap = $('feedList');
+        wrap.innerHTML = '';
+        feeds.forEach((f) => {
+          const row = document.createElement('div');
+          row.className = 'feed-item';
+
+          const info = document.createElement('div');
+          info.className = 'feed-item-info';
+
+          const top = document.createElement('div');
+          top.className = 'feed-item-top';
+          const name = document.createElement('span');
+          name.className = 'feed-item-name';
+          name.textContent = f.name;
+          const cat = document.createElement('span');
+          cat.className = 'cat-tag';
+          cat.textContent = f.category;
+          top.append(name, cat);
+
+          if (feedErrors[f.id]) {
+            const badge = document.createElement('span');
+            badge.className = 'feed-status-badge';
+            badge.textContent = feedErrors[f.id];
+            top.appendChild(badge);
+          }
+
+          const urlDiv = document.createElement('div');
+          urlDiv.className = 'feed-item-url';
+          urlDiv.textContent = f.url;
+          info.append(top, urlDiv);
+
+          const actions = document.createElement('div');
+          actions.className = 'feed-item-actions';
+
+          const sw = document.createElement('label');
+          sw.className = 'switch';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !!f.enabled;
+          cb.onchange = () => {
+            f.enabled = cb.checked;
+            saveJSON(KEYS.feeds, feeds);
+            renderSourceSelect();
+          };
+          const sl = document.createElement('span');
+          sl.className = 'slider';
+          sw.append(cb, sl);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'mini-btn';
+          del.title = 'Διαγραφή πηγής';
+          del.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+          del.onclick = () => {
+            feeds = feeds.filter((x) => x.id !== f.id);
+            saveJSON(KEYS.feeds, feeds);
+            renderFeedList();
+            renderSourceSelect();
+          };
+
+          actions.append(sw, del);
+          row.append(info, actions);
+          wrap.appendChild(row);
+        });
+      };
+
+      const downloadText = (filename, text, mime) => {
+        const blob = new Blob([text], { type: mime });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+
+      // Event bindings
+      $('refreshBtn').onclick = refreshAllFeeds;
+      $('themeBtn').onclick = () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      $('fetchBannerClose').onclick = () => $('fetchBanner').classList.remove('visible');
+
+      $('searchInput').oninput = (e) => {
+        searchQuery = e.target.value;
+        $('clearSearchBtn').classList.toggle('visible', !!searchQuery);
+        renderNews();
+      };
+      $('clearSearchBtn').onclick = () => {
+        searchQuery = '';
+        $('searchInput').value = '';
+        $('clearSearchBtn').classList.remove('visible');
+        renderNews();
+      };
+      $('sourceSelect').onchange = (e) => {
+        activeSource = e.target.value;
+        renderNews();
+      };
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.onclick = () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderNews();
+        };
+      });
+
+      $('markAllReadBtn').onclick = () => {
+        getFiltered().forEach((a) => readSet.add(a.id));
+        saveJSON(KEYS.read, [...readSet].slice(-1000));
+        renderNews();
+      };
+
+      // Reader modal controls
+      $('readerCloseBtn').onclick = () => $('readerModal').classList.remove('open');
+      $('readerModal').onclick = (e) => { if (e.target.id === 'readerModal') $('readerModal').classList.remove('open'); };
+      $('readerFavBtn').onclick = () => { if (currentArticleId) toggleFav(currentArticleId); };
+      $('readerUnreadBtn').onclick = () => {
+        if (!currentArticleId) return;
+        markRead(currentArticleId, false);
+        $('readerModal').classList.remove('open');
+      };
+      $('fontMinusBtn').onclick = () => {
+        readerFontSize = Math.max(13, readerFontSize - 1);
+        document.documentElement.style.setProperty('--reader-font-size', readerFontSize + 'px');
+        try { localStorage.setItem(KEYS.font, String(readerFontSize)); } catch {}
+      };
+      $('fontPlusBtn').onclick = () => {
+        readerFontSize = Math.min(24, readerFontSize + 1);
+        document.documentElement.style.setProperty('--reader-font-size', readerFontSize + 'px');
+        try { localStorage.setItem(KEYS.font, String(readerFontSize)); } catch {}
+      };
+
+      // Sources modal controls
+      $('sourcesBtn').onclick = () => {
+        $('proxyInput').value = getProxy();
+        renderFeedList();
+        $('sourcesModal').classList.add('open');
+      };
+      $('sourcesCloseBtn').onclick = () => $('sourcesModal').classList.remove('open');
+      $('sourcesModal').onclick = (e) => { if (e.target.id === 'sourcesModal') $('sourcesModal').classList.remove('open'); };
+
+      $('addFeedForm').onsubmit = (e) => {
+        e.preventDefault();
+        const name = $('newFeedName').value.trim();
+        const url = safeUrl($('newFeedUrl').value.trim());
+        const category = $('newFeedCat').value;
+        if (!name || !url) return;
+        feeds.push({ id: 'f_' + Date.now(), name, url, category, enabled: true });
+        saveJSON(KEYS.feeds, feeds);
+        $('newFeedName').value = '';
+        $('newFeedUrl').value = '';
+        renderFeedList();
+        renderSourceSelect();
+        refreshAllFeeds();
+      };
+
+      $('saveProxyBtn').onclick = () => {
+        try { localStorage.setItem(KEYS.proxy, $('proxyInput').value.trim()); } catch {}
+        $('sourcesModal').classList.remove('open');
+        refreshAllFeeds();
+      };
+
+      $('exportJsonBtn').onclick = () => {
+        downloadText('glafka-eidiseis-feeds.json', JSON.stringify(feeds, null, 2), 'application/json');
+      };
+
+      $('exportOpmlBtn').onclick = () => {
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        const outlines = feeds.map((f) =>
+          `    <outline text="${esc(f.name)}" title="${esc(f.name)}" type="rss" xmlUrl="${esc(f.url)}" category="${esc(f.category)}" />`
+        ).join('\n');
+        const opml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n  <head><title>Γλαύκα Ειδήσεις</title></head>\n  <body>\n${outlines}\n  </body>\n</opml>`;
+        downloadText('glafka-eidiseis-feeds.opml', opml, 'text/xml');
+      };
+
+      $('importFileInput').onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const text = await file.text();
+        let added = 0;
+        if (file.name.toLowerCase().endsWith('.json')) {
+          try {
+            const arr = JSON.parse(text);
+            if (Array.isArray(arr)) {
+              arr.forEach((f) => {
+                const u = safeUrl(f.url);
+                if (u && !feeds.some((x) => x.url === u)) {
+                  feeds.push({ id: 'f_' + Date.now() + '_' + added, name: f.name || u, url: u, category: f.category || 'Ελλάδα', enabled: f.enabled !== false });
+                  added++;
+                }
+              });
+            }
+          } catch {}
+        } else {
+          const xml = new DOMParser().parseFromString(text, 'text/xml');
+          xml.querySelectorAll('outline[xmlUrl]').forEach((o) => {
+            const u = safeUrl(o.getAttribute('xmlUrl'));
+            if (u && !feeds.some((x) => x.url === u)) {
+              const name = o.getAttribute('title') || o.getAttribute('text') || u;
+              const cat = o.getAttribute('category') || 'Ελλάδα';
+              feeds.push({ id: 'f_' + Date.now() + '_' + added, name, url: u, category: CATEGORIES.includes(cat) ? cat : 'Ελλάδα', enabled: true });
+              added++;
+            }
+          });
+        }
+        if (added) {
+          saveJSON(KEYS.feeds, feeds);
+          renderFeedList();
+          renderSourceSelect();
+          refreshAllFeeds();
+        }
+        e.target.value = '';
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          $('readerModal').classList.remove('open');
+          $('sourcesModal').classList.remove('open');
+        }
+      });
+
+      renderAll();
+      refreshAllFeeds();
+    })();
+  </script>
+</body>
+</html>

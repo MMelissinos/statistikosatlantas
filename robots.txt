@@ -6,5 +6,6 @@ Disallow: /pinakothiki/
 Disallow: /anagnostis/
 Disallow: /akroatis/
 Disallow: /glafka/
+Disallow: /eidiseis/
 
 Sitemap: https://tools.statistikosatlantas.com/sitemap.xml
