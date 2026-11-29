@@ -12,8 +12,8 @@
   <meta name="description" content="Σκάκι — Γλαύκα (Pro): Εγκαταστάσιμη εφαρμογή σκακιού με AI 400–2200 Elo, βιβλίο ECO, τακτικούς γρίφους και ανασκόπηση παρτίδας.">
   <title>Σκάκι — Γλαύκα (Pro)</title>
 
-  <link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="icon-192.png?v=2">
+  <link rel="icon" href="icon-n2-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icon-n2-192.png">
   <link rel="manifest" href="manifest.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1270,7 +1270,7 @@
     <!-- Compact Top Bar -->
     <header class="topbar">
       <div class="brand-group">
-        <img src="icon-192.png?v=2" alt="Λογότυπο Γλαύκα" class="brand-logo">
+        <img src="icon-n2-192.png" alt="Λογότυπο Γλαύκα" class="brand-logo">
         <div class="brand-text">
           <h1 class="brand-title">
             Σκάκι — Γλαύκα
@@ -1329,7 +1329,7 @@
             <div class="player-bar" id="top-player-bar">
               <div class="player-info">
                 <div class="player-avatar" id="top-player-avatar">
-                  <img src="icon-192.png?v=2" alt="Γλαύκα AI">
+                  <img src="icon-n2-192.png" alt="Γλαύκα AI">
                 </div>
                 <div class="player-meta">
                   <div class="player-name-row">
@@ -2778,7 +2778,7 @@
 
         const isAiSide = appState.gameMode === `ai` && side !== appState.humanColor && !puzzleMode;
         if (isAiSide) {
-          avatar.innerHTML = `<img src="icon-192.png?v=2" alt="Γλαύκα AI">`;
+          avatar.innerHTML = `<img src="icon-n2-192.png" alt="Γλαύκα AI">`;
           nameEl.textContent = `Γλαύκα AI`; eloEl.textContent = `(${appState.aiElo} Elo)`;
         } else {
           avatar.textContent = side === `w` ? `Λ` : `Μ`;

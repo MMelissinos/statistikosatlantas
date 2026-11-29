@@ -1,11 +1,11 @@
-const CACHE_NAME = 'glauka-skaki-v2';
+const CACHE_NAME = 'glauka-skaki-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png?v=1',
-  './icon-512.png?v=1',
-  './icon-maskable-512.png?v=1'
+  './icon-n2-192.png',
+  './icon-n2-512.png',
+  './icon-n2-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
