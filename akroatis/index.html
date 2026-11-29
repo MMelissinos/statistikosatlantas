@@ -539,6 +539,48 @@
     cursor: pointer;
   }
 
+  /* Expandable player (Sound Atlas style, 29/11) */
+  .mini-progress { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: rgba(255,255,255,.12); }
+  #miniProgFill { height: 100%; width: 0; background: var(--accent); }
+  .pl-handle {
+    position: absolute; left: 50%; top: 4px; transform: translateX(-50%);
+    width: 52px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2;
+    display: flex; align-items: flex-start; justify-content: center;
+  }
+  .pl-handle span { width: 34px; height: 3px; border-radius: 999px; background: rgba(255,255,255,.28); transition: background .2s, width .2s; }
+  .pl-handle:hover span { background: var(--accent); width: 42px; }
+  .pl-collapse {
+    display: none; position: absolute; right: 14px; top: 12px; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--accent);
+    font-size: 20px; line-height: 1; cursor: pointer; align-items: center; justify-content: center; z-index: 3;
+  }
+  .player-dock { cursor: pointer; transition: padding .25s ease, border-radius .25s ease; padding-top: 14px; }
+  .player-dock button, .player-dock input { cursor: pointer; }
+  /* collapsed: only art + titles + play, progress as thin line */
+  .player-dock:not(.expanded) .sec-ctrl,
+  .player-dock:not(.expanded) .scrub-row { display: none; }
+  .player-dock:not(.expanded) .player-top { flex-wrap: nowrap; }
+  .player-dock:not(.expanded) .player-controls { width: auto; }
+  .player-dock.expanded {
+    cursor: default; border-radius: 22px 22px 0 0; padding: 30px 22px max(22px, env(safe-area-inset-bottom));
+    background: rgba(14, 10, 28, .98); box-shadow: 0 -16px 48px rgba(0,0,0,.65);
+  }
+  body.light .player-dock.expanded { background: rgba(255,255,255,.99); }
+  .player-dock.expanded .mini-progress { display: none; }
+  .player-dock.expanded .pl-collapse { display: inline-flex; }
+  .player-dock.expanded .player-inner { max-width: 460px; gap: 16px; }
+  .player-dock.expanded .player-top { flex-direction: column; align-items: center; gap: 16px; }
+  .player-dock.expanded .player-track { flex-direction: column; text-align: center; gap: 14px; width: 100%; flex: none; }
+  .player-dock.expanded .player-art { width: min(190px, 48vw); height: min(190px, 48vw); border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,.55); }
+  .player-dock.expanded .player-ep { white-space: normal; font-size: 1.12rem; line-height: 1.3; }
+  .player-dock.expanded .player-pod { white-space: normal; font-size: .82rem; margin-top: 3px; }
+  .player-dock.expanded .player-controls { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .player-dock.expanded .ctrl-btn { height: 40px; padding: 0 14px; }
+  .player-dock.expanded .ctrl-btn.main-play { width: 62px; height: 62px; padding: 0; order: 0; }
+  .player-dock.expanded #back15Btn { order: -1; }
+  .player-dock.expanded .player-controls .sec-ctrl:not(#back15Btn) { order: 1; }
+  .player-dock.expanded .scrub-row { order: 5; }
+
   @media (max-width: 640px) {
     .player-top { flex-wrap: wrap; }
     .player-controls { width: 100%; justify-content: space-between; }
@@ -710,6 +752,9 @@
 
 <!-- Sticky Audio Player Dock -->
 <div class="player-dock" id="playerDock" hidden>
+  <div class="mini-progress" id="miniProg"><div id="miniProgFill"></div></div>
+  <button type="button" class="pl-handle" id="plHandle" aria-label="Επέκταση ή σύμπτυξη player" title="Πάτα για μεγαλύτερη προβολή"><span></span></button>
+  <button type="button" class="pl-collapse" id="plCollapse" aria-label="Σύμπτυξη player">⌄</button>
   <div class="player-inner">
     <div class="player-top">
       <div class="player-track">
@@ -720,13 +765,13 @@
         </div>
       </div>
       <div class="player-controls">
-        <button type="button" class="ctrl-btn" id="back15Btn" title="-15 δευτερόλεπτα">-15″</button>
+        <button type="button" class="ctrl-btn sec-ctrl" id="back15Btn" title="-15 δευτερόλεπτα">-15″</button>
         <button type="button" class="ctrl-btn main-play" id="mainPlayBtn" aria-label="Αναπαραγωγή / Παύση">
           <svg viewBox="0 0 24 24" id="mainPlayIcon"><polygon points="6,4 20,12 6,20"/></svg>
         </button>
-        <button type="button" class="ctrl-btn" id="fwd30Btn" title="+30 δευτερόλεπτα">+30″</button>
-        <button type="button" class="ctrl-btn" id="speedBtn" title="Ταχύτητα αναπαραγωγής">1×</button>
-        <button type="button" class="ctrl-btn" id="sleepBtn" title="Χρονόμετρο ύπνου">
+        <button type="button" class="ctrl-btn sec-ctrl" id="fwd30Btn" title="+30 δευτερόλεπτα">+30″</button>
+        <button type="button" class="ctrl-btn sec-ctrl" id="speedBtn" title="Ταχύτητα αναπαραγωγής">1×</button>
+        <button type="button" class="ctrl-btn sec-ctrl" id="sleepBtn" title="Χρονόμετρο ύπνου">
           <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
           <span id="sleepLbl">Ύπνος</span>
         </button>
@@ -1475,8 +1520,20 @@
     if (!isScrubbing && dur > 0) {
       $('scrubBar').value = Math.round((cur / dur) * 1000);
     }
+    $('miniProgFill').style.width = dur > 0 ? `${(cur / dur) * 100}%` : '0';
     saveCurrentProgress(false);
   });
+
+  // Expandable player (tap bar / handle to expand, ⌄ or Escape to collapse)
+  const dockEl = $('playerDock');
+  const setDockExpanded = (on) => dockEl.classList.toggle('expanded', on);
+  dockEl.addEventListener('click', (e) => {
+    if (e.target.closest('button, input, .scrub-row')) return;
+    if (!dockEl.classList.contains('expanded')) setDockExpanded(true);
+  });
+  $('plHandle').addEventListener('click', (e) => { e.stopPropagation(); setDockExpanded(!dockEl.classList.contains('expanded')); });
+  $('plCollapse').addEventListener('click', (e) => { e.stopPropagation(); setDockExpanded(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDockExpanded(false); });
 
   $('scrubBar').addEventListener('input', () => {
     isScrubbing = true;
