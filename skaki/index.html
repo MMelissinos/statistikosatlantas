@@ -1158,6 +1158,52 @@
     .coach-text { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--on-surface); }
     .coach-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .review-class-table { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; }
+    /* Κύμα 2: bots, γρίφος ημέρας, rush, επιτεύγματα */
+    .player-bar { position: relative; }
+    .bot-say {
+      position: absolute; left: 44px; top: calc(100% + 6px); z-index: 20; max-width: min(320px, 80%);
+      background: var(--surface-container-high, #1b2436); color: var(--on-surface); border: var(--hairline-strong);
+      border-radius: 3px 12px 12px 12px; padding: 6px 10px; font-size: 0.78rem; line-height: 1.35;
+      box-shadow: 0 6px 18px rgba(0,0,0,.28); opacity: 0; transform: translateY(4px); pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    #bottom-player-bar .bot-say { top: auto; bottom: calc(100% + 6px); border-radius: 12px 12px 12px 3px; }
+    .bot-say.show { opacity: 1; transform: none; }
+    .bot-avatar-emoji { font-size: 1.05rem; line-height: 1; }
+    .bot-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+    .bot-card {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; cursor: pointer;
+      background: var(--background); border: var(--hairline); border-radius: var(--rounded); color: var(--on-surface); font: inherit;
+    }
+    .bot-card:hover { border-color: var(--primary); }
+    .bot-card.active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .bot-emoji { font-size: 1.35rem; line-height: 1.1; }
+    .bot-name { font-size: 0.72rem; font-weight: 700; text-align: center; line-height: 1.15; }
+    .bot-elo { font-family: var(--font-label); font-size: 0.64rem; color: var(--on-surface-variant); }
+    .daily-card, .rush-box { display: flex; flex-direction: column; gap: 8px; }
+    .daily-head, .rush-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .daily-title { font-weight: 700; font-size: 0.9rem; }
+    .streak-pill { font-family: var(--font-label); font-weight: 700; padding: 2px 10px; border-radius: 999px; border: var(--hairline); color: var(--on-surface-variant); }
+    .streak-pill.hot { color: var(--warning); border-color: var(--warning); }
+    .daily-week { display: flex; gap: 6px; }
+    .daily-week .dot { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-family: var(--font-label); border: var(--hairline); color: var(--on-surface-variant); }
+    .daily-week .dot.on { background: var(--warning); border-color: var(--warning); color: #1a1205; font-weight: 700; }
+    .rush-timer { font-family: var(--font-label); font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rush-score-row { display: flex; align-items: center; justify-content: space-between; }
+    .rush-score { font-family: var(--font-label); font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .rush-strikes { display: flex; gap: 4px; }
+    .strike { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: var(--hairline); color: var(--on-surface-variant); font-weight: 800; }
+    .strike.on { background: var(--error); border-color: var(--error); color: #fff; }
+    .rush-trail { display: flex; flex-wrap: wrap; gap: 3px; min-height: 18px; }
+    .rush-dot { width: 18px; height: 18px; border-radius: 4px; font-size: 0.66rem; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
+    .rush-dot.ok { background: #5ea543; }
+    .rush-dot.bad { background: #d33f3f; }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+    .badge-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 8px 6px; border: var(--hairline); border-radius: var(--rounded); background: var(--background); opacity: .55; }
+    .badge-tile.got { opacity: 1; border-color: var(--primary); }
+    .badge-icon { font-size: 1.4rem; line-height: 1.2; }
+    .badge-name { font-size: 0.72rem; font-weight: 700; }
+    .badge-desc { font-size: 0.62rem; color: var(--on-surface-variant); line-height: 1.25; }
     .rc-headrow { font-family: var(--font-label); font-size: 0.66rem; text-transform: uppercase; color: var(--on-surface-variant); }
     .rc-row { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; font-size: 0.78rem; padding: 2px 0; border-bottom: var(--hairline); }
     .rc-row .rc-num { text-align: center; font-family: var(--font-label); font-variant-numeric: tabular-nums; }
@@ -1383,6 +1429,7 @@
           <div class="board-center-col">
             <!-- Top Player Bar -->
             <div class="player-bar" id="top-player-bar">
+              <span class="bot-say" id="top-bot-say" aria-live="polite"></span>
               <div class="player-info">
                 <div class="player-avatar" id="top-player-avatar">
                   <img src="icon-n3-192.png" alt="Γλαύκα AI">
@@ -1415,6 +1462,7 @@
 
             <!-- Bottom Player Bar -->
             <div class="player-bar" id="bottom-player-bar">
+              <span class="bot-say" id="bottom-bot-say" aria-live="polite"></span>
               <div class="player-info">
                 <div class="player-avatar" id="bottom-player-avatar">Λ</div>
                 <div class="player-meta">
@@ -1481,6 +1529,11 @@
               </div>
 
               <div id="ai-config-block" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                <div class="field-group">
+                  <span class="field-label">Αντίπαλος</span>
+                  <div class="bot-picker" id="bot-picker"></div>
+                  <div class="elo-tier-caption" id="bot-bio"></div>
+                </div>
                 <div class="elo-header">
                   <label class="field-label" for="elo-slider">Δύναμη Μηχανής (Elo)</label>
                   <span class="elo-badge" id="elo-display">1400 Elo</span>
@@ -1585,6 +1638,20 @@
 
           <!-- TAB 3: TACTICAL PUZZLES -->
           <div class="tab-pane" id="pane-puzzles">
+            <div class="well-box daily-card" id="daily-card"></div>
+
+            <div class="well-box" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="daily-head"><span class="daily-title">⚡ Puzzle Rush</span><span class="catalog-desc" id="rush-records"></span></div>
+              <p class="catalog-desc">Λύσε όσους γρίφους προλαβαίνεις — η δυσκολία ανεβαίνει, 3 λάθη και τέλος. Γρίφοι από τη δημόσια βάση του Lichess.</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="startRush('3min')">3 λεπτά</button>
+                <button type="button" class="btn btn-sm" onclick="startRush('survival')">Επιβίωση</button>
+                <button type="button" class="btn btn-accent-sky btn-sm" onclick="playLichessPuzzle()">Γρίφος στο επίπεδό μου</button>
+              </div>
+            </div>
+
+            <div class="well-box rush-box" id="rush-box" style="display:none;"></div>
+
             <div class="well-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
                 <div class="section-label" style="margin:0;">Αξιολόγηση Γρίφων</div>
@@ -1721,17 +1788,42 @@
           <div class="tab-pane" id="pane-stats">
             <div class="review-summary-grid">
               <div class="stat-card">
-                <span class="stat-card-label">Εκτιμώμενο Elo</span>
+                <span class="stat-card-label">Rating Παρτίδων (Glicko-2)</span>
                 <span class="stat-card-val" id="profile-elo-val">1200</span>
+                <span class="catalog-desc" id="profile-elo-rd"></span>
               </div>
               <div class="stat-card">
-                <span class="stat-card-label">Παρτίδες / Νίκες</span>
-                <span class="stat-card-val" id="profile-wdl-val">0 / 0</span>
+                <span class="stat-card-label">Rating Γρίφων</span>
+                <span class="stat-card-val" id="profile-puzzle-val">1200</span>
+                <span class="catalog-desc" id="profile-puzzle-rd"></span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card-label">Νίκες / Ισοπ. / Ήττες</span>
+                <span class="stat-card-val" id="profile-wdl-val">0 / 0 / 0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card-label">Σερί • Rush</span>
+                <span class="stat-card-val" id="profile-streak-val">🔥 0</span>
+                <span class="catalog-desc" id="profile-rush-val"></span>
               </div>
             </div>
 
+            <div class="eval-chart-box">
+              <div class="field-label" style="margin-bottom:4px;">Rating παρτίδων με την πάροδο του χρόνου</div>
+              <svg id="rating-chart-games" viewBox="0 0 360 120" style="width:100%; height:120px; display:block;" role="img" aria-label="Ιστορικό rating παρτίδων"></svg>
+            </div>
+            <div class="eval-chart-box">
+              <div class="field-label" style="margin-bottom:4px;">Rating γρίφων με την πάροδο του χρόνου</div>
+              <svg id="rating-chart-puzzles" viewBox="0 0 360 120" style="width:100%; height:120px; display:block;" role="img" aria-label="Ιστορικό rating γρίφων"></svg>
+            </div>
+
             <div>
-              <div class="section-label">Επιδόσεις ανά Επίπεδο AI (400–2200 Elo)</div>
+              <div class="section-label" style="display:flex; justify-content:space-between;"><span>Επιτεύγματα</span><span id="badges-count"></span></div>
+              <div class="badges-grid" id="badges-grid"></div>
+            </div>
+
+            <div>
+              <div class="section-label">Επιδόσεις ανά Επίπεδο AI (400–2800 Elo)</div>
               <div class="well-box" style="max-height:220px; overflow-y:auto; padding:6px;">
                 <table class="stats-table">
                   <thead>
@@ -2712,12 +2804,21 @@
     // =========================================================================
 
     const STORAGE_KEY = `glauka_skaki_state_v1`;
-    const DEFAULT_PROFILE = { userElo: 1200, puzzleElo: 1200, solvedPuzzles: [], byElo: {}, recentGames: [] };
+    const DEFAULT_PROFILE = {
+      userElo: 1200, puzzleElo: 1200, solvedPuzzles: [], byElo: {}, recentGames: [],
+      glicko: { r: 1200, rd: 350, vol: 0.06 }, puzzleGlicko: { r: 1200, rd: 350, vol: 0.06 },
+      ratingHistory: [], puzzleHistory: [],
+      daily: { last: ``, streak: 0, best: 0, solvedDates: [] },
+      rush: { best3: 0, bestSurvival: 0, runs: 0 },
+      stats: { games: 0, wins: 0, draws: 0, losses: 0, puzzles: 0, puzzleFails: 0, reviews: 0, brilliants: 0, quickMates: 0, bestWinElo: 0, acc90: 0 },
+      beatenBots: [], badges: {}, migratedV2: false
+    };
+    const freshProfile = () => JSON.parse(JSON.stringify(DEFAULT_PROFILE));
     const appState = {
       theme: `dark`, boardTheme: `glauka`, pieceStyle: `staunton`, gameMode: `ai`, aiElo: 1400,
       humanColorPref: `w`, humanColor: `w`, flipped: false, timeControl: { min: 5, inc: 0 },
       prefs: { autoQueen: false, premove: true, showEvalBar: true, showCoords: true, showLegal: true, soundEnabled: true },
-      profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE))
+      profile: freshProfile(), botId: `custom`
     };
 
     let currentState = parseFen(START_FEN), initialFen = START_FEN, gameHistory = [], viewPly = 0;
@@ -2732,7 +2833,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: appState.theme, boardTheme: appState.boardTheme, pieceStyle: appState.pieceStyle,
           gameMode: appState.gameMode, aiElo: appState.aiElo, humanColorPref: appState.humanColorPref,
-          timeControl: appState.timeControl, prefs: appState.prefs, profile: appState.profile
+          timeControl: appState.timeControl, prefs: appState.prefs, profile: appState.profile, botId: appState.botId
         }));
       } catch (err) {}
     }
@@ -2751,7 +2852,22 @@
           if (saved.humanColorPref) appState.humanColorPref = saved.humanColorPref;
           if (saved.timeControl) appState.timeControl = saved.timeControl;
           if (saved.prefs) appState.prefs = { ...appState.prefs, ...saved.prefs };
-          if (saved.profile) appState.profile = { ...DEFAULT_PROFILE, ...saved.profile };
+          if (saved.botId) appState.botId = saved.botId;
+          if (saved.profile) {
+            const base = freshProfile(), p = { ...base, ...saved.profile };
+            for (const k of [`daily`, `rush`, `stats`]) p[k] = { ...base[k], ...(saved.profile[k] || {}) };
+            // Μετάβαση στο Glicko-2: το παλιό απλό Elo γίνεται σημείο εκκίνησης με μικρότερη αβεβαιότητα αν υπάρχουν παρτίδες.
+            if (!p.migratedV2) {
+              const played = Object.values(p.byElo || {}).reduce((a, b) => a + (b.played || 0), 0);
+              p.glicko = { r: p.userElo || 1200, rd: played > 0 ? 200 : 350, vol: 0.06 };
+              p.puzzleGlicko = { r: p.puzzleElo || 1200, rd: (p.solvedPuzzles || []).length > 0 ? 200 : 350, vol: 0.06 };
+              p.stats.games = played;
+              p.stats.wins = Object.values(p.byElo || {}).reduce((a, b) => a + (b.wins || 0), 0);
+              p.stats.puzzles = (p.solvedPuzzles || []).length;
+              p.migratedV2 = true;
+            }
+            appState.profile = p;
+          }
         }
       } catch (err) {}
     }
@@ -3077,6 +3193,12 @@
       else if (mv.captured) playSound(`capture`);
       else playSound(`move`);
 
+      if (!puzzleMode && !analysisMode && nextLegal.length > 0 && currentBot()) {
+        if (!fromHuman && gaveCheck && Math.random() < 0.6) botSay(`check`);
+        else if (!fromHuman && mv.captured && (mv.captured === `q` || mv.captured === `r`)) botSay(`bigCapture`);
+        else if (fromHuman && mv.captured && (mv.captured === `q` || mv.captured === `r`)) botSay(`ouch`);
+      }
+
       if (nextLegal.length === 0) {
         if (gaveCheck) finishGame(movingSide === `w` ? `1-0` : `0-1`, `Ματ! Νίκη για ${movingSide === `w` ? `τα Λευκά` : `τα Μαύρα`}`);
         else finishGame(`1/2-1/2`, `Ισοπαλία λόγω Πατ`);
@@ -3110,16 +3232,18 @@
         const elo = appState.aiElo;
         let move = null;
         // 1200+ Elo: Stockfish με Skill Level/βάθος ανά Elo. Κάτω από 1200 μένει η Γλαύκα, που κάνει «ανθρώπινα» λάθη αρχαρίου.
+        const bot = currentBot();
         if (engineReady() && elo >= 1200) {
           move = bookMove(currentState, elo);
           if (!move) {
-            const r = await engineAnalyse(currentState, { ...sfParamsForElo(elo), kind: `ai`, useCache: false });
+            const multipv = bot && bot.style !== `balanced` ? 3 : 1;
+            const r = await engineAnalyse(currentState, { ...sfParamsForElo(elo), multipv, kind: `ai`, useCache: false });
             if (token !== gameToken) return;
             if (analysisMode || gameEnded || stateToFen(currentState) !== fenAtStart) { aiThinking = false; updateStatusBanner(currentState); return; }
-            if (r && r.best) move = uciToMove(currentState, r.best);
+            if (r && r.best) move = botPickFromLines(currentState, r, bot);
           }
         }
-        if (!move) move = findBestMove(currentState, Math.min(elo, 2200)).move;
+        if (!move) move = botStyleGlauka(currentState, findBestMove(currentState, Math.min(elo, 2200)).move, bot);
         aiThinking = false;
         if (move) {
           performMove(move, false);
@@ -3165,13 +3289,17 @@
         if (!bar || !avatar || !nameEl || !eloEl || !capEl || !clkEl) return;
 
         const isAiSide = appState.gameMode === `ai` && side !== appState.humanColor && !puzzleMode;
-        if (isAiSide) {
+        const bot = isAiSide ? currentBot() : null;
+        if (bot) {
+          avatar.innerHTML = `<span class="bot-avatar-emoji">${bot.emoji}</span>`;
+          nameEl.textContent = `${bot.name}${bot.title ? ` ${bot.title}` : ``}`; eloEl.textContent = `(${bot.elo} Elo)`;
+        } else if (isAiSide) {
           avatar.innerHTML = `<img src="icon-n3-192.png" alt="Γλαύκα AI">`;
           nameEl.textContent = `Γλαύκα AI`; eloEl.textContent = `(${appState.aiElo} Elo)`;
         } else {
           avatar.textContent = side === `w` ? `Λ` : `Μ`;
           nameEl.textContent = appState.gameMode === `2p` ? (side === `w` ? `Παίκτης Λευκών` : `Παίκτης Μαύρων`) : `Εσείς`;
-          eloEl.textContent = side === `w` ? `Λευκά` : `Μαύρα`;
+          eloEl.textContent = appState.gameMode === `ai` && !puzzleMode ? `(${Math.round(appState.profile.glicko.r)})` : side === `w` ? `Λευκά` : `Μαύρα`;
         }
 
         const isActive = !gameEnded && currentState.turn === side && viewPly === gameHistory.length;
@@ -3301,7 +3429,7 @@
     // =========================================================================
 
     function startNewGame(customFen = START_FEN, preserveMode = false) {
-      if (!preserveMode) puzzleMode = null;
+      if (!preserveMode) { puzzleMode = null; if (rush) { endRushTimer(); rush = null; renderRushBox(); } }
       const apb = document.getElementById(`active-puzzle-box`);
       if (apb && !puzzleMode) apb.style.display = `none`;
       if (aiTimeoutId) clearTimeout(aiTimeoutId);
@@ -3328,6 +3456,7 @@
 
       updateTopbarSubtitle(); renderMoveList(); renderBoard();
       if (!puzzleMode && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+      if (!puzzleMode && currentBot()) setTimeout(() => botSay(`hello`), 350);
     }
 
     function finishGame(resultCode, reasonText) {
@@ -3345,16 +3474,34 @@
         if (resultCode === `1-0`) outcome = appState.humanColor === `w` ? `win` : `loss`;
         else if (resultCode === `0-1`) outcome = appState.humanColor === `b` ? `win` : `loss`;
 
-        if (outcome === `win`) { bucket.wins++; appState.profile.userElo = Math.min(2600, appState.profile.userElo + Math.max(8, Math.round(24 + (appState.aiElo - appState.profile.userElo) * 0.04))); }
-        else if (outcome === `loss`) { bucket.losses++; appState.profile.userElo = Math.max(400, appState.profile.userElo - Math.max(6, Math.round(20 - (appState.aiElo - appState.profile.userElo) * 0.03))); }
+        const p = appState.profile, bot = currentBot();
+        if (outcome === `win`) bucket.wins++;
+        else if (outcome === `loss`) bucket.losses++;
         else bucket.draws++;
+        // Glicko-2: ο αντίπαλος (bot) θεωρείται με σταθερό rating και RD 60.
+        const before = Math.round(p.glicko.r);
+        p.glicko = glicko2Update(p.glicko, appState.aiElo, 60, outcome === `win` ? 1 : outcome === `draw` ? 0.5 : 0);
+        p.userElo = Math.round(p.glicko.r);
+        pushHistory(p.ratingHistory, p.glicko.r);
+        const diff = Math.round(p.glicko.r) - before;
+        gameResultText += ` • Rating ${before} → ${Math.round(p.glicko.r)} (${diff >= 0 ? `+` : ``}${diff})`;
+        p.stats.games++;
+        if (outcome === `win`) {
+          p.stats.wins++;
+          p.stats.bestWinElo = Math.max(p.stats.bestWinElo, appState.aiElo);
+          if (bot && !p.beatenBots.includes(bot.id)) p.beatenBots.push(bot.id);
+          if (reasonText.startsWith(`Ματ`) && gameHistory.length <= 40) p.stats.quickMates++;
+        } else if (outcome === `loss`) p.stats.losses++;
+        else p.stats.draws++;
+        botSay(outcome === `win` ? `lose` : outcome === `loss` ? `win` : `draw`);
 
-        appState.profile.recentGames.unshift({
-          date: new Date().toLocaleDateString(`el-GR`), aiElo: appState.aiElo, color: appState.humanColor,
-          result: resultCode, outcome, eco: document.getElementById(`eco-code-pill`)?.textContent || `A00`, moves: Math.ceil(gameHistory.length / 2)
+        p.recentGames.unshift({
+          date: new Date().toLocaleDateString(`el-GR`), aiElo: appState.aiElo, color: appState.humanColor, bot: bot ? `${bot.emoji} ${bot.name}` : null,
+          result: resultCode, outcome, eco: document.getElementById(`eco-code-pill`)?.textContent || `A00`, moves: Math.ceil(gameHistory.length / 2), rating: Math.round(p.glicko.r)
         });
-        appState.profile.recentGames = appState.profile.recentGames.slice(0, 15);
-        savePersistedState(); renderProfileStats();
+        p.recentGames = p.recentGames.slice(0, 15);
+        savePersistedState(); renderProfileStats(); checkBadges();
+        setTimeout(() => showToast(gameResultText), 50);
       }
       renderBoard();
     }
@@ -3495,9 +3642,11 @@
     function updateTopbarSubtitle() {
       const sub = document.getElementById(`topbar-subtitle`);
       if (!sub) return;
-      if (puzzleMode) sub.textContent = `Λειτουργία Γρίφων • ${puzzleMode.puzzle.rating} Elo`;
+      const bot = currentBot();
+      if (rush) sub.textContent = `⚡ Puzzle Rush • ${rush.mode === `3min` ? `3 λεπτά` : `Επιβίωση`}`;
+      else if (puzzleMode) sub.textContent = `${puzzleMode.daily ? `Γρίφος της Ημέρας` : `Λειτουργία Γρίφων`} • ${puzzleMode.puzzle.rating} Elo`;
       else if (appState.gameMode === `2p`) sub.textContent = `Τοπικό 2 Παικτών • ${appState.timeControl.min}+${appState.timeControl.inc}`;
-      else sub.textContent = `Κλασικό Σκάκι • vs AI (${appState.aiElo} Elo)`;
+      else sub.textContent = bot ? `Κλασικό Σκάκι • vs ${bot.emoji} ${bot.name} (${bot.elo} Elo)` : `Κλασικό Σκάκι • vs AI (${appState.aiElo} Elo)`;
     }
 
     function setGameMode(mode) {
@@ -3509,8 +3658,9 @@
       savePersistedState(); startNewGame();
     }
 
-    function setAiElo(val) {
+    function setAiElo(val, keepBot = false) {
       appState.aiElo = Number(val);
+      if (!keepBot && appState.botId !== `custom` && BOTS.find(b => b.id === appState.botId)?.elo !== appState.aiElo) { appState.botId = `custom`; renderBotPicker(); }
       const disp = document.getElementById(`elo-display`), cap = document.getElementById(`elo-tier-caption`), slider = document.getElementById(`elo-slider`);
       if (disp) disp.textContent = `${appState.aiElo} Elo`;
       if (cap) cap.textContent = ELO_TIERS[appState.aiElo] || ``;
@@ -3588,7 +3738,8 @@
 
     function renderPuzzlesList() {
       const list = document.getElementById(`puzzles-list`), eloEl = document.getElementById(`puzzle-user-elo`), countEl = document.getElementById(`puzzle-solved-count`);
-      if (eloEl) eloEl.textContent = appState.profile.puzzleElo;
+      if (eloEl) eloEl.textContent = `${Math.round(appState.profile.puzzleGlicko.r)}${appState.profile.puzzleGlicko.rd > 110 ? `?` : ``}`;
+      renderRushRecords();
       if (countEl) countEl.textContent = `${appState.profile.solvedPuzzles.length} / ${PUZZLES.length}`;
       if (!list) return;
       list.innerHTML = ``;
@@ -3601,19 +3752,40 @@
       }
     }
 
-    function loadPuzzle(pz) {
-      puzzleMode = { puzzle: pz, stepIdx: 0 };
-      startNewGame(pz.fen, true);
-      appState.flipped = currentState.turn === `b`;
+    function loadPuzzle(pz, opts = {}) {
+      if (!opts.rush && rush) { endRushTimer(); rush = null; renderRushBox(); }
+      pz = decoratePuzzle(pz);
+      const rated = !opts.rush && !attemptedPuzzles.has(pz.id) && (pz.source === `lichess` || !appState.profile.solvedPuzzles.includes(pz.id));
+      attemptedPuzzles.add(pz.id);
+      puzzleMode = { puzzle: pz, stepIdx: 0, ready: !pz.preFen, rush: Boolean(opts.rush), daily: Boolean(opts.daily), rated, failed: false };
+      startNewGame(pz.preFen || pz.fen, true);
+      const playerColor = pz.preFen ? (parseFen(pz.preFen).turn === `w` ? `b` : `w`) : currentState.turn;
+      appState.flipped = playerColor === `b`;
       const box = document.getElementById(`active-puzzle-box`);
-      if (box) box.style.display = `flex`;
-      document.getElementById(`active-puzzle-title`).textContent = `Γρίφος #${pz.id}: ${pz.title}`;
-      document.getElementById(`active-puzzle-rating`).textContent = `${pz.rating} Elo • ${pz.theme}`;
-      document.getElementById(`active-puzzle-prompt`).textContent = pz.prompt;
+      if (box) box.style.display = opts.rush ? `none` : `flex`;
+      const label = pz.source === `lichess` ? `Lichess #${pz.lid}` : `#${pz.id}`;
+      document.getElementById(`active-puzzle-title`).textContent = `${opts.daily ? `🗓️ Γρίφος της Ημέρας` : `Γρίφος ${label}`}: ${pz.title}`;
+      document.getElementById(`active-puzzle-rating`).textContent = `${pz.rating} Elo${rated ? `` : ` • εκτός rating`}`;
+      document.getElementById(`active-puzzle-prompt`).textContent = `${pz.prompt}${pz.source === `lichess` ? ` (${pz.theme})` : ``}`;
       updateTopbarSubtitle(); renderBoard();
+      if (pz.preFen) {
+        // Όπως στο Lichess: πρώτα παίζεται η τελευταία κίνηση του αντιπάλου, μετά είναι η σειρά σας.
+        setTimeout(() => {
+          if (!puzzleMode || puzzleMode.puzzle !== pz) return;
+          const pre = uciToMove(currentState, pz.preMove);
+          if (pre) {
+            const legal = generateLegalMoves(currentState), san = moveToSan(currentState, pre, legal), before = cloneState(currentState);
+            currentState = applyMove(currentState, pre);
+            gameHistory.push({ stateBefore: before, stateAfter: cloneState(currentState), move: pre, san, uci: pz.preMove, evalCp: evaluateBoard(currentState) });
+            viewPly = gameHistory.length; playSound(pre.captured ? `capture` : `move`);
+          }
+          puzzleMode.ready = true; renderMoveList(); renderBoard();
+        }, opts.rush ? 280 : 500);
+      }
     }
 
     function handlePuzzleMoveAttempt(mv) {
+      if (!puzzleMode.ready || gameEnded) { selectedSq = -1; legalForSelected = []; renderBoard(); return; }
       const pz = puzzleMode.puzzle, uci = moveToUci(mv), expected = pz.moves[puzzleMode.stepIdx];
       const nextSt = applyMove(currentState, mv), isDirectMate = inCheck(nextSt, nextSt.turn) && generateLegalMoves(nextSt).length === 0;
       if (uci === expected || isDirectMate) {
@@ -3623,8 +3795,16 @@
         viewPly = gameHistory.length; puzzleMode.stepIdx++; selectedSq = -1; legalForSelected = []; hintArrow = null;
         playSound(isDirectMate ? `check` : `move`); renderMoveList(); renderBoard();
         if (puzzleMode.stepIdx >= pz.moves.length || isDirectMate) {
-          gameEnded = true; gameResultText = `Εξαιρετικά! Ο γρίφος #${pz.id} λύθηκε!`;
-          if (!appState.profile.solvedPuzzles.includes(pz.id)) { appState.profile.solvedPuzzles.push(pz.id); appState.profile.puzzleElo += 18; savePersistedState(); }
+          if (puzzleMode.rush) { gameEnded = true; renderBoard(); rushResult(true); return; }
+          gameEnded = true; gameResultText = `Εξαιρετικά! Ο γρίφος λύθηκε!`;
+          const p = appState.profile;
+          if (pz.source !== `lichess` && !p.solvedPuzzles.includes(pz.id)) p.solvedPuzzles.push(pz.id);
+          const before = Math.round(p.puzzleGlicko.r);
+          if (puzzleMode.rated && !puzzleMode.failed) {
+            applyPuzzleResult(pz, 1);
+            gameResultText += ` Rating γρίφων: ${before} → ${Math.round(p.puzzleGlicko.r)} (+${Math.round(p.puzzleGlicko.r) - before})`;
+          } else savePersistedState();
+          if (puzzleMode.daily) markDailySolved();
           playSound(`gameover`); showToast(gameResultText); renderPuzzlesList(); renderBoard();
         } else {
           setTimeout(() => {
@@ -3640,21 +3820,40 @@
         }
       } else {
         selectedSq = -1; legalForSelected = []; renderBoard();
+        if (puzzleMode.rush) {
+          const sol = uciToMove(currentState, expected);
+          if (sol) { hintArrow = { from: sol.from, to: sol.to, kind: `green` }; renderBoardArrows(); }
+          gameEnded = true; rushResult(false); return;
+        }
+        if (puzzleMode.rated && !puzzleMode.failed) {
+          puzzleMode.failed = true;
+          const before = Math.round(appState.profile.puzzleGlicko.r);
+          applyPuzzleResult(puzzleMode.puzzle, 0);
+          showToast(`Όχι αυτή η κίνηση. Rating γρίφων: ${before} → ${Math.round(appState.profile.puzzleGlicko.r)}. Συνεχίστε για εξάσκηση.`);
+          return;
+        }
         showToast(`Όχι αυτή η κίνηση — δοκιμάστε ξανά!`);
       }
     }
 
     function puzzleHint() {
-      if (!puzzleMode || gameEnded) return;
+      if (!puzzleMode || gameEnded || puzzleMode.rush || !puzzleMode.ready) return;
+      if (puzzleMode.rated && !puzzleMode.failed) {
+        puzzleMode.failed = true;
+        applyPuzzleResult(puzzleMode.puzzle, 0);
+      }
       const expected = puzzleMode.puzzle.moves[puzzleMode.stepIdx];
       if (!expected) return;
       hintArrow = { from: nameToSq(expected.slice(0, 2)), to: nameToSq(expected.slice(2, 4)) };
       renderBoardArrows(); showToast(`Υπόδειξη: κοιτάξτε το βέλος στη σκακιέρα.`);
     }
 
-    function retryActivePuzzle() { if (puzzleMode) loadPuzzle(puzzleMode.puzzle); }
-    function nextPuzzle() { if (!puzzleMode) { loadPuzzle(PUZZLES[0]); return; } loadPuzzle(PUZZLES[(PUZZLES.findIndex(p => p.id === puzzleMode.puzzle.id) + 1) % PUZZLES.length]); }
-    function exitPuzzleMode() { puzzleMode = null; const box = document.getElementById(`active-puzzle-box`); if (box) box.style.display = `none`; startNewGame(START_FEN); }
+    function retryActivePuzzle() { if (puzzleMode && !puzzleMode.rush) loadPuzzle(puzzleMode.puzzle, { daily: puzzleMode.daily }); }
+    function nextPuzzle() {
+      if (!puzzleMode || puzzleMode.puzzle.source === `lichess` || puzzleMode.daily) { playLichessPuzzle(); return; }
+      loadPuzzle(PUZZLES[(PUZZLES.findIndex(p => p.id === puzzleMode.puzzle.id) + 1) % PUZZLES.length]);
+    }
+    function exitPuzzleMode() { if (rush) { endRushTimer(); rush = null; renderRushBox(); } puzzleMode = null; const box = document.getElementById(`active-puzzle-box`); if (box) box.style.display = `none`; startNewGame(START_FEN); }
 
     // ---- Game Review τύπου chess.com: win% απώλεια ανά κίνηση, ακρίβεια (τύπος Lichess), 11 κατηγορίες ----
     const REVIEW_CLASSES = {
@@ -3775,6 +3974,13 @@
       if (engLbl) engLbl.textContent = engineLabel;
       renderReviewClassTable();
       renderReviewChart(items); renderReviewList(items); renderMoveList(); renderBoard();
+      // Στατιστικά/επιτεύγματα: μετρούν μόνο οι κινήσεις του χρήστη (στο AI) ή και των δύο (τοπικό 2 παικτών).
+      const p = appState.profile, mine = (it) => appState.gameMode === `2p` || it.mover === appState.humanColor;
+      p.stats.reviews++;
+      p.stats.brilliants += items.filter(it => it.cls === `brilliant` && mine(it)).length;
+      const myAcc = appState.gameMode === `2p` ? Math.max(reviewData.accW, reviewData.accB) : (appState.humanColor === `w` ? reviewData.accW : reviewData.accB);
+      if (n >= 40 && myAcc >= 90) p.stats.acc90++;
+      savePersistedState(); checkBadges();
       showToast(`Η ανασκόπηση ολοκληρώθηκε! Ακρίβεια: Λευκά ${reviewData.accW.toFixed(1)}% • Μαύρα ${reviewData.accB.toFixed(1)}%`);
     }
 
@@ -4061,6 +4267,541 @@
     }
 
     // =========================================================================
+    // 11β. ΚΥΜΑ 2 — GLICKO-2, ΕΠΙΤΕΥΓΜΑΤΑ, BOTS, ΓΡΙΦΟΙ LICHESS, ΓΡΙΦΟΣ ΗΜΕΡΑΣ, PUZZLE RUSH
+    // =========================================================================
+
+    // ---- Glicko-2 (Glickman 2012), μία παρτίδα ανά περίοδο ----
+    function glicko2Update(p, oppR, oppRd, score) {
+      const q = 173.7178, tau = 0.5, eps = 1e-6;
+      const mu = (p.r - 1500) / q, phi = p.rd / q, sigma = p.vol, muj = (oppR - 1500) / q, phij = oppRd / q;
+      const g = 1 / Math.sqrt(1 + 3 * phij * phij / (Math.PI * Math.PI));
+      const E = 1 / (1 + Math.exp(-g * (mu - muj)));
+      const v = 1 / (g * g * E * (1 - E)), delta = v * g * (score - E);
+      const a = Math.log(sigma * sigma);
+      const f = (x) => { const ex = Math.exp(x); return ex * (delta * delta - phi * phi - v - ex) / (2 * Math.pow(phi * phi + v + ex, 2)) - (x - a) / (tau * tau); };
+      let A = a, B;
+      if (delta * delta > phi * phi + v) B = Math.log(delta * delta - phi * phi - v);
+      else { let k = 1; while (f(a - k * tau) < 0 && k < 50) k++; B = a - k * tau; }
+      let fA = f(A), fB = f(B), it = 0;
+      while (Math.abs(B - A) > eps && it++ < 100) {
+        const C = A + (A - B) * fA / (fB - fA), fC = f(C);
+        if (fC * fB <= 0) { A = B; fA = fB; } else fA = fA / 2;
+        B = C; fB = fC;
+      }
+      const newSigma = Math.exp(A / 2), phiStar = Math.sqrt(phi * phi + newSigma * newSigma);
+      const newPhi = 1 / Math.sqrt(1 / (phiStar * phiStar) + 1 / v), newMu = mu + newPhi * newPhi * g * (score - E);
+      return { r: Math.round((newMu * q + 1500) * 10) / 10, rd: Math.max(45, Math.min(350, newPhi * q)), vol: newSigma };
+    }
+
+    function pushHistory(arr, r) {
+      arr.push({ t: Date.now(), r: Math.round(r) });
+      if (arr.length > 400) arr.splice(0, arr.length - 400);
+    }
+
+    // ---- Επιτεύγματα ----
+    const BADGES = [
+      { id: `first-win`, icon: `🏆`, name: `Πρώτη Νίκη`, desc: `Κέρδισε την πρώτη σου παρτίδα.`, test: p => p.stats.wins >= 1 },
+      { id: `games-10`, icon: `♟️`, name: `Τακτικός Παίκτης`, desc: `Ολοκλήρωσε 10 παρτίδες.`, test: p => p.stats.games >= 10 },
+      { id: `games-50`, icon: `🎖️`, name: `Βετεράνος`, desc: `Ολοκλήρωσε 50 παρτίδες.`, test: p => p.stats.games >= 50 },
+      { id: `beat-1500`, icon: `⚔️`, name: `Δαμαστής του 1500`, desc: `Νίκησε αντίπαλο 1500+ Elo.`, test: p => p.stats.bestWinElo >= 1500 },
+      { id: `beat-2000`, icon: `🗡️`, name: `Δαμαστής του 2000`, desc: `Νίκησε αντίπαλο 2000+ Elo.`, test: p => p.stats.bestWinElo >= 2000 },
+      { id: `beat-2500`, icon: `👑`, name: `Τιτανομάχος`, desc: `Νίκησε αντίπαλο 2500+ Elo.`, test: p => p.stats.bestWinElo >= 2500 },
+      { id: `all-bots`, icon: `🤖`, name: `Συλλέκτης Χαρακτήρων`, desc: `Νίκησε όλους τους χαρακτήρες.`, test: p => BOTS.every(b => p.beatenBots.includes(b.id)) },
+      { id: `quick-mate`, icon: `⚡`, name: `Αστραπιαίο Ματ`, desc: `Κάνε ματ μέσα σε 20 κινήσεις.`, test: p => p.stats.quickMates >= 1 },
+      { id: `rating-1500`, icon: `🏅`, name: `Rating 1500`, desc: `Σταθερό rating παρτίδων 1500+ (όχι προσωρινό).`, test: p => p.glicko.r >= 1500 && p.glicko.rd < 110 },
+      { id: `puzzles-10`, icon: `🧩`, name: `Λύτης`, desc: `Λύσε 10 γρίφους χωρίς λάθος.`, test: p => p.stats.puzzles >= 10 },
+      { id: `puzzles-100`, icon: `🧠`, name: `Μηχανή Τακτικής`, desc: `Λύσε 100 γρίφους χωρίς λάθος.`, test: p => p.stats.puzzles >= 100 },
+      { id: `puzzle-1600`, icon: `📈`, name: `Τακτικό Μάτι`, desc: `Σταθερό rating γρίφων 1600+ (όχι προσωρινό).`, test: p => p.puzzleGlicko.r >= 1600 && p.puzzleGlicko.rd < 110 },
+      { id: `streak-3`, icon: `🔥`, name: `Τριήμερο`, desc: `Γρίφος της Ημέρας 3 μέρες στη σειρά.`, test: p => p.daily.best >= 3 },
+      { id: `streak-7`, icon: `📅`, name: `Εβδομάδα Φωτιά`, desc: `Γρίφος της Ημέρας 7 μέρες στη σειρά.`, test: p => p.daily.best >= 7 },
+      { id: `streak-30`, icon: `🌋`, name: `Μήνας Φωτιά`, desc: `Γρίφος της Ημέρας 30 μέρες στη σειρά.`, test: p => p.daily.best >= 30 },
+      { id: `rush-10`, icon: `⏱️`, name: `Βιαστικός`, desc: `10+ πόντοι στο Puzzle Rush.`, test: p => Math.max(p.rush.best3, p.rush.bestSurvival) >= 10 },
+      { id: `rush-25`, icon: `🚀`, name: `Πύραυλος`, desc: `25+ πόντοι στο Puzzle Rush.`, test: p => Math.max(p.rush.best3, p.rush.bestSurvival) >= 25 },
+      { id: `brilliant`, icon: `💎`, name: `Πανέξυπνος`, desc: `Παίξε Πανέξυπνη (!!) κίνηση (στην ανασκόπηση).`, test: p => p.stats.brilliants >= 1 },
+      { id: `accuracy-90`, icon: `🎯`, name: `Ελεύθερος Σκοπευτής`, desc: `Ακρίβεια ≥ 90% σε παρτίδα 20+ κινήσεων.`, test: p => p.stats.acc90 >= 1 },
+      { id: `reviewer`, icon: `🔍`, name: `Αναλυτής`, desc: `Κάνε ανασκόπηση σε 5 παρτίδες.`, test: p => p.stats.reviews >= 5 }
+    ];
+
+    function checkBadges() {
+      const p = appState.profile, fresh = [];
+      for (const b of BADGES) {
+        if (p.badges[b.id]) continue;
+        try { if (b.test(p)) { p.badges[b.id] = new Date().toLocaleDateString(`el-GR`); fresh.push(b); } } catch (err) {}
+      }
+      if (fresh.length) {
+        savePersistedState();
+        fresh.forEach((b, i) => setTimeout(() => showToast(`${b.icon} Νέο επίτευγμα: ${b.name}!`), 900 + i * 2200));
+        renderBadges();
+      }
+    }
+
+    function renderBadges() {
+      const grid = document.getElementById(`badges-grid`), cnt = document.getElementById(`badges-count`);
+      if (cnt) cnt.textContent = `${Object.keys(appState.profile.badges).length} / ${BADGES.length}`;
+      if (!grid) return;
+      grid.innerHTML = BADGES.map(b => {
+        const got = appState.profile.badges[b.id];
+        return `<div class="badge-tile ${got ? `got` : ``}" title="${b.desc}${got ? ` • ${got}` : ``}"><span class="badge-icon">${got ? b.icon : `🔒`}</span><span class="badge-name">${b.name}</span><span class="badge-desc">${b.desc}</span></div>`;
+      }).join(``);
+    }
+
+    // ---- Bots με προσωπικότητα (φανταστικοί χαρακτήρες) ----
+    const BOTS = [
+      { id: `markos`, emoji: `🧒`, name: `Μάρκος`, title: `ο Μαθητής`, elo: 500, style: `chaotic`, bio: `Μόλις έμαθε πώς πηδάει ο ίππος. Τρώει ό,τι βρει μπροστά του.`,
+        lines: { hello: [`Γεια! Ο δάσκαλος λέει ότι ο ίππος κινείται σαν «Γ»!`], check: [`Σαχ! Το είδες; Το είδες;`], bigCapture: [`Νιαμ! Το έφαγα!`], ouch: [`Εεε! Δεν το είδα αυτό!`], win: [`ΝΙΚΗΣΑ! Θα το πω στη μαμά μου!`], lose: [`Καλά… ξαναπαίζουμε; Αυτή τη φορά θα προσέχω!`], draw: [`Ισοπαλία; Σαν νίκη είναι για μένα!`] } },
+      { id: `lena`, emoji: `👵`, name: `Κυρα-Λένη`, title: `η Γειτόνισσα`, elo: 800, style: `defensive`, bio: `Παίζει στο καφενείο της γειτονιάς από το '78. Αργά αλλά σταθερά.`,
+        lines: { hello: [`Κάτσε, παιδάκι μου, να πιούμε κι ένα καφεδάκι πρώτα.`], check: [`Πρόσεχε τον βασιλιά σου, χρυσό μου.`], bigCapture: [`Ε, τι να κάνουμε, ήταν απροστάτευτο…`], ouch: [`Αχ, Παναγία μου!`], win: [`Βλέπεις; Η υπομονή κερδίζει πάντα.`], lose: [`Μπράβο, παιδί μου! Έχεις μυαλό ξυράφι.`], draw: [`Ας τα μοιράσουμε, να μη μαλώνουμε.`] } },
+      { id: `babis`, emoji: `🚕`, name: `Μπάμπης`, title: `ο Ταξιτζής`, elo: 1000, style: `aggressive`, bio: `Οδηγεί όπως παίζει: γκάζι, κόρνα και κατευθείαν στον βασιλιά.`,
+        lines: { hello: [`Πού πάμε, φίλε; Κατευθείαν για ματ, έτσι;`], check: [`Μπιπ-μπιπ! Σαχ!`], bigCapture: [`Σαν τα διόδια — πληρώνεις και περνάς!`], ouch: [`Ωχ, κόκκινο φανάρι…`], win: [`Το είπα: πάντα παίρνω τη σύντομη διαδρομή!`], lose: [`Καλά, ρε φίλε, με έκλεισες στην κίνηση.`], draw: [`Μποτιλιάρισμα. Ισοπαλία.`] } },
+      { id: `eleni`, emoji: `📚`, name: `Ελένη`, title: `η Φοιτήτρια`, elo: 1300, style: `positional`, bio: `Φοιτήτρια Μαθηματικών. Αναπτύσσει, κάνει ροκέ και μετά σκέφτεται.`,
+        lines: { hello: [`Ανάπτυξη, κέντρο, ροκέ. Τα βασικά πρώτα.`], check: [`Σαχ — λογική συνέπεια της θέσης.`], bigCapture: [`Το υλικό μετράει, το λέει και η θεωρία.`], ouch: [`Χμ, αυτό δεν ήταν στις σημειώσεις μου.`], win: [`Q.E.D. ♟️`], lose: [`Ενδιαφέρον. Θα το αναλύσω απόψε.`], draw: [`Συμμετρική θέση, δίκαιο αποτέλεσμα.`] } },
+      { id: `stratos`, emoji: `⚓`, name: `Καπετάν Στράτος`, title: ``, elo: 1500, style: `aggressive`, bio: `Πρώην καπετάνιος. Ρίχνει άγκυρα στο κέντρο και επιτίθεται με όλα τα πανιά.`,
+        lines: { hello: [`Όλοι στο κατάστρωμα! Σαλπάρουμε!`], check: [`Κανονιοβολισμός! Σαχ!`], bigCapture: [`Λάφυρο στο αμπάρι!`], ouch: [`Ρήγμα στο κύτος!`], win: [`Το καράβι μου δεν βουλιάζει ποτέ!`], lose: [`Παραδίδω τη σημαία, ναύτη. Τιμή σου.`], draw: [`Νηνεμία. Επιστρέφουμε στο λιμάνι.`] } },
+      { id: `alexiou`, emoji: `🧮`, name: `Δρ. Αλεξίου`, title: `ο Μαθηματικός`, elo: 1800, style: `positional`, bio: `Υπολογίζει κάθε ανταλλαγή στο δεκαδικό. Λατρεύει τα καλά πιόνια.`,
+        lines: { hello: [`Η πιθανότητα νίκης σου είναι… ας μην το πούμε.`], check: [`Σαχ. Στατιστικά αναμενόμενο.`], bigCapture: [`+3 μονάδες. Η εξίσωση λύνεται.`], ouch: [`Σφάλμα στρογγυλοποίησης…`], win: [`Απόδειξη ολοκληρώθηκε.`], lose: [`Ακραία τιμή. Πρέπει να ξαναδώ το μοντέλο μου.`], draw: [`Μηδενικό άθροισμα. Κομψό.`] } },
+      { id: `athina`, emoji: `🛡️`, name: `Αθηνά`, title: `η Στρατηγός`, elo: 2100, style: `defensive`, bio: `Δεν βιάζεται ποτέ. Χτίζει φρούριο και περιμένει το δικό σου λάθος.`,
+        lines: { hello: [`Η στρατηγική κερδίζει τους πολέμους, όχι η ορμή.`], check: [`Η άμυνά σου έχει ρωγμές.`], bigCapture: [`Κάθε λάθος πληρώνεται.`], ouch: [`Τολμηρό. Το σημειώνω.`], win: [`Το φρούριο άντεξε. Εσύ όχι.`], lose: [`Άξιος αντίπαλος. Υποκλίνομαι.`], draw: [`Κανείς δεν πέρασε τα τείχη.`] } },
+      { id: `minotavros`, emoji: `🐂`, name: `Μινώταυρος`, title: `του Λαβυρίνθου`, elo: 2400, style: `aggressive`, bio: `Σε σέρνει σε λαβύρινθους επιπλοκών. Μην χαθείς μέσα στις παραλλαγές.`,
+        lines: { hello: [`Καλώς ήρθες στον λαβύρινθο. Έξοδος δεν υπάρχει.`], check: [`ΣΑΧ! Ακούς τα βήματά μου;`], bigCapture: [`Ο λαβύρινθος καταπίνει άλλο ένα κομμάτι.`], ouch: [`Μήπως κρατάς τον μίτο της Αριάδνης;`], win: [`Χάθηκες στις στροφές. Όπως όλοι.`], lose: [`…Βρήκες την έξοδο. Ήρωας.`], draw: [`Ούτε εσύ βγήκες, ούτε εγώ.`] } },
+      { id: `kronos`, emoji: `⏳`, name: `Κρόνος`, title: `ο Τιτάνας`, elo: 2800, style: `balanced`, bio: `Πλήρες Stockfish. Ο χρόνος δεν συγχωρεί κανένα λάθος.`,
+        lines: { hello: [`Ο χρόνος σου μετράει αντίστροφα.`], check: [`Αναπόφευκτο.`], bigCapture: [`Όλα τα καταπίνει ο Χρόνος.`], ouch: [`Ενδιαφέρον…`], win: [`Όπως ήταν γραμμένο.`], lose: [`Αδύνατον. …Συγχαρητήρια, θνητέ.`], draw: [`Ο χρόνος σταμάτησε.`] } }
+    ];
+
+    function currentBot() { return appState.gameMode === `ai` ? BOTS.find(b => b.id === appState.botId) || null : null; }
+
+    function renderBotPicker() {
+      const box = document.getElementById(`bot-picker`), bio = document.getElementById(`bot-bio`);
+      if (!box) return;
+      const custom = { id: `custom`, emoji: `🎚️`, name: `Ελεύθερο`, elo: null };
+      box.innerHTML = [...BOTS, custom].map(b => `<button type="button" class="bot-card ${appState.botId === b.id ? `active` : ``}" onclick="selectBot('${b.id}')" title="${b.bio || `Ρύθμισε μόνος σου το Elo`}"><span class="bot-emoji">${b.emoji}</span><span class="bot-name">${b.name}</span><span class="bot-elo">${b.elo ? b.elo : `Elo ±`}</span></button>`).join(``);
+      const bot = BOTS.find(b => b.id === appState.botId);
+      if (bio) bio.textContent = bot ? `${bot.emoji} ${bot.name}${bot.title ? ` ${bot.title}` : ``} — ${bot.bio}` : `Ρυθμίστε ελεύθερα το Elo της μηχανής με τον ολισθητή.`;
+    }
+
+    function selectBot(id) {
+      appState.botId = id;
+      const bot = BOTS.find(b => b.id === id);
+      if (bot) setAiElo(bot.elo, true);
+      renderBotPicker(); savePersistedState(); renderPlayerBars();
+      if (appState.gameMode === `ai` && !puzzleMode) startNewGame();
+    }
+
+    function botSay(kind) {
+      const bot = currentBot();
+      if (!bot || puzzleMode || analysisMode) return;
+      const opts = bot.lines[kind];
+      if (!opts || !opts.length) return;
+      const aiSide = appState.humanColor === `w` ? `b` : `w`, topSide = appState.flipped ? `w` : `b`;
+      const el = document.getElementById(`${aiSide === topSide ? `top` : `bottom`}-bot-say`), other = document.getElementById(`${aiSide === topSide ? `bottom` : `top`}-bot-say`);
+      if (other) other.classList.remove(`show`);
+      if (!el) return;
+      el.textContent = opts[Math.floor(Math.random() * opts.length)];
+      el.classList.add(`show`);
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove(`show`), 4800);
+    }
+
+    // Στυλ: προτίμηση ανάμεσα σε κινήσεις σχεδόν ίδιας αξίας (επιθετικός → σαχ/αλλαγές/προς τον βασιλιά, θετικός → ανάπτυξη/κέντρο/ροκέ, αμυντικός → ροκέ/ασφάλεια).
+    function styleScore(st, mv, style) {
+      if (style === `chaotic`) return Math.random() * 3;
+      const next = applyMove(st, mv), givesCheck = inCheck(next, next.turn);
+      const enemyK = findKing(st.board, st.turn === `w` ? `b` : `w`), ownK = findKing(st.board, st.turn);
+      const dist = (a, b) => Math.max(Math.abs(Math.floor(a / 8) - Math.floor(b / 8)), Math.abs((a % 8) - (b % 8)));
+      const center = [27, 28, 35, 36].includes(mv.to) ? 1 : [18, 19, 20, 21, 26, 29, 34, 37, 42, 43, 44, 45].includes(mv.to) ? 0.5 : 0;
+      const backRank = st.turn === `w` ? 7 : 0, fromRank = Math.floor(mv.from / 8);
+      let s = 0;
+      if (style === `aggressive`) {
+        if (givesCheck) s += 3;
+        if (mv.captured) s += 2 + PIECE_VALUES[mv.captured] / 300;
+        if (enemyK >= 0) s += (dist(mv.from, enemyK) - dist(mv.to, enemyK)) * 0.7;
+        if (mv.piece === `p` && enemyK >= 0 && Math.abs((mv.to % 8) - (enemyK % 8)) <= 2) s += 0.6;
+      } else if (style === `positional`) {
+        if (mv.castle) s += 3;
+        if ((mv.piece === `n` || mv.piece === `b`) && fromRank === backRank) s += 2;
+        s += center * 1.5;
+        if (mv.piece === `q` && gameHistory.length < 16) s -= 1;
+        if (mv.piece === `k` && !mv.castle) s -= 1.5;
+      } else if (style === `defensive`) {
+        if (mv.castle) s += 3.5;
+        if (ownK >= 0) s += (dist(mv.from, ownK) - dist(mv.to, ownK)) * 0.6;
+        if (mv.captured && PIECE_VALUES[mv.captured] >= PIECE_VALUES[mv.piece]) s += 1.5;
+        if (givesCheck) s -= 0.3;
+        if (mv.piece === `p` && enemyK >= 0 && Math.abs((mv.to % 8) - (ownK % 8)) <= 1) s -= 0.8;
+      }
+      return s;
+    }
+
+    // Stockfish bot: MultiPV 3 με το Skill Level του Elo· με πιθανότητα 55% διαλέγει την «πιο δική του» από γραμμές μέσα σε ανοχή.
+    function botPickFromLines(st, r, bot) {
+      const fallback = uciToMove(st, r.best);
+      if (!bot || bot.style === `balanced` || !r.lines || r.lines.length < 2 || Math.random() > 0.55) return fallback;
+      const sign = st.turn === `w` ? 1 : -1, bestCp = r.lines[0].cp * sign, tol = bot.elo >= 2000 ? 25 : 45;
+      let pick = fallback, pickScore = fallback ? styleScore(st, fallback, bot.style) : -Infinity;
+      for (const l of r.lines) {
+        if (l.mate !== null && l.mate * sign < 0) continue;
+        if (l.cp * sign < bestCp - tol) continue;
+        const mv = uciToMove(st, l.uci);
+        if (!mv) continue;
+        const sc = styleScore(st, mv, bot.style);
+        if (sc > pickScore + 0.5) { pick = mv; pickScore = sc; }
+      }
+      return pick;
+    }
+
+    // Γλαύκα bot (<1200): με πιθανότητα 35% προτιμά κίνηση του στυλ του, αν δεν χάνει > ανοχή σε απλή αξιολόγηση με ανταλλαγές.
+    function botStyleGlauka(st, bestMove, bot) {
+      if (!bot || !bestMove || Math.random() > 0.35) return bestMove;
+      const sign = st.turn === `w` ? 1 : -1, legal = generateLegalMoves(st);
+      const evalMv = (mv) => sign * quiescence(applyMove(st, mv), -Infinity, Infinity, st.turn !== `w`, { count: 300 });
+      const base = evalMv(bestMove);
+      let pick = bestMove, pickScore = styleScore(st, bestMove, bot.style);
+      for (const mv of legal) {
+        const sc = styleScore(st, mv, bot.style);
+        if (sc <= pickScore + 0.5) continue;
+        if (evalMv(mv) < base - 90) continue;
+        pick = mv; pickScore = sc;
+      }
+      return pick;
+    }
+
+    // ---- Γρίφοι Lichess (CC0, δημόσιο API, χωρίς λογαριασμό) ----
+    const LICHESS_API = `https://lichess.org/api/puzzle`;
+    const POOL_KEY = `glauka_skaki_puzzles_v1`, DAILY_KEY = `glauka_skaki_daily_v1`;
+    const DIFFS = [`easiest`, `easier`, `normal`, `harder`, `hardest`];
+    let puzzlePool = { easiest: [], easier: [], normal: [], harder: [], hardest: [] }, poolUsed = new Set(), lichessChain = Promise.resolve(), lichessBackoffUntil = 0;
+    const attemptedPuzzles = new Set();
+
+    const THEME_GR = {
+      mateIn1: `Ματ σε 1`, mateIn2: `Ματ σε 2`, mateIn3: `Ματ σε 3`, mateIn4: `Ματ σε 4`, mateIn5: `Ματ σε 5+`, mate: `Ματ`,
+      fork: `Πιρούνι`, pin: `Κάρφωμα`, skewer: `Σούβλα`, discoveredAttack: `Ανακαλυπτόμενη επίθεση`, doubleCheck: `Διπλό σαχ`,
+      hangingPiece: `Ακάλυπτο κομμάτι`, sacrifice: `Θυσία`, deflection: `Εκτροπή`, attraction: `Έλξη`, interference: `Παρεμβολή`,
+      clearance: `Εκκαθάριση`, trappedPiece: `Παγιδευμένο κομμάτι`, quietMove: `Ήσυχη κίνηση`, defensiveMove: `Αμυντική κίνηση`,
+      xRayAttack: `Ακτίνες Χ`, zugzwang: `Τσούγκτσβανγκ`, intermezzo: `Ενδιάμεση κίνηση`, capturingDefender: `Αιχμαλωσία αμυνόμενου`,
+      backRankMate: `Ματ τελευταίας γραμμής`, smotheredMate: `Πνιγμένο ματ`, hookMate: `Ματ «αγκίστρι»`, arabianMate: `Αραβικό ματ`,
+      anastasiaMate: `Ματ της Αναστασίας`, bodenMate: `Ματ του Boden`, doubleBishopMate: `Ματ με δύο αξιωματικούς`, dovetailMate: `Ματ «χελιδονοουρά»`,
+      kingsideAttack: `Επίθεση στην πτέρυγα του βασιλιά`, queensideAttack: `Επίθεση στην πτέρυγα της βασίλισσας`, attackingF2F7: `Επίθεση στο f2/f7`,
+      advancedPawn: `Προωθημένο πιόνι`, promotion: `Προαγωγή`, underPromotion: `Υποπροαγωγή`, enPassant: `En passant`, castling: `Ροκέ`,
+      opening: `Άνοιγμα`, middlegame: `Μέση φάση`, endgame: `Φινάλε`, rookEndgame: `Φινάλε πύργων`, pawnEndgame: `Φινάλε πιονιών`,
+      bishopEndgame: `Φινάλε αξιωματικών`, knightEndgame: `Φινάλε ίππων`, queenEndgame: `Φινάλε βασιλισσών`, queenRookEndgame: `Φινάλε βασίλισσας-πύργου`,
+      crushing: `Συντριπτικό`, advantage: `Πλεονέκτημα`, equality: `Ισοφάριση`, oneMove: `Μία κίνηση`, short: `Σύντομος`, long: `Μακρύς`, veryLong: `Πολύ μακρύς`,
+      master: `Από παρτίδα μάστερ`, masterVsMaster: `Μάστερ εναντίον μάστερ`, superGM: `Super GM`, exposedKing: `Εκτεθειμένος βασιλιάς`
+    };
+    const THEME_SKIP = new Set([`crushing`, `advantage`, `equality`, `oneMove`, `short`, `long`, `veryLong`, `opening`, `middlegame`, `endgame`, `master`, `masterVsMaster`, `superGM`]);
+
+    function themesToGreek(themes = []) {
+      const main = themes.filter(t => !THEME_SKIP.has(t) && THEME_GR[t]).map(t => THEME_GR[t]);
+      const phase = themes.find(t => [`opening`, `middlegame`, `endgame`].includes(t));
+      const top = main.slice(0, 2), phaseGr = phase ? THEME_GR[phase] : null;
+      if (phaseGr && !top.some(t => t.startsWith(phaseGr))) top.push(phaseGr);
+      return top.join(` • `) || `Τακτική`;
+    }
+
+    // Γρήγορη μετάφραση SAN → κίνηση (χωρίς παραγωγή SAN για κάθε νόμιμη κίνηση).
+    function fastSanToMove(st, san) {
+      const s = san.replace(/[+#!?]+$/g, ``).trim(), legal = generateLegalMoves(st);
+      if (s === `O-O` || s === `0-0`) return legal.find(m => m.castle && (m.castle === `K` || m.castle === `k`)) || null;
+      if (s === `O-O-O` || s === `0-0-0`) return legal.find(m => m.castle && (m.castle === `Q` || m.castle === `q`)) || null;
+      const m = s.match(/^([NBRQK])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([NBRQ]))?$/);
+      if (!m) return parseSanMove(st, san);
+      const piece = (m[1] || `P`).toLowerCase(), to = nameToSq(m[4]), promo = m[5] ? m[5].toLowerCase() : undefined;
+      const c = legal.filter(mv => mv.piece === piece && mv.to === to && !mv.castle && (promo ? mv.promo === promo : !mv.promo || false)
+        && (!m[2] || FILES[mv.from % 8] === m[2]) && (!m[3] || String(8 - Math.floor(mv.from / 8)) === m[3]));
+      return c.length === 1 ? c[0] : (c[0] || null);
+    }
+
+    function lichessToPuzzle(item) {
+      const pz = item.puzzle, tokens = (item.game?.pgn || ``).split(/\s+/).filter(Boolean);
+      if (!pz || !Array.isArray(pz.solution) || pz.solution.length === 0 || tokens.length < pz.initialPly + 1) return null;
+      let st = parseFen(START_FEN);
+      for (let i = 0; i < pz.initialPly; i++) { const mv = fastSanToMove(st, tokens[i]); if (!mv) return null; st = applyMove(st, mv); }
+      const preFen = stateToFen(st), pre = fastSanToMove(st, tokens[pz.initialPly]);
+      if (!pre) return null;
+      const after = applyMove(st, pre);
+      if (!uciToMove(after, pz.solution[0])) return null;
+      return { id: `li-${pz.id}`, lid: pz.id, source: `lichess`, rating: pz.rating, preFen, preMove: moveToUci(pre), fen: stateToFen(after), moves: pz.solution, themes: pz.themes || [] };
+    }
+
+    function decoratePuzzle(pz) {
+      if (pz.source !== `lichess`) return pz;
+      const st = parseFen(pz.fen), side = st.turn === `w` ? `τα Λευκά` : `τα Μαύρα`;
+      const mate = (pz.themes || []).find(t => /^mateIn\d$/.test(t));
+      return { ...pz, title: themesToGreek(pz.themes).split(` • `)[0], theme: themesToGreek(pz.themes),
+        prompt: mate ? `Παίζετε με ${side}: ${THEME_GR[mate]}!` : `Παίζετε με ${side}: βρείτε τη συνέχεια που κερδίζει.` };
+    }
+
+    function loadPool() {
+      try {
+        const raw = localStorage.getItem(POOL_KEY);
+        if (!raw) return;
+        const o = JSON.parse(raw);
+        for (const d of DIFFS) if (Array.isArray(o.pool?.[d])) puzzlePool[d] = o.pool[d];
+        poolUsed = new Set(o.used || []);
+      } catch (err) {}
+    }
+
+    function savePool() {
+      try { localStorage.setItem(POOL_KEY, JSON.stringify({ pool: puzzlePool, used: [...poolUsed].slice(-4000) })); } catch (err) {}
+    }
+
+    // Ένα αίτημα τη φορά προς το Lichess (όπως ζητά το API τους)· σε 429 παύση 70 δευτ.
+    function lichessFetch(path) {
+      const run = async () => {
+        if (Date.now() < lichessBackoffUntil) throw new Error(`backoff`);
+        const resp = await fetch(`${LICHESS_API}${path}`, { headers: { Accept: `application/json` } });
+        if (resp.status === 429) { lichessBackoffUntil = Date.now() + 70000; throw new Error(`429`); }
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.json();
+      };
+      const p = lichessChain.then(run, run);
+      lichessChain = p.catch(() => {});
+      return p;
+    }
+
+    const poolFilling = {};
+    async function fillPool(diff) {
+      if (poolFilling[diff]) return poolFilling[diff];
+      poolFilling[diff] = (async () => {
+        try {
+          const data = await lichessFetch(`/batch/mix?nb=50&difficulty=${diff}`);
+          const have = new Set(puzzlePool[diff].map(p => p.id));
+          for (const item of data.puzzles || []) {
+            const pz = lichessToPuzzle(item);
+            if (pz && !have.has(pz.id) && !poolUsed.has(pz.id)) puzzlePool[diff].push(pz);
+          }
+          puzzlePool[diff].sort((a, b) => a.rating - b.rating);
+          if (puzzlePool[diff].length > 220) puzzlePool[diff] = puzzlePool[diff].slice(-220);
+          savePool();
+          return true;
+        } catch (err) { return false; }
+        finally { poolFilling[diff] = null; }
+      })();
+      return poolFilling[diff];
+    }
+
+    async function takePuzzle(diff, { lowestFirst = false } = {}) {
+      if (puzzlePool[diff].filter(p => !poolUsed.has(p.id)).length === 0) await fillPool(diff);
+      const avail = puzzlePool[diff].filter(p => !poolUsed.has(p.id));
+      if (avail.length === 0) return null;
+      const pz = lowestFirst ? avail[0] : avail[Math.floor(Math.random() * avail.length)];
+      poolUsed.add(pz.id);
+      puzzlePool[diff] = puzzlePool[diff].filter(p => p.id !== pz.id);
+      savePool();
+      if (puzzlePool[diff].length < 12) fillPool(diff);
+      return decoratePuzzle(pz);
+    }
+
+    function diffForRating(r) { return r < 1000 ? `easiest` : r < 1300 ? `easier` : r < 1700 ? `normal` : r < 2000 ? `harder` : `hardest`; }
+
+    async function playLichessPuzzle() {
+      showToast(`Φόρτωση γρίφου από το Lichess…`);
+      const pz = await takePuzzle(diffForRating(appState.profile.puzzleGlicko.r));
+      if (!pz) { showToast(`Χωρίς σύνδεση: συνεχίζουμε με τους τοπικούς γρίφους.`); loadPuzzle(PUZZLES[Math.floor(Math.random() * PUZZLES.length)]); return; }
+      loadPuzzle(pz);
+    }
+
+    function applyPuzzleResult(pz, score) {
+      const p = appState.profile;
+      p.puzzleGlicko = glicko2Update(p.puzzleGlicko, pz.rating, pz.source === `lichess` ? 75 : 120, score);
+      p.puzzleElo = Math.round(p.puzzleGlicko.r);
+      pushHistory(p.puzzleHistory, p.puzzleGlicko.r);
+      if (score === 1) p.stats.puzzles++; else p.stats.puzzleFails++;
+      savePersistedState(); renderPuzzlesList(); checkBadges();
+    }
+
+    // ---- Γρίφος της Ημέρας + σερί ----
+    function dateKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, `0`)}-${String(d.getDate()).padStart(2, `0`)}`; }
+    function yesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return dateKey(d); }
+    let dailyCache = null;
+
+    async function getDailyPuzzle() {
+      const today = dateKey();
+      if (dailyCache?.date === today) return dailyCache.pz;
+      try { const raw = JSON.parse(localStorage.getItem(DAILY_KEY) || `null`); if (raw?.date === today && raw.pz) { dailyCache = raw; return raw.pz; } } catch (err) {}
+      let pz = null;
+      try { pz = lichessToPuzzle(await lichessFetch(`/daily`)); } catch (err) {}
+      if (!pz) {
+        const dayIdx = Math.floor(new Date(today).getTime() / 86400000);
+        pz = { ...PUZZLES[dayIdx % PUZZLES.length], source: `local` };
+      }
+      dailyCache = { date: today, pz };
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyCache)); } catch (err) {}
+      return pz;
+    }
+
+    function currentStreak() {
+      const d = appState.profile.daily;
+      return d.last === dateKey() || d.last === yesterdayKey() ? d.streak : 0;
+    }
+
+    function markDailySolved() {
+      const d = appState.profile.daily, today = dateKey();
+      if (d.last === today) return;
+      d.streak = d.last === yesterdayKey() ? d.streak + 1 : 1;
+      d.best = Math.max(d.best, d.streak);
+      d.last = today;
+      d.solvedDates = [...(d.solvedDates || []), today].slice(-60);
+      savePersistedState(); renderDailyCard(); checkBadges();
+      showToast(`🔥 Σερί ${d.streak} ${d.streak === 1 ? `ημέρας` : `ημερών`}! Ο Γρίφος της Ημέρας λύθηκε.`);
+    }
+
+    async function renderDailyCard() {
+      const box = document.getElementById(`daily-card`);
+      if (!box) return;
+      const solved = appState.profile.daily.last === dateKey(), streak = currentStreak();
+      const week = [];
+      for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dateKey(d); week.push(`<span class="dot ${(appState.profile.daily.solvedDates || []).includes(k) ? `on` : ``}" title="${k}">${[`Κ`, `Δ`, `Τ`, `Τ`, `Π`, `Π`, `Σ`][d.getDay()]}</span>`); }
+      box.innerHTML = `<div class="daily-head"><span class="daily-title">🗓️ Γρίφος της Ημέρας</span><span class="streak-pill ${streak ? `hot` : ``}" title="Καλύτερο σερί: ${appState.profile.daily.best}">🔥 ${streak}</span></div>
+        <div class="daily-week">${week.join(``)}</div>
+        <div class="catalog-desc" id="daily-meta">${solved ? `✓ Λύθηκε σήμερα — έλα ξανά αύριο για να κρατήσεις το σερί!` : `Φόρτωση…`}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="playDailyPuzzle()">${solved ? `Ξαναπαίξε τον` : `Λύσε τον`}</button></div>`;
+      if (!solved) {
+        const pz = await getDailyPuzzle();
+        const meta = document.getElementById(`daily-meta`);
+        if (meta && pz) meta.textContent = `${pz.source === `lichess` ? `Lichess` : `Τοπικός`} • ${pz.rating} Elo • ${pz.source === `lichess` ? themesToGreek(pz.themes) : pz.theme}`;
+      }
+    }
+
+    async function playDailyPuzzle() {
+      const pz = await getDailyPuzzle();
+      if (!pz) return;
+      loadPuzzle(decoratePuzzle(pz), { daily: true });
+    }
+
+    // ---- Puzzle Rush (3 λεπτά ή Επιβίωση, 3 λάθη τέλος) ----
+    let rush = null;
+
+    function rushDiff(score) { return score < 5 ? `easiest` : score < 11 ? `easier` : score < 18 ? `normal` : score < 26 ? `harder` : `hardest`; }
+
+    async function startRush(mode) {
+      if (analysisMode) toggleAnalysisMode(false);
+      endRushTimer();
+      rush = { mode, score: 0, strikes: 0, results: [], endAt: 0, loading: true, localIdx: 0, over: false };
+      switchTab(`puzzles`);
+      renderRushBox();
+      fillPool(`easier`);
+      await rushNext();
+      if (!rush || rush.over) return;
+      if (mode === `3min`) rush.endAt = performance.now() + 180000;
+      rush.timer = setInterval(rushTick, 100);
+    }
+
+    async function rushNext() {
+      if (!rush || rush.over) return;
+      rush.loading = true; renderRushBox();
+      let pz = await takePuzzle(rushDiff(rush.score), { lowestFirst: true });
+      if (!rush || rush.over) return;
+      if (!pz) {
+        const local = [...PUZZLES].sort((a, b) => a.rating - b.rating);
+        pz = local[rush.localIdx++ % local.length];
+        if (rush.localIdx === 1) showToast(`Χωρίς σύνδεση με Lichess: Rush με τους τοπικούς γρίφους.`);
+      }
+      rush.loading = false;
+      loadPuzzle(pz, { rush: true });
+      const nextDiff = rushDiff(rush.score + 3);
+      if (puzzlePool[nextDiff].length < 12) fillPool(nextDiff);
+      renderRushBox();
+    }
+
+    function rushClock(ms) { const sec = Math.ceil(Math.max(0, ms) / 1000); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, `0`)}`; }
+
+    function rushTick() {
+      if (!rush || rush.over) return;
+      if (rush.mode === `3min` && rush.endAt && performance.now() >= rush.endAt) { endRush(`Τέλος χρόνου!`); return; }
+      const t = document.getElementById(`rush-timer`);
+      if (t) t.textContent = rush.mode === `3min` ? rushClock(rush.endAt ? rush.endAt - performance.now() : 180000) : `∞`;
+    }
+
+    function rushResult(ok) {
+      if (!rush || rush.over) return;
+      const pz = puzzleMode?.puzzle;
+      rush.results.push({ ok, rating: pz?.rating || 0, id: pz?.id });
+      if (ok) { rush.score++; playSound(`move`); }
+      else { rush.strikes++; showToast(`✕ Λάθος! (${rush.strikes}/3)`); }
+      renderRushBox();
+      if (rush.strikes >= 3) { endRush(`3 λάθη — τέλος!`); return; }
+      setTimeout(rushNext, ok ? 250 : 500);
+    }
+
+    function endRushTimer() { if (rush?.timer) clearInterval(rush.timer); }
+
+    function endRush(reason) {
+      if (!rush || rush.over) return;
+      endRushTimer();
+      rush.over = true;
+      const p = appState.profile, key = rush.mode === `3min` ? `best3` : `bestSurvival`, isBest = rush.score > p.rush[key];
+      if (isBest) p.rush[key] = rush.score;
+      p.rush.runs++;
+      savePersistedState(); checkBadges();
+      puzzleMode = null; gameEnded = true;
+      playSound(`gameover`);
+      rush.summary = `${reason} Σκορ: ${rush.score}${isBest ? ` — νέο ρεκόρ! 🏆` : ` (ρεκόρ ${p.rush[key]})`}`;
+      showToast(rush.summary);
+      renderRushBox(); updateTopbarSubtitle(); renderBoard();
+    }
+
+    function exitRush() {
+      endRushTimer();
+      rush = null;
+      renderRushBox();
+      exitPuzzleMode();
+    }
+
+    function renderRushBox() {
+      const box = document.getElementById(`rush-box`), apb = document.getElementById(`active-puzzle-box`);
+      if (!box) return;
+      if (!rush) { box.style.display = `none`; return; }
+      box.style.display = `flex`;
+      if (apb) apb.style.display = `none`;
+      const strikes = [0, 1, 2].map(i => `<span class="strike ${i < rush.strikes ? `on` : ``}">✕</span>`).join(``);
+      const trail = rush.results.slice(-24).map(r => `<span class="rush-dot ${r.ok ? `ok` : `bad`}" title="${r.rating}">${r.ok ? `✓` : `✕`}</span>`).join(``);
+      box.innerHTML = `<div class="rush-head"><span class="daily-title">⚡ Puzzle Rush • ${rush.mode === `3min` ? `3 λεπτά` : `Επιβίωση`}</span><span class="rush-timer" id="rush-timer">${rush.mode === `3min` ? rushClock(rush.endAt ? rush.endAt - performance.now() : 180000) : `∞`}</span></div>
+        <div class="rush-score-row"><span class="rush-score">${rush.score}</span><span class="rush-strikes">${strikes}</span></div>
+        <div class="rush-trail">${trail}</div>
+        <div class="catalog-desc">${rush.over ? rush.summary : rush.loading ? `Φόρτωση γρίφου…` : `Γρίφος ${puzzleMode?.puzzle?.rating || ``} Elo • ${puzzleMode?.puzzle?.theme || ``}`}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">${rush.over ? `<button type="button" class="btn btn-primary btn-sm" onclick="startRush('${rush.mode}')">Ξανά</button>` : ``}<button type="button" class="btn btn-sm" onclick="${rush.over ? `exitRush()` : `endRush('Διακοπή.')`}">${rush.over ? `Κλείσιμο` : `Τερματισμός`}</button></div>`;
+    }
+
+    function renderRushRecords() {
+      const el = document.getElementById(`rush-records`);
+      if (el) el.textContent = `Ρεκόρ: 3 λεπτά ${appState.profile.rush.best3} • Επιβίωση ${appState.profile.rush.bestSurvival}`;
+    }
+
+    // ---- Γραφήματα rating (μία σειρά, tooltip στο hover) ----
+    function renderRatingChart(svgId, history, emptyText) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const W = 360, H = 120, padL = 34, padR = 8, padT = 10, padB = 18;
+      if (!history || history.length < 2) {
+        svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">${emptyText}</text>`;
+        svg.onpointermove = null; return;
+      }
+      const rs = history.map(h => h.r), lo = Math.floor((Math.min(...rs) - 15) / 50) * 50, hi = Math.ceil((Math.max(...rs) + 15) / 50) * 50;
+      const x = (i) => padL + (W - padL - padR) * (i / (history.length - 1)), y = (r) => padT + (H - padT - padB) * (1 - (r - lo) / (hi - lo || 1));
+      const ticks = [lo, Math.round((lo + hi) / 2), hi];
+      const pts = history.map((h, i) => `${x(i).toFixed(1)},${y(h.r).toFixed(1)}`).join(` `);
+      const last = history[history.length - 1];
+      svg.innerHTML = ticks.map(t => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/><text x="${padL - 4}" y="${y(t) + 3}" text-anchor="end" font-size="9" fill="var(--on-surface-variant)">${t}</text>`).join(``)
+        + `<polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+        + `<circle cx="${x(history.length - 1)}" cy="${y(last.r)}" r="4" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>`
+        + `<g class="chart-hover" style="display:none"><line class="ch-x" y1="${padT}" y2="${H - padB}" stroke="var(--on-surface-variant)" stroke-width="1"/><circle class="ch-dot" r="4" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/><rect class="ch-box" rx="3" height="30" width="96" fill="var(--surface-container-high, #1b2436)" stroke="var(--outline)"/><text class="ch-t1" font-size="11" font-weight="700" fill="var(--on-surface)"></text><text class="ch-t2" font-size="9" fill="var(--on-surface-variant)"></text></g>`
+        + `<rect x="${padL}" y="0" width="${W - padL - padR}" height="${H}" fill="transparent" class="ch-hit"/>`;
+      const g = svg.querySelector(`.chart-hover`);
+      svg.onpointermove = (e) => {
+        const box = svg.getBoundingClientRect(), px = (e.clientX - box.left) * W / box.width;
+        const i = Math.max(0, Math.min(history.length - 1, Math.round((px - padL) / ((W - padL - padR) / (history.length - 1)))));
+        const hx = x(i), hy = y(history[i].r), bx = hx > W / 2 ? hx - 104 : hx + 8;
+        g.style.display = ``;
+        g.querySelector(`.ch-x`).setAttribute(`x1`, hx); g.querySelector(`.ch-x`).setAttribute(`x2`, hx);
+        g.querySelector(`.ch-dot`).setAttribute(`cx`, hx); g.querySelector(`.ch-dot`).setAttribute(`cy`, hy);
+        g.querySelector(`.ch-box`).setAttribute(`x`, bx); g.querySelector(`.ch-box`).setAttribute(`y`, padT);
+        const t1 = g.querySelector(`.ch-t1`), t2 = g.querySelector(`.ch-t2`);
+        t1.setAttribute(`x`, bx + 6); t1.setAttribute(`y`, padT + 13); t1.textContent = `${history[i].r}`;
+        t2.setAttribute(`x`, bx + 6); t2.setAttribute(`y`, padT + 25); t2.textContent = new Date(history[i].t).toLocaleDateString(`el-GR`) + ` • #${i + 1}`;
+      };
+      svg.onpointerleave = () => { g.style.display = `none`; };
+    }
+
+    // =========================================================================
     // 12. APPEARANCE, STATS & PWA INSTALL
     // =========================================================================
 
@@ -4109,13 +4850,23 @@
     function renderProfileStats() {
       const eloEl = document.getElementById(`profile-elo-val`), wdlEl = document.getElementById(`profile-wdl-val`);
       const tbody = document.getElementById(`elo-stats-tbody`), recentList = document.getElementById(`recent-games-list`);
-      let totP = 0, totW = 0;
-      for (const k of Object.keys(appState.profile.byElo)) { totP += appState.profile.byElo[k].played; totW += appState.profile.byElo[k].wins; }
-      if (eloEl) eloEl.textContent = appState.profile.userElo;
-      if (wdlEl) wdlEl.textContent = `${totP} / ${totW}`;
+      const p = appState.profile;
+      if (eloEl) eloEl.textContent = Math.round(p.glicko.r);
+      if (wdlEl) wdlEl.textContent = `${p.stats.wins} / ${p.stats.draws} / ${p.stats.losses}`;
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      const rdNote = (g) => `±${Math.round(2 * g.rd)}${g.rd > 110 ? ` • προσωρινό` : ``}`;
+      setTxt(`profile-elo-rd`, rdNote(p.glicko));
+      setTxt(`profile-puzzle-val`, Math.round(p.puzzleGlicko.r));
+      setTxt(`profile-puzzle-rd`, `${rdNote(p.puzzleGlicko)} • ${p.stats.puzzles} λυμένοι`);
+      setTxt(`profile-streak-val`, `🔥 ${currentStreak()}`);
+      setTxt(`profile-rush-val`, `Καλύτερο σερί ${p.daily.best} • Rush ${p.rush.best3}/${p.rush.bestSurvival}`);
+      renderRatingChart(`rating-chart-games`, p.ratingHistory, `Ολοκληρώστε 2+ παρτίδες με AI για το γράφημα.`);
+      renderRatingChart(`rating-chart-puzzles`, p.puzzleHistory, `Λύστε 2+ γρίφους με rating για το γράφημα.`);
+      renderBadges();
       if (tbody) {
         let rows = ``;
-        for (let e = 400; e <= 2200; e += 100) {
+        for (let e = 400; e <= 2800; e += 100) {
+          if (e > 2200 && !p.byElo[String(e)]) continue;
           const b = appState.profile.byElo[String(e)] || { played: 0, wins: 0, draws: 0, losses: 0 };
           rows += `<tr><td>${e}</td><td class="num">${b.played}</td><td class="num">${b.wins}</td><td class="num">${b.draws}</td><td class="num">${b.losses}</td><td class="num">${b.played > 0 ? Math.round((b.wins / b.played) * 100) + `%` : `—`}</td></tr>`;
         }
@@ -4124,7 +4875,7 @@
       if (recentList) {
         recentList.innerHTML = appState.profile.recentGames.length === 0
           ? `<div class="well-box" style="text-align:center; color:var(--on-surface-variant);">Δεν υπάρχουν καταγεγραμμένες παρτίδες ακόμα.</div>`
-          : appState.profile.recentGames.map(g => `<div class="catalog-card"><div class="catalog-head"><span class="catalog-title">vs AI (${g.aiElo} Elo) • ${g.eco}</span><span class="eco-pill">${g.result}</span></div><div class="catalog-desc">${g.date} • ${g.color === `w` ? `Λευκά` : `Μαύρα`} • ${g.moves} κινήσεις</div></div>`).join(``);
+          : appState.profile.recentGames.map(g => `<div class="catalog-card"><div class="catalog-head"><span class="catalog-title">vs ${g.bot || `AI`} (${g.aiElo} Elo) • ${g.eco}</span><span class="eco-pill">${g.result}</span></div><div class="catalog-desc">${g.date} • ${g.color === `w` ? `Λευκά` : `Μαύρα`} • ${g.moves} κινήσεις</div></div>`).join(``);
       }
     }
 
@@ -4143,8 +4894,8 @@
         return;
       }
       delete btnEl.dataset.armed; btnEl.textContent = `Μηδενισμός Στατιστικών`;
-      appState.profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
-      savePersistedState(); renderProfileStats(); renderPuzzlesList();
+      appState.profile = freshProfile(); appState.profile.migratedV2 = true;
+      savePersistedState(); renderProfileStats(); renderPuzzlesList(); renderDailyCard();
       showToast(`Τα στατιστικά μηδενίστηκαν.`);
     }
 
@@ -4198,7 +4949,10 @@
 
       renderThemeSelectors();
       renderOpeningsList();
+      loadPool();
+      renderBotPicker();
       renderPuzzlesList();
+      renderDailyCard();
       renderProfileStats();
       registerServiceWorker();
       startNewGame(START_FEN);

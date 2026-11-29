@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glauka-skaki-v6';
+const CACHE_NAME = 'glauka-skaki-v7';
 // Η cache του Stockfish (glauka-sf-*) τη διαχειρίζεται η σελίδα με έλεγχο SHA-256 — δεν τη σβήνουμε εδώ.
 const SHELL_ASSETS = [
   './',
