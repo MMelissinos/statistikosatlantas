@@ -1,12 +1,12 @@
-const CACHE_NAME = 'xartis-atlanta-v4';
+const CACHE_NAME = 'xartis-atlanta-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest?v=2',
   './icon.svg?v=2',
-  './icon-192.png?v=2',
-  './icon-512.png?v=2',
-  './icon-maskable-512.png?v=2',
+  './icon-192.png?v=root1',
+  './icon-512.png?v=root1',
+  './icon-maskable-512.png?v=root1',
   './vendor/d3.min.js',
   './vendor/topojson-client.min.js',
   './fonts/GFSDidot-Regular.ttf',

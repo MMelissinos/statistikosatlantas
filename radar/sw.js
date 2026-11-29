@@ -1,12 +1,12 @@
-const CACHE_NAME = 'radar-glafka-v3';
+const CACHE_NAME = 'radar-glafka-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png'
+  './icon-192.png?v=root1',
+  './icon-512.png?v=root1',
+  './icon-maskable-512.png?v=root1'
 ];
 
 self.addEventListener('install', (event) => {
