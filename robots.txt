@@ -7,5 +7,6 @@ Disallow: /anagnostis/
 Disallow: /akroatis/
 Disallow: /glafka/
 Disallow: /eidiseis/
+Disallow: /skaki/
 
 Sitemap: https://tools.statistikosatlantas.com/sitemap.xml

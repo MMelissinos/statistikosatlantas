@@ -1,0 +1,3419 @@
+<!DOCTYPE html>
+<html lang="el" data-theme="dark" data-board-theme="glauka" data-piece-theme="staunton">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0a101d" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Γλαύκα Σκάκι">
+  <meta name="description" content="Σκάκι — Γλαύκα (Pro): Εγκαταστάσιμη εφαρμογή σκακιού με AI 400–2200 Elo, βιβλίο ECO, τακτικούς γρίφους και ανασκόπηση παρτίδας.">
+  <title>Σκάκι — Γλαύκα (Pro)</title>
+
+  <link rel="icon" href="icon-192.png?v=1" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png?v=1">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne Dark Palette — Midnight Observatory */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Shared Semantic & Foundation Tokens */
+      --positive: #52d19c;
+      --warning: #e8b954;
+      --focus: #dfaa5b;
+      --clock-danger-bg: rgba(242, 116, 116, 0.16);
+      --clock-active-bg: rgba(223, 170, 91, 0.14);
+
+      /* Fonts (Greek-native Manrope + Plus Jakarta Sans + JetBrains Mono) */
+      --font-headline: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'EB Garamond', serif;
+      --font-body: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type Scale (Tool Form) */
+      --display-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.65rem);
+      --headline-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+      --subhead-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+      --body-size: 0.9375rem;
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+
+      /* Radii & Effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 18% 8%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--error) 15%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.05em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Default Board Theme Tokens */
+      --sq-light: #d7ccb8;
+      --sq-dark: #4b5d78;
+      --sq-last-light: #e5d285;
+      --sq-last-dark: #8e8445;
+      --sq-select: rgba(223, 170, 91, 0.52);
+      --sq-premove: rgba(124, 196, 232, 0.45);
+      --sq-check: radial-gradient(circle, rgba(242, 92, 92, 0.92) 0%, rgba(210, 40, 40, 0.55) 55%, transparent 75%);
+      --sq-coord-light: #354259;
+      --sq-coord-dark: #e6dfd0;
+      --board-frame: #1c2a44;
+
+      /* Default Piece Theme Tokens */
+      --pw-fill: #f6f1e6;
+      --pw-stroke: #1b2230;
+      --pw-accent: #dfaa5b;
+      --pb-fill: #232a38;
+      --pb-stroke: #d7cfc0;
+      --pb-accent: #c59144;
+    }
+
+    /* Nocturne Light Adaptation */
+    [data-theme="light"] {
+      color-scheme: light;
+      --background: #f6f2e9;
+      --surface-container-low: #efe9dc;
+      --surface-container: #ffffff;
+      --surface-container-high: #e5decb;
+      --on-surface: #101829;
+      --on-surface-variant: #4a5568;
+      --outline: #8c826d;
+      --outline-variant: #d5ccb8;
+      --primary: #9c6514;
+      --on-primary: #f6f2e9;
+      --primary-container: #efe1c6;
+      --on-primary-container: #452a04;
+      --secondary: #5c6678;
+      --tertiary: #1b5e8a;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: #9c6514;
+      --clock-danger-bg: rgba(185, 28, 28, 0.14);
+      --clock-active-bg: rgba(156, 101, 20, 0.14);
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      --brass-glow: radial-gradient(circle at 18% 8%, rgba(156, 101, 20, 0.08), transparent 48%);
+    }
+
+    /* 12 Board Themes */
+    [data-board-theme="glauka"] { --sq-light: #dcd2bf; --sq-dark: #4c5f7a; --sq-coord-light: #344358; --sq-coord-dark: #eae3d5; --board-frame: #1d2b45; }
+    [data-board-theme="classic-wood"] { --sq-light: #f0d9b5; --sq-dark: #b58863; --sq-coord-light: #7c5838; --sq-coord-dark: #f7e6cb; --board-frame: #5b3c24; }
+    [data-board-theme="walnut"] { --sq-light: #e5cfa8; --sq-dark: #7d5336; --sq-coord-light: #5c3b24; --sq-coord-dark: #f2e1c4; --board-frame: #462b19; }
+    [data-board-theme="emerald"] { --sq-light: #eeeed2; --sq-dark: #769656; --sq-coord-light: #516b38; --sq-coord-dark: #f4f4de; --board-frame: #3e522b; }
+    [data-board-theme="ocean"] { --sq-light: #dee3e6; --sq-dark: #4f7b96; --sq-coord-light: #2e536b; --sq-coord-dark: #eef2f5; --board-frame: #254154; }
+    [data-board-theme="marble"] { --sq-light: #f2efe9; --sq-dark: #7d868c; --sq-coord-light: #4a5257; --sq-coord-dark: #f7f5f0; --board-frame: #43494d; }
+    [data-board-theme="slate"] { --sq-light: #cbd5e1; --sq-dark: #475569; --sq-coord-light: #334155; --sq-coord-dark: #e2e8f0; --board-frame: #1e293b; }
+    [data-board-theme="terracotta"] { --sq-light: #f1dec9; --sq-dark: #b85d43; --sq-coord-light: #7c3723; --sq-coord-dark: #faeadd; --board-frame: #6a2f1d; }
+    [data-board-theme="burgundy"] { --sq-light: #ebd9d5; --sq-dark: #843b43; --sq-coord-light: #5e242a; --sq-coord-dark: #f5eae8; --board-frame: #4b1d22; }
+    [data-board-theme="midnight-gold"] { --sq-light: #c8b68e; --sq-dark: #222938; --sq-coord-light: #1b212e; --sq-coord-dark: #e3d5b8; --board-frame: #131824; }
+    [data-board-theme="broadsheet"] { --sq-light: #f5f2ea; --sq-dark: #6d695f; --sq-coord-light: #3f3c35; --sq-coord-dark: #f8f6ef; --board-frame: #2c2a26; }
+    [data-board-theme="minimal-dusk"] { --sq-light: #dcd4e4; --sq-dark: #675b7c; --sq-coord-light: #413752; --sq-coord-dark: #ede8f2; --board-frame: #362e45; }
+
+    /* 10 Piece Styles Color Palettes */
+    [data-piece-theme="staunton"] { --pw-fill: #f7f2e7; --pw-stroke: #1b2230; --pw-accent: #dfaa5b; --pb-fill: #242b38; --pb-stroke: #dfd6c5; --pb-accent: #c59144; }
+    [data-piece-theme="neoclassic"] { --pw-fill: #ffffff; --pw-stroke: #222222; --pw-accent: #cccccc; --pb-fill: #1f1f1f; --pb-stroke: #f0f0f0; --pb-accent: #777777; }
+    [data-piece-theme="modern"] { --pw-fill: #f0f4f8; --pw-stroke: #1e293b; --pw-accent: #7cc4e8; --pb-fill: #1e293b; --pb-stroke: #cbd5e1; --pb-accent: #63b3ed; }
+    [data-piece-theme="ivory-gold"] { --pw-fill: #fff7df; --pw-stroke: #5b4018; --pw-accent: #dfaa5b; --pb-fill: #2f2314; --pb-stroke: #f0c975; --pb-accent: #dfaa5b; }
+    [data-piece-theme="minimal"] { --pw-fill: #f5f5f5; --pw-stroke: #2b2b2b; --pw-accent: #999999; --pb-fill: #2c2c2c; --pb-stroke: #e0e0e0; --pb-accent: #888888; }
+    [data-piece-theme="woodcut"] { --pw-fill: #ebd2a4; --pw-stroke: #3f2812; --pw-accent: #b88a4a; --pb-fill: #59361a; --pb-stroke: #ebd2a4; --pb-accent: #a67142; }
+    [data-piece-theme="observatory"] { --pw-fill: #e8eff7; --pw-stroke: #0e1c36; --pw-accent: #7cc4e8; --pb-fill: #122342; --pb-stroke: #9bc4e8; --pb-accent: #dfaa5b; }
+    [data-piece-theme="bavarian"] { --pw-fill: #f3ead3; --pw-stroke: #2e2418; --pw-accent: #b5653b; --pb-fill: #3d2c1e; --pb-stroke: #e8dcc0; --pb-accent: #c98657; }
+    [data-piece-theme="glass"] { --pw-fill: rgba(235, 245, 255, 0.88); --pw-stroke: #23476a; --pw-accent: #90cdf4; --pb-fill: rgba(24, 48, 74, 0.88); --pb-stroke: #9ecae8; --pb-accent: #4299e1; }
+    [data-piece-theme="unicode"] { --pw-fill: #f8f5ec; --pw-stroke: #1b2230; --pw-accent: #dfaa5b; --pb-fill: #1c222e; --pb-stroke: #e8e0cf; --pb-accent: #dfaa5b; }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Compact Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: max(var(--space-sm), env(safe-area-inset-top)) var(--space-md) var(--space-sm);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      object-fit: cover;
+      border: 1px solid var(--primary);
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+    }
+    .brand-pro-badge {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+      border-color: var(--primary);
+    }
+    .btn-accent-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .btn-accent-sky:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+    }
+    .btn-danger {
+      background: var(--coral-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-icon {
+      padding: 0 9px;
+      min-width: 36px;
+    }
+    .btn-sm {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 0.75rem;
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md) max(var(--space-md), env(safe-area-inset-bottom));
+      flex: 1;
+      align-items: start;
+    }
+    .workspace.panel-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .workspace.panel-collapsed .side-panel {
+      display: none;
+    }
+    .workspace * { min-width: 0; }
+
+    /* Board Column — Maximized Chessboard */
+    .board-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .board-layout {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 760px;
+    }
+    .board-center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      max-width: min(72vh, 660px);
+    }
+
+    /* Evaluation Bar */
+    .eval-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 26px;
+      flex-shrink: 0;
+      padding: 46px 0;
+      gap: 4px;
+    }
+    .eval-bar-wrap.hidden { display: none; }
+    .eval-bar-track {
+      position: relative;
+      width: 18px;
+      flex: 1;
+      min-height: 240px;
+      background: #1b2230;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .eval-bar-track.flipped {
+      justify-content: flex-start;
+    }
+    .eval-bar-white {
+      width: 100%;
+      height: 50%;
+      background: #f2ece1;
+      transition: height 320ms var(--ease-out);
+    }
+    .eval-score-label {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-align: center;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-height: 14px;
+    }
+
+    /* Compact Player Bars */
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 6px 10px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      box-shadow: var(--panel-highlight);
+      min-height: 44px;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .player-bar.active-turn {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--surface-container) 90%, var(--primary));
+    }
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .player-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+    }
+    .player-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .player-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .player-elo {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .turn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .player-bar.active-turn .turn-dot { opacity: 1; }
+    .captured-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 16px;
+      flex-wrap: wrap;
+    }
+    .cap-piece {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-piece svg { width: 100%; height: 100%; }
+    .mat-adv {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 4px;
+    }
+    .player-clock {
+      font-family: var(--font-label);
+      font-size: 1.08rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      min-width: 78px;
+      text-align: center;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .player-clock.active {
+      background: var(--clock-active-bg);
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+    .player-clock.low-time {
+      background: var(--clock-danger-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Chessboard Container */
+    .board-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 6px;
+      background: var(--board-frame);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .chessboard-grid {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .sq {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sq.light { background-color: var(--sq-light); }
+    .sq.dark { background-color: var(--sq-dark); }
+    .sq.last-move.light { background-color: var(--sq-last-light); }
+    .sq.last-move.dark { background-color: var(--sq-last-dark); }
+    .sq.selected::after,
+    .sq.premove::after,
+    .sq.in-check::after,
+    .sq.user-highlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .sq.selected::after { background: var(--sq-select); }
+    .sq.premove::after {
+      background: var(--sq-premove);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .sq.in-check::after { background: var(--sq-check); }
+    .sq.user-highlight::after { background: rgba(223, 170, 91, 0.48); }
+
+    /* Legal Move Indicators */
+    .sq.legal-dot::before {
+      content: "";
+      position: absolute;
+      width: 28%;
+      height: 28%;
+      border-radius: 50%;
+      background: rgba(16, 24, 41, 0.3);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .sq.dark.legal-dot::before { background: rgba(242, 236, 225, 0.3); }
+    .sq.legal-capture::before {
+      content: "";
+      position: absolute;
+      width: 84%;
+      height: 84%;
+      border-radius: 50%;
+      border: 4px solid rgba(16, 24, 41, 0.36);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .sq.dark.legal-capture::before { border-color: rgba(242, 236, 225, 0.36); }
+
+    /* Coordinates */
+    .sq-coord-rank, .sq-coord-file {
+      position: absolute;
+      font-family: var(--font-label);
+      font-size: clamp(0.55rem, 1.1vw, 0.7rem);
+      font-weight: 700;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .sq-coord-rank { top: 3px; left: 4px; }
+    .sq-coord-file { bottom: 3px; right: 4px; }
+    .sq.light .sq-coord-rank, .sq.light .sq-coord-file { color: var(--sq-coord-light); }
+    .sq.dark .sq-coord-rank, .sq.dark .sq-coord-file { color: var(--sq-coord-dark); }
+
+    /* Chess Piece Wrapper */
+    .piece-wrap {
+      width: 86%;
+      height: 86%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .piece-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.32));
+    }
+
+    /* Floating Drag Ghost */
+    .drag-ghost {
+      position: fixed;
+      width: 58px;
+      height: 58px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1.12);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+    .drag-ghost svg { width: 100%; height: 100%; }
+
+    /* SVG Arrow Overlay */
+    .board-arrows-svg {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Promotion Overlay */
+    .promo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 16, 29, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+      border-radius: var(--rounded-lg);
+    }
+    .promo-overlay.open { display: flex; }
+    .promo-box {
+      background: var(--surface-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .promo-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+    }
+    .promo-choices {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    .promo-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transition: border-color var(--dur-micro), transform var(--dur-micro);
+    }
+    .promo-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .promo-btn svg { width: 100%; height: 100%; }
+
+    /* Board Status Strip */
+    .board-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 6px 10px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      min-height: 34px;
+      flex-wrap: wrap;
+    }
+    .opening-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .eco-pill {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      background: var(--sky-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .status-banner-text {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+    .status-banner-text.alert { color: var(--primary); font-weight: 600; }
+    .status-banner-text.danger { color: var(--error); font-weight: 600; }
+    .status-banner-text.success { color: var(--positive); font-weight: 600; }
+
+    /* Side Panel */
+    .side-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 82px);
+      overflow: hidden;
+    }
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro), background-color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .tab-btn svg { width: 15px; height: 15px; }
+    .tab-btn:hover { color: var(--on-surface); background: var(--surface-container); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    .panel-body {
+      padding: var(--space-md);
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tab-pane { display: none; flex-direction: column; gap: var(--space-md); }
+    .tab-pane.active { display: flex; }
+
+    /* Form Controls & Labels */
+    .section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin: 0 0 6px 0;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 7px 10px;
+      color: var(--on-surface);
+      font-size: 0.85rem;
+    }
+    .select-ctrl { padding-right: 28px; }
+    .textarea-ctrl {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .well-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 10px;
+    }
+
+    /* Segmented Pill Controls */
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 6px;
+    }
+    .seg-btn {
+      padding: 7px 8px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .seg-btn:hover { color: var(--on-surface); border-color: var(--primary); }
+    .seg-btn.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Elo Slider & Readout */
+    .elo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .elo-badge {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--brass-tint);
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .elo-tier-caption {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Time Presets */
+    .time-presets {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .time-chip {
+      padding: 5px 4px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+    }
+    .time-chip:hover { border-color: var(--primary); color: var(--on-surface); }
+    .time-chip.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .custom-time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: end;
+      margin-top: 6px;
+    }
+
+    /* Move List */
+    .move-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .move-nav-bar .btn { flex: 1; }
+    .move-list-scroll {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      max-height: 210px;
+      min-height: 110px;
+      overflow-y: auto;
+      padding: 6px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+    }
+    .move-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr;
+      gap: 4px;
+      align-items: center;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+    .move-row:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .move-num { color: var(--on-surface-variant); font-size: 0.72rem; }
+    .move-cell {
+      padding: 2px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .move-cell:hover { background: var(--surface-container-high); }
+    .move-cell.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ECO Openings & Puzzles Lists */
+    .filter-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .catalog-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color var(--dur-micro);
+    }
+    .catalog-card:hover { border-color: var(--primary); }
+    .catalog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .catalog-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+    }
+    .catalog-moves {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+    }
+    .catalog-desc {
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Game Review */
+    .review-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-card-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .stat-card-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .eval-chart-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 8px;
+      min-height: 110px;
+    }
+    .move-quality {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .q-best { background: rgba(82, 209, 156, 0.22); color: var(--positive); }
+    .q-great { background: rgba(124, 196, 232, 0.22); color: var(--tertiary); }
+    .q-good { background: rgba(155, 168, 191, 0.16); color: var(--on-surface-variant); }
+    .q-inacc { background: rgba(232, 185, 84, 0.22); color: var(--warning); }
+    .q-mistake { background: rgba(224, 122, 95, 0.24); color: var(--data-4); }
+    .q-blunder { background: rgba(242, 116, 116, 0.24); color: var(--error); }
+
+    /* Appearance Swatch Grids */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .theme-swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+    .theme-swatch-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--brass-tint);
+      font-weight: 700;
+    }
+    .swatch-squares {
+      width: 36px;
+      height: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 2px;
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .swatch-squares i { display: block; width: 100%; height: 100%; }
+    .piece-style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .piece-style-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .piece-style-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--brass-tint);
+      font-weight: 700;
+    }
+    .piece-preview {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .piece-preview svg { width: 100%; height: 100%; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: var(--hairline);
+      font-size: 0.82rem;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+
+    /* Stats Table */
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.73rem;
+    }
+    .stats-table th {
+      text-align: left;
+      padding: 5px 6px;
+      color: var(--on-surface-variant);
+      border-bottom: var(--hairline-strong);
+      font-weight: 600;
+    }
+    .stats-table td {
+      padding: 5px 6px;
+      border-bottom: var(--hairline);
+      font-variant-numeric: tabular-nums;
+    }
+    .stats-table th.num, .stats-table td.num { text-align: right; }
+
+    /* Toast Notification */
+    .toast-bar {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-container-high);
+      border: 1px solid var(--primary);
+      color: var(--on-surface);
+      padding: 8px 16px;
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      z-index: 1000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-bar.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .side-panel {
+        max-height: none;
+      }
+      .board-center-col {
+        max-width: min(86vw, 620px);
+      }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(6px, env(safe-area-inset-top)) 10px 6px; }
+      .workspace { padding: 6px 8px max(16px, env(safe-area-inset-bottom)); gap: 10px; }
+      .board-layout { gap: 5px; }
+      .eval-bar-wrap { width: 18px; padding: 42px 0; }
+      .eval-bar-track { width: 12px; }
+      .board-center-col { max-width: 100%; }
+      .player-clock { min-width: 66px; font-size: 0.95rem; padding: 3px 6px; }
+      .tab-btn span { font-size: 0.62rem; }
+      .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="icon-192.png?v=1" alt="Λογότυπο Γλαύκα" class="brand-logo">
+        <div class="brand-text">
+          <h1 class="brand-title">
+            Σκάκι — Γλαύκα
+            <span class="brand-pro-badge">PRO</span>
+          </h1>
+          <span class="brand-sub" id="topbar-subtitle">Κλασικό Σκάκι • vs AI (1400 Elo)</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="startNewGame()" title="Νέα Παρτίδα">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Νέα Παρτίδα</span>
+        </button>
+        <button type="button" class="btn btn-accent-sky btn-sm" id="btn-hint" onclick="requestHint()" title="Υπόδειξη Κίνησης (Hint)">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+          <span>Hint</span>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" id="btn-undo" onclick="undoLastTurn()" title="Αναίρεση Κίνησης">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" onclick="flipBoard()" title="Αναστροφή Σκακιέρας">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" id="btn-sound" onclick="toggleSound()" title="Ήχοι">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" id="btn-theme" onclick="toggleDarkLight()" title="Θέμα Dark / Light">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" id="btn-pwa-install" onclick="handlePwaInstall()" title="Εγκατάσταση PWA">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" id="btn-toggle-panel" onclick="toggleSidePanel()" title="Απόκρυψη / Εμφάνιση Πάνελ">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="main-workspace">
+      <!-- Board Stage -->
+      <section class="board-stage" aria-label="Περιοχή Σκακιέρας">
+        <div class="board-layout">
+          <!-- Evaluation Bar -->
+          <div class="eval-bar-wrap" id="eval-bar-wrap" title="Αξιολόγηση θέσης">
+            <span class="eval-score-label" id="eval-score-top">0.0</span>
+            <div class="eval-bar-track" id="eval-bar-track">
+              <div class="eval-bar-white" id="eval-bar-white"></div>
+            </div>
+            <span class="eval-score-label" id="eval-score-bot"></span>
+          </div>
+
+          <div class="board-center-col">
+            <!-- Top Player Bar -->
+            <div class="player-bar" id="top-player-bar">
+              <div class="player-info">
+                <div class="player-avatar" id="top-player-avatar">
+                  <img src="icon-192.png?v=1" alt="Γλαύκα AI">
+                </div>
+                <div class="player-meta">
+                  <div class="player-name-row">
+                    <span class="turn-dot"></span>
+                    <span id="top-player-name">Γλαύκα AI</span>
+                    <span class="player-elo" id="top-player-elo">(1400)</span>
+                  </div>
+                  <div class="captured-row" id="top-captured"></div>
+                </div>
+              </div>
+              <div class="player-clock" id="top-clock">05:00</div>
+            </div>
+
+            <!-- Interactive 8x8 Board -->
+            <div class="board-frame" id="board-frame" oncontextmenu="return false;">
+              <div class="chessboard-grid" id="chessboard-grid"></div>
+              <svg class="board-arrows-svg" id="board-arrows-svg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+
+              <!-- Pawn Promotion Overlay -->
+              <div class="promo-overlay" id="promo-overlay">
+                <div class="promo-box">
+                  <div class="promo-title">Επιλογή Προαγωγής</div>
+                  <div class="promo-choices" id="promo-choices"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Player Bar -->
+            <div class="player-bar" id="bottom-player-bar">
+              <div class="player-info">
+                <div class="player-avatar" id="bottom-player-avatar">Λ</div>
+                <div class="player-meta">
+                  <div class="player-name-row">
+                    <span class="turn-dot"></span>
+                    <span id="bottom-player-name">Εσείς</span>
+                    <span class="player-elo" id="bottom-player-elo">Λευκά</span>
+                  </div>
+                  <div class="captured-row" id="bottom-captured"></div>
+                </div>
+              </div>
+              <div class="player-clock" id="bottom-clock">05:00</div>
+            </div>
+
+            <!-- Opening & Live Status Strip -->
+            <div class="board-status-strip">
+              <div class="opening-badge" id="opening-badge">
+                <span class="eco-pill" id="eco-code-pill">A00</span>
+                <span id="eco-name-text">Αρχική Θέση</span>
+              </div>
+              <div class="status-banner-text" id="game-status-text">Σειρά των Λευκών</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Tabbed Side Panel -->
+      <aside class="side-panel" id="side-panel" aria-label="Χειριστήρια και Ανάλυση">
+        <nav class="panel-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="game" onclick="switchTab('game')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span>Παρτίδα</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="openings" onclick="switchTab('openings')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Ανοίγματα</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="puzzles" onclick="switchTab('puzzles')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02z"/></svg>
+            <span>Γρίφοι</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="review" onclick="switchTab('review')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+            <span>Ανάλυση</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="style" onclick="switchTab('style')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span>Εμφάνιση</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="stats" onclick="switchTab('stats')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Προφίλ</span>
+          </button>
+        </nav>
+
+        <div class="panel-body">
+          <!-- TAB 1: GAME -->
+          <div class="tab-pane active" id="pane-game">
+            <div class="well-box">
+              <div class="section-label">Λειτουργία Παιχνιδιού</div>
+              <div class="seg-group">
+                <button type="button" class="seg-btn active" id="mode-ai-btn" onclick="setGameMode('ai')">Εναντίον AI</button>
+                <button type="button" class="seg-btn" id="mode-2p-btn" onclick="setGameMode('2p')">2 Παίκτες (Τοπικό)</button>
+              </div>
+
+              <div id="ai-config-block" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                <div class="elo-header">
+                  <label class="field-label" for="elo-slider">Δύναμη Μηχανής (Elo)</label>
+                  <span class="elo-badge" id="elo-display">1400 Elo</span>
+                </div>
+                <input type="range" id="elo-slider" min="400" max="2200" step="100" value="1400" oninput="setAiElo(this.value)">
+                <div class="elo-tier-caption" id="elo-tier-caption">Συλλογικός Παίκτης — ισορροπημένη τακτική όραση</div>
+
+                <div class="field-group">
+                  <span class="field-label">Παίζετε με</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn active" id="color-w-btn" onclick="setHumanColor('w')">Λευκά</button>
+                    <button type="button" class="seg-btn" id="color-b-btn" onclick="setHumanColor('b')">Μαύρα</button>
+                    <button type="button" class="seg-btn" id="color-r-btn" onclick="setHumanColor('random')">Τυχαίο</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clock Settings -->
+            <div class="well-box">
+              <div class="section-label">Χρονόμετρο (Λεπτά + Increment)</div>
+              <div class="time-presets">
+                <button type="button" class="time-chip" data-tc="1|0" onclick="applyTimeControl(1,0,this)">1+0</button>
+                <button type="button" class="time-chip" data-tc="2|1" onclick="applyTimeControl(2,1,this)">2+1</button>
+                <button type="button" class="time-chip" data-tc="3|0" onclick="applyTimeControl(3,0,this)">3+0</button>
+                <button type="button" class="time-chip" data-tc="3|2" onclick="applyTimeControl(3,2,this)">3+2</button>
+                <button type="button" class="time-chip active" data-tc="5|0" onclick="applyTimeControl(5,0,this)">5+0</button>
+                <button type="button" class="time-chip" data-tc="5|3" onclick="applyTimeControl(5,3,this)">5+3</button>
+                <button type="button" class="time-chip" data-tc="10|0" onclick="applyTimeControl(10,0,this)">10+0</button>
+                <button type="button" class="time-chip" data-tc="0|0" onclick="applyTimeControl(0,0,this)">Χωρίς</button>
+              </div>
+              <div class="custom-time-row">
+                <div class="field-group">
+                  <label class="field-label" for="custom-min">Λεπτά</label>
+                  <input type="number" id="custom-min" class="input-ctrl" min="0" max="180" value="5">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="custom-inc">Προσθήκη (δ)</label>
+                  <input type="number" id="custom-inc" class="input-ctrl" min="0" max="60" value="0">
+                </div>
+                <button type="button" class="btn btn-sm" onclick="applyCustomTime()">Ορισμός</button>
+              </div>
+            </div>
+
+            <!-- Move History & Navigation -->
+            <div class="field-group">
+              <div class="elo-header">
+                <div class="section-label" style="margin:0;">Ιστορικό Κινήσεων</div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-danger btn-sm" id="btn-resign" onclick="resignGame(this)">Παραίτηση</button>
+                  <button type="button" class="btn btn-sm" onclick="offerDraw()">Ισοπαλία</button>
+                </div>
+              </div>
+              <div class="move-list-scroll" id="move-list-scroll"></div>
+              <div class="move-nav-bar">
+                <button type="button" class="btn btn-sm" onclick="jumpToPly(0)" title="Αρχή">|&lt;</button>
+                <button type="button" class="btn btn-sm" onclick="jumpToPly(viewPly - 1)" title="Προηγούμενη">&lt;</button>
+                <button type="button" class="btn btn-sm" onclick="jumpToPly(viewPly + 1)" title="Επόμενη">&gt;</button>
+                <button type="button" class="btn btn-sm" onclick="jumpToPly(gameHistory.length)" title="Τελευταία">&gt;|</button>
+              </div>
+            </div>
+
+            <!-- PGN & FEN Import / Export -->
+            <div class="well-box" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="section-label" style="margin:0;">Εισαγωγή / Εξαγωγή FEN &amp; PGN</div>
+              <div class="field-group">
+                <label class="field-label" for="fen-input">Θέση FEN</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="fen-input" class="input-ctrl" style="font-family:var(--font-label); font-size:0.73rem;">
+                  <button type="button" class="btn btn-sm" onclick="loadFromFenInput()">Φόρτωση</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pgn-textarea">Παρτίδα PGN</label>
+                <textarea id="pgn-textarea" class="textarea-ctrl" placeholder="Επικολλήστε κινήσεις PGN (π.χ. 1. e4 e5 2. Nf3 Nc6)..."></textarea>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" onclick="loadFromPgnInput()">Εισαγωγή PGN</button>
+                <button type="button" class="btn btn-sm" onclick="copyPgn()">Αντιγραφή PGN</button>
+                <button type="button" class="btn btn-sm" onclick="downloadPgn()">Λήψη .pgn</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: ECO OPENINGS -->
+          <div class="tab-pane" id="pane-openings">
+            <div class="field-group">
+              <label class="field-label" for="opening-search">Αναζήτηση Ανοίγματος (ECO / Όνομα)</label>
+              <input type="text" id="opening-search" class="input-ctrl" placeholder="π.χ. Σικελική, C50, Ινδική..." oninput="renderOpeningsList()">
+            </div>
+            <div class="filter-pills" id="eco-family-pills">
+              <button type="button" class="filter-pill active" onclick="setEcoFilter('ALL', this)">Όλα (50)</button>
+              <button type="button" class="filter-pill" onclick="setEcoFilter('A', this)">A • Πλάγια</button>
+              <button type="button" class="filter-pill" onclick="setEcoFilter('B', this)">B • Ημιανοιχτά</button>
+              <button type="button" class="filter-pill" onclick="setEcoFilter('C', this)">C • Ανοιχτά</button>
+              <button type="button" class="filter-pill" onclick="setEcoFilter('D', this)">D • Κλειστά</button>
+              <button type="button" class="filter-pill" onclick="setEcoFilter('E', this)">E • Ινδικά</button>
+            </div>
+            <div class="catalog-list" id="openings-list"></div>
+          </div>
+
+          <!-- TAB 3: TACTICAL PUZZLES -->
+          <div class="tab-pane" id="pane-puzzles">
+            <div class="well-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div class="section-label" style="margin:0;">Αξιολόγηση Γρίφων</div>
+                <div style="font-family:var(--font-label); font-size:1.1rem; font-weight:700; color:var(--primary);" id="puzzle-user-elo">1200</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="field-label">Λυμένοι</div>
+                <div style="font-family:var(--font-label); font-weight:700;" id="puzzle-solved-count">0 / 40</div>
+              </div>
+            </div>
+
+            <div class="filter-pills" id="puzzle-tier-pills">
+              <button type="button" class="filter-pill active" onclick="setPuzzleFilter('ALL', this)">Όλοι (40)</button>
+              <button type="button" class="filter-pill" onclick="setPuzzleFilter('1', this)">700–1000</button>
+              <button type="button" class="filter-pill" onclick="setPuzzleFilter('2', this)">1100–1400</button>
+              <button type="button" class="filter-pill" onclick="setPuzzleFilter('3', this)">1500–1800</button>
+              <button type="button" class="filter-pill" onclick="setPuzzleFilter('4', this)">1900–2200</button>
+            </div>
+
+            <div class="well-box" id="active-puzzle-box" style="display:none; flex-direction:column; gap:8px;">
+              <div class="catalog-head">
+                <span class="catalog-title" id="active-puzzle-title">Γρίφος #1</span>
+                <span class="eco-pill" id="active-puzzle-rating">900 Elo</span>
+              </div>
+              <p class="catalog-desc" id="active-puzzle-prompt">Βρείτε την καλύτερη κίνηση!</p>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-accent-sky btn-sm" onclick="puzzleHint()">Υπόδειξη Γρίφου</button>
+                <button type="button" class="btn btn-sm" onclick="retryActivePuzzle()">Επανάληψη</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="nextPuzzle()">Επόμενος Γρίφος</button>
+                <button type="button" class="btn btn-sm" onclick="exitPuzzleMode()">Έξοδος</button>
+              </div>
+            </div>
+
+            <div class="catalog-list" id="puzzles-list"></div>
+          </div>
+
+          <!-- TAB 4: GAME REVIEW -->
+          <div class="tab-pane" id="pane-review">
+            <div class="well-box" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="section-label" style="margin:0;">Ανασκόπηση Παρτίδας (Engine Review)</div>
+              <p class="catalog-desc">Αξιολογεί κάθε κίνηση της τρέχουσας παρτίδας, υπολογίζει ακρίβεια (%) και εντοπίζει λάθη ή εξαιρετικές κινήσεις.</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-run-review" onclick="runGameReview()">Έναρξη Ανασκόπησης</button>
+                <button type="button" class="btn btn-accent-sky btn-sm" id="btn-play-from-here" onclick="playFromCurrentPly()">Παίξε από εδώ</button>
+              </div>
+            </div>
+
+            <div class="review-summary-grid" id="review-summary-grid" style="display:none;">
+              <div class="stat-card">
+                <span class="stat-card-label">Ακρίβεια Λευκών</span>
+                <span class="stat-card-val" id="rev-acc-w">—%</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card-label">Ακρίβεια Μαύρων</span>
+                <span class="stat-card-val" id="rev-acc-b">—%</span>
+              </div>
+            </div>
+
+            <div class="eval-chart-box" id="review-chart-box">
+              <div class="field-label" style="margin-bottom:4px;">Γράφημα Αξιολόγησης (Κλικ για μετάβαση)</div>
+              <svg id="review-eval-svg" viewBox="0 0 360 90" style="width:100%; height:90px; display:block;"></svg>
+            </div>
+
+            <div class="catalog-list" id="review-moves-list" style="max-height:280px;"></div>
+          </div>
+
+          <!-- TAB 5: APPEARANCE & AUDIO -->
+          <div class="tab-pane" id="pane-style">
+            <div>
+              <div class="section-label">Θέματα Σκακιέρας (12)</div>
+              <div class="theme-grid" id="board-themes-grid"></div>
+            </div>
+
+            <div>
+              <div class="section-label">Στυλ Πιονιών (10)</div>
+              <div class="piece-style-grid" id="piece-styles-grid"></div>
+            </div>
+
+            <div class="well-box">
+              <div class="section-label">Κανόνες &amp; Βοηθήματα</div>
+              <div class="toggle-row">
+                <label for="chk-autoqueen">Αυτόματη Προαγωγή σε Βασίλισσα (Auto-Queen)</label>
+                <input type="checkbox" id="chk-autoqueen" onchange="updatePreference('autoQueen', this.checked)">
+              </div>
+              <div class="toggle-row">
+                <label for="chk-premove">Ενεργοποίηση Premove (όσο σκέφτεται το AI)</label>
+                <input type="checkbox" id="chk-premove" checked onchange="updatePreference('premove', this.checked)">
+              </div>
+              <div class="toggle-row">
+                <label for="chk-evalbar">Εμφάνιση Μπάρας Αξιολόγησης</label>
+                <input type="checkbox" id="chk-evalbar" checked onchange="updatePreference('showEvalBar', this.checked)">
+              </div>
+              <div class="toggle-row">
+                <label for="chk-coords">Συντεταγμένες Σκακιέρας (a-h, 1-8)</label>
+                <input type="checkbox" id="chk-coords" checked onchange="updatePreference('showCoords', this.checked)">
+              </div>
+              <div class="toggle-row">
+                <label for="chk-legal">Επισήμανση Νόμιμων Κινήσεων</label>
+                <input type="checkbox" id="chk-legal" checked onchange="updatePreference('showLegal', this.checked)">
+              </div>
+              <div class="toggle-row">
+                <label for="chk-sound">Ήχοι Web Audio</label>
+                <input type="checkbox" id="chk-sound" checked onchange="updatePreference('soundEnabled', this.checked)">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: PROFILE & STATS -->
+          <div class="tab-pane" id="pane-stats">
+            <div class="review-summary-grid">
+              <div class="stat-card">
+                <span class="stat-card-label">Εκτιμώμενο Elo</span>
+                <span class="stat-card-val" id="profile-elo-val">1200</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card-label">Παρτίδες / Νίκες</span>
+                <span class="stat-card-val" id="profile-wdl-val">0 / 0</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-label">Επιδόσεις ανά Επίπεδο AI (400–2200 Elo)</div>
+              <div class="well-box" style="max-height:220px; overflow-y:auto; padding:6px;">
+                <table class="stats-table">
+                  <thead>
+                    <tr>
+                      <th>Elo AI</th>
+                      <th class="num">Π</th>
+                      <th class="num">Ν</th>
+                      <th class="num">Ι</th>
+                      <th class="num">Η</th>
+                      <th class="num">% Νικών</th>
+                    </tr>
+                  </thead>
+                  <tbody id="elo-stats-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-label">Πρόσφατες Παρτίδες</div>
+              <div class="catalog-list" id="recent-games-list" style="max-height:170px;"></div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="exportProfileJson()">Εξαγωγή Προφίλ (JSON)</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-reset-stats" onclick="resetProfileStats(this)">Μηδενισμός Στατιστικών</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Floating Drag Piece -->
+  <div class="drag-ghost" id="drag-ghost" aria-hidden="true"></div>
+
+  <!-- Toast Banner -->
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, THEMES & STATIC DATASETS (50 ECO OPENINGS, 40 PUZZLES)
+    // =========================================================================
+
+    const BOARD_THEMES = [
+      { id: `glauka`, name: `Γλαύκα Νύχτα`, l: `#dcd2bf`, d: `#4c5f7a` },
+      { id: `classic-wood`, name: `Κλασικό Ξύλο`, l: `#f0d9b5`, d: `#b58863` },
+      { id: `walnut`, name: `Καρυδιά`, l: `#e5cfa8`, d: `#7d5336` },
+      { id: `emerald`, name: `Σμαραγδί`, l: `#eeeed2`, d: `#769656` },
+      { id: `ocean`, name: `Θαλασσί`, l: `#dee3e6`, d: `#4f7b96` },
+      { id: `marble`, name: `Μάρμαρο`, l: `#f2efe9`, d: `#7d868c` },
+      { id: `slate`, name: `Σχιστόλιθος`, l: `#cbd5e1`, d: `#475569` },
+      { id: `terracotta`, name: `Τερρακότα`, l: `#f1dec9`, d: `#b85d43` },
+      { id: `burgundy`, name: `Βουργουνδία`, l: `#ebd9d5`, d: `#843b43` },
+      { id: `midnight-gold`, name: `Χρυσός & Έβενος`, l: `#c8b68e`, d: `#222938` },
+      { id: `broadsheet`, name: `Εφημερίδα`, l: `#f5f2ea`, d: `#6d695f` },
+      { id: `minimal-dusk`, name: `Λεβάντα`, l: `#dcd4e4`, d: `#675b7c` }
+    ];
+
+    const PIECE_STYLES = [
+      { id: `staunton`, name: `Κλασικό Staunton` },
+      { id: `neoclassic`, name: `Νεοκλασικό` },
+      { id: `modern`, name: `Μοντέρνο Γεωμετρικό` },
+      { id: `ivory-gold`, name: `Χρυσό & Ελεφαντόδοντο` },
+      { id: `minimal`, name: `Μινιμαλίστικο` },
+      { id: `woodcut`, name: `Ξυλογλυπτικό` },
+      { id: `observatory`, name: `Παρατηρητήριο` },
+      { id: `bavarian`, name: `Βαυαρικό` },
+      { id: `glass`, name: `Κρυστάλλινο` },
+      { id: `unicode`, name: `Τυπογραφικό Unicode` }
+    ];
+
+    const ELO_TIERS = {
+      400: `Πρωτάρης — συχνές απροσεξίες, ιδανικό για εκμάθηση`,
+      500: `Αρχάριος — μαθαίνει την αξία των κομματιών`,
+      600: `Αρχάριος+ — βλέπει άμεσες απειλές 1 κίνησης`,
+      700: `Ερασιτέχνης — βασική ανάπτυξη στο κέντρο`,
+      800: `Ερασιτέχνης+ — εντοπίζει απλά πιρούνια και καρφώματα`,
+      900: `Μέσος Αρχάριος — αποφεύγει προφανή λάθη`,
+      1000: `Καθημερινός Παίκτης — αξιοποιεί ελεύθερα κομμάτια`,
+      1100: `Ενδιάμεσος — τακτική επίγνωση 2 κινήσεων`,
+      1200: `Ενδιάμεσος+ — σταθερό παιχνίδι ανοίγματος`,
+      1300: `Δυνατός Ερασιτέχνης — καλή δομή πιονιών`,
+      1400: `Συλλογικός Παίκτης — ισορροπημένη τακτική όραση`,
+      1500: `Συλλογικός+ — τιμωρεί τακτικά σφάλματα`,
+      1600: `Προχωρημένος — ακριβής υπολογισμός ανταλλαγών`,
+      1700: `Προχωρημένος+ — ισχυρό παιχνίδι φινάλε`,
+      1800: `Ισχυρός Υποψήφιος — βαθύτερη αναζήτηση συνδυασμών`,
+      1900: `Ειδικός — αδυσώπητη τακτική πίεση`,
+      2000: `Υποψήφιος Μάστερ — υψηλή ακρίβεια & στρατηγική`,
+      2100: `Μάστερ — σχεδόν άψογος τακτικός υπολογισμός`,
+      2200: `Γκραντμάστερ AI — μέγιστο βάθος & μηδενικά λάθη`
+    };
+
+    const ECO_OPENINGS = [
+      { eco: `A00`, fam: `A`, name: `Πολωνικό Άνοιγμα (Sokolsky)`, san: [`b4`], desc: `Επιθετική ώθηση στην πτέρυγα της Βασίλισσας με φιανκέτο Bb2.` },
+      { eco: `A01`, fam: `A`, name: `Επίθεση Nimzowitsch-Larsen`, san: [`b3`], desc: `Υπερμοντέρνος έλεγχος του κέντρου από μακριά με τον αξιωματικό στο b2.` },
+      { eco: `A02`, fam: `A`, name: `Άνοιγμα Bird`, san: [`f4`], desc: `Άμεσος έλεγχος του τετραγώνου e5 με ασύμμετρες επιθέσεις.` },
+      { eco: `A04`, fam: `A`, name: `Άνοιγμα Réti / Zukertort`, san: [`Nf3`], desc: `Ευέλικτη ανάπτυξη που κρατά ανοιχτές πολλές μεταθέσεις.` },
+      { eco: `A06`, fam: `A`, name: `Σύστημα Réti (1. Nf3 d5)`, san: [`Nf3`, `d5`], desc: `Προετοιμασία πίεσης στο κέντρο με c4 και g3.` },
+      { eco: `A09`, fam: `A`, name: `Γκαμπί Réti`, san: [`Nf3`, `d5`, `c4`], desc: `Υπερμοντέρνα προσβολή του πιονιού d5 από το πλάι.` },
+      { eco: `A10`, fam: `A`, name: `Αγγλικό Άνοιγμα`, san: [`c4`], desc: `Στρατηγικός έλεγχος του d5 με ασύμμετρες δομές.` },
+      { eco: `A20`, fam: `A`, name: `Αγγλικό: Αντίστροφη Σικελική`, san: [`c4`, `e5`], desc: `Τα Λευκά παίζουν Σικελική Άμυνα με έναν επιπλέον χρόνο.` },
+      { eco: `A45`, fam: `A`, name: `Επίθεση Trompowsky`, san: [`d4`, `Nf6`, `Bg5`], desc: `Άμεση απειλή διπλασιασμού πιονιών με Bxf6.` },
+      { eco: `A80`, fam: `A`, name: `Ολλανδική Άμυνα`, san: [`d4`, `f5`], desc: `Μαχητική αντεπίθεση των Μαύρων στην πτέρυγα του Βασιλιά.` },
+
+      { eco: `B00`, fam: `B`, name: `Άμυνα Nimzowitsch`, san: [`e4`, `Nc6`], desc: `Προκαλεί τα Λευκά να καταλάβουν το κέντρο για να το υπονομεύσουν.` },
+      { eco: `B01`, fam: `B`, name: `Σκανδιναβική Άμυνα`, san: [`e4`, `d5`, `exd5`, `Qxd5`], desc: `Άμεση σύγκρουση στο κέντρο από την πρώτη κιόλας κίνηση.` },
+      { eco: `B02`, fam: `B`, name: `Άμυνα Alekhine`, san: [`e4`, `Nf6`], desc: `Παρασύρει τα λευκά πιόνια μπροστά ώστε να γίνουν στόχοι.` },
+      { eco: `B06`, fam: `B`, name: `Μοντέρνα Άμυνα (Robatsch)`, san: [`e4`, `g6`], desc: `Καθαρό φιανκέτο Bg7 με καθυστέρηση της ανάπτυξης ίππων.` },
+      { eco: `B07`, fam: `B`, name: `Άμυνα Pirc`, san: [`e4`, `d6`, `d4`, `Nf6`, `Nc3`], desc: `Ευέλικτη υπερμοντέρνα άμυνα με αντεπίθεση στο κέντρο.` },
+      { eco: `B10`, fam: `B`, name: `Άμυνα Caro-Kann`, san: [`e4`, `c6`], desc: `Ακλόνητη δομή πιονιών για ασφαλές φινάλε.` },
+      { eco: `B12`, fam: `B`, name: `Caro-Kann: Βαριάντα Προώθησης`, san: [`e4`, `c6`, `d4`, `d5`, `e5`], desc: `Τα Λευκά κερδίζουν χώρο, τα Μαύρα αναπτύσσουν τον Bf5.` },
+      { eco: `B20`, fam: `B`, name: `Σικελική Άμυνα`, san: [`e4`, `c5`], desc: `Η πιο δυναμική και μαχητική απάντηση στο 1. e4.` },
+      { eco: `B22`, fam: `B`, name: `Σικελική: Βαριάντα Alapin`, san: [`e4`, `c5`, `c3`], desc: `Στοχεύει σε γρήγορο d4 για γερό κέντρο πιονιών.` },
+      { eco: `B50`, fam: `B`, name: `Ανοιχτή Σικελική`, san: [`e4`, `c5`, `Nf3`, `d6`, `d4`, `cxd4`, `Nxd4`], desc: `Η κεντρική μάχη της Σικελικής με ανοιχτή στήλη c.` },
+      { eco: `B90`, fam: `B`, name: `Σικελική: Βαριάντα Najdorf`, san: [`e4`, `c5`, `Nf3`, `d6`, `d4`, `cxd4`, `Nxd4`, `Nf6`, `Nc3`, `a6`], desc: `Η κορυφαία βαριάντα της Σικελικής με έλεγχο του b5.` },
+
+      { eco: `C00`, fam: `C`, name: `Γαλλική Άμυνα`, san: [`e4`, `e6`], desc: `Προετοιμάζει το ...d5 με στέρεη αλυσίδα πιονιών.` },
+      { eco: `C02`, fam: `C`, name: `Γαλλική: Βαριάντα Προώθησης`, san: [`e4`, `e6`, `d4`, `d5`, `e5`], desc: `Κλειστό κέντρο: τα Μαύρα πιέζουν το d4 με ...c5.` },
+      { eco: `C11`, fam: `C`, name: `Γαλλική: Κλασική Βαριάντα`, san: [`e4`, `e6`, `d4`, `d5`, `Nc3`, `Nf6`], desc: `Οξύ παιχνίδι γύρω από το κεντρικό τετράγωνο e5.` },
+      { eco: `C20`, fam: `C`, name: `Ανοιχτή Παρτίδα (1. e4 e5)`, san: [`e4`, `e5`], desc: `Κλασικός συμμετρικός αγώνας για το κέντρο.` },
+      { eco: `C23`, fam: `C`, name: `Άνοιγμα του Αξιωματικού`, san: [`e4`, `e5`, `Bc4`], desc: `Απευθείας στόχευση στο αδύναμο σημείο f7.` },
+      { eco: `C25`, fam: `C`, name: `Παρτίδα της Βιέννης`, san: [`e4`, `e5`, `Nc3`], desc: `Υποστηρίζει το e4 και προετοιμάζει το f4.` },
+      { eco: `C30`, fam: `C`, name: `Γκαμπί του Βασιλιά`, san: [`e4`, `e5`, `f4`], desc: `Ρομαντική θυσία πιονιού για ταχύτατο άνοιγμα της στήλης f.` },
+      { eco: `C42`, fam: `C`, name: `Άμυνα Petrov (Ρωσική)`, san: [`e4`, `e5`, `Nf3`, `Nf6`], desc: `Συμμετρική αντεπίθεση στο πιόνι e4.` },
+      { eco: `C44`, fam: `C`, name: `Σκωτσέζικη Παρτίδα`, san: [`e4`, `e5`, `Nf3`, `Nc6`, `d4`], desc: `Άμεσο άνοιγμα του κέντρου από την 3η κίνηση.` },
+      { eco: `C50`, fam: `C`, name: `Ιταλική Παρτίδα`, san: [`e4`, `e5`, `Nf3`, `Nc6`, `Bc4`], desc: `Κλασική ανάπτυξη με πίεση στο f7 και προετοιμασία c3-d4.` },
+      { eco: `C55`, fam: `C`, name: `Ιταλική: Άμυνα Δύο Ίππων`, san: [`e4`, `e5`, `Nf3`, `Nc6`, `Bc4`, `Nf6`], desc: `Τα Μαύρα αντεπιτίθενται άμεσα στο e4.` },
+      { eco: `C60`, fam: `C`, name: `Ισπανική Παρτίδα (Ruy Lopez)`, san: [`e4`, `e5`, `Nf3`, `Nc6`, `Bb5`], desc: `Η βασίλισσα των ανοιγμάτων: πίεση στον υπερασπιστή του e5.` },
+      { eco: `C65`, fam: `C`, name: `Ισπανική: Άμυνα Βερολίνου`, san: [`e4`, `e5`, `Nf3`, `Nc6`, `Bb5`, `Nf6`], desc: `Ατσάλινη άμυνα υψηλού επιπέδου.` },
+
+      { eco: `D00`, fam: `D`, name: `Γκαμπί Blackmar-Diemer`, san: [`d4`, `d5`, `e4`], desc: `Επιθετική θυσία πιονιού για γρήγορο προβάδισμα ανάπτυξης.` },
+      { eco: `D02`, fam: `D`, name: `Σύστημα Λονδίνου (London)`, san: [`d4`, `d5`, `Nf3`, `Nf6`, `Bf4`], desc: `Πολύ σταθερό, αξιόπιστο σχήμα με πυραμίδα c3-d4-e3.` },
+      { eco: `D06`, fam: `D`, name: `Γκαμπί της Βασίλισσας`, san: [`d4`, `d5`, `c4`], desc: `Αμφισβήτηση του κέντρου με προσφορά του πιονιού c4.` },
+      { eco: `D10`, fam: `D`, name: `Σλαβική Άμυνα`, san: [`d4`, `d5`, `c4`, `c6`], desc: `Υποστηρίζει το d5 χωρίς να κλείνει τον λευκοτετράγωνο αξιωματικό.` },
+      { eco: `D20`, fam: `D`, name: `Αποδεκτό Γκαμπί Βασίλισσας`, san: [`d4`, `d5`, `c4`, `dxc4`], desc: `Τα Μαύρα δέχονται προσωρινά το πιόνι για ελεύθερο παιχνίδι.` },
+      { eco: `D30`, fam: `D`, name: `Μη Αποδεκτό Γκαμπί Βασίλισσας`, san: [`d4`, `d5`, `c4`, `e6`], desc: `Κλασικό, βραχώδες οχυρό στο d5.` },
+      { eco: `D35`, fam: `D`, name: `QGD: Βαριάντα Ανταλλαγής`, san: [`d4`, `d5`, `c4`, `e6`, `Nc3`, `Nf6`, `cxd5`, `exd5`], desc: `Καθορίζει δομή Κάρλσμπαντ για επίθεση μειονότητας.` },
+      { eco: `D70`, fam: `D`, name: `Άμυνα Grünfeld`, san: [`d4`, `Nf6`, `c4`, `g6`, `Nc3`, `d5`], desc: `Τα Μαύρα αφήνουν λευκό κέντρο για να το διαλύσουν με ...c5.` },
+
+      { eco: `E00`, fam: `E`, name: `Καταλανικό Άνοιγμα`, san: [`d4`, `Nf6`, `c4`, `e6`, `g3`], desc: `Συνδυασμός Γκαμπί Βασίλισσας με ισχυρό αξιωματικό στο g2.` },
+      { eco: `E04`, fam: `E`, name: `Ανοιχτό Καταλανικό`, san: [`d4`, `Nf6`, `c4`, `e6`, `g3`, `d5`, `Bg2`, `dxc4`], desc: `Η μακρά διαγώνιος h1-a8 πιέζει ασφυκτικά την πτέρυγα Βασίλισσας.` },
+      { eco: `E10`, fam: `E`, name: `Ινδικό: Προετοιμασία Βασίλισσας`, san: [`d4`, `Nf6`, `c4`, `e6`, `Nf3`, `b6`], desc: `Αποφεύγει το Nc3 και ετοιμάζει Bb7.` },
+      { eco: `E15`, fam: `E`, name: `Ινδική Άμυνα της Βασίλισσας`, san: [`d4`, `Nf6`, `c4`, `e6`, `Nf3`, `b6`, `g3`], desc: `Μάχη για τον έλεγχο της μεγάλης διαγωνίου.` },
+      { eco: `E20`, fam: `E`, name: `Νιμζοϊνδική Άμυνα`, san: [`d4`, `Nf6`, `c4`, `e6`, `Nc3`, `Bb4`], desc: `Κάρφωμα του Nc3 για έλεγχο του e4.` },
+      { eco: `E60`, fam: `E`, name: `Βασιλική Ινδική Άμυνα`, san: [`d4`, `Nf6`, `c4`, `g6`], desc: `Δυναμικό αντεπιθετικό σχήμα με ...e5 ή ...c5.` },
+      { eco: `E70`, fam: `E`, name: `Βασιλική Ινδική: Κλασική`, san: [`d4`, `Nf6`, `c4`, `g6`, `Nc3`, `Bg7`, `e4`, `d6`], desc: `Θεαματικές επιθέσεις σε αντίθετες πτέρυγες.` },
+      { eco: `E80`, fam: `E`, name: `Βασιλική Ινδική: Σύστημα Sämisch`, san: [`d4`, `Nf6`, `c4`, `g6`, `Nc3`, `Bg7`, `e4`, `d6`, `f3`], desc: `Πανίσχυρο κέντρο των Λευκών που θωρακίζει το e4.` }
+    ];
+
+    const PUZZLES = [
+      { id: 1, tier: 1, rating: 750, title: `Ματ του Σχολιάρη`, theme: `Ματ σε 1`, fen: `r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4`, moves: [`h5f7`], prompt: `Χτυπήστε το αδύναμο τετράγωνο f7 για άμεσο ματ.` },
+      { id: 2, tier: 1, rating: 780, title: `Ματ Τελευταίας Γραμμής`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1`, moves: [`d1d8`], prompt: `Ο μαύρος βασιλιάς είναι παγιδευμένος πίσω από τα πιόνια του.` },
+      { id: 3, tier: 1, rating: 810, title: `Ματ του Ανοήτου (Μαύρα)`, theme: `Ματ σε 1`, fen: `rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2`, moves: [`d8h4`], prompt: `Η διαγώνιος e1-h4 έμεινε αφύλακτη — ματ με τα Μαύρα.` },
+      { id: 4, tier: 1, rating: 840, title: `Αραβικό Ματ`, theme: `Ματ σε 1`, fen: `7k/pp3p2/5N2/8/8/8/PP6/6KR w - - 0 1`, moves: [`h1h7`], prompt: `Ο ίππος f6 καλύπτει το g8 και στηρίζει το τετράγωνο h7.` },
+      { id: 5, tier: 1, rating: 870, title: `Επίθεση στην Εστία f7`, theme: `Ματ σε 1`, fen: `r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P3/3P1Q2/PPP2PPP/RNB1K1NR w KQkq - 0 5`, moves: [`f3f7`], prompt: `Η μπαταρία Βασίλισσας-Αξιωματικού ολοκληρώνει το ματ.` },
+      { id: 6, tier: 1, rating: 900, title: `Τριπλό Πιρούνι Ίππου`, theme: `Πιρούνι`, fen: `r3k2r/ppp2ppp/8/1N1q4/8/8/PPPP1PPP/R1BQK2R w KQkq - 0 1`, moves: [`b5c7`], prompt: `Κερδίστε τη μαύρη Βασίλισσα με τριπλό πιρούνι ίππου!` },
+      { id: 7, tier: 1, rating: 920, title: `Διείσδυση στην 8η Γραμμή`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/5Q2/5PPP/6K1 w - - 0 1`, moves: [`f3a8`], prompt: `Αξιοποιήστε τη λευκή βασίλισσα στην ελεύθερη 8η γραμμή.` },
+      { id: 8, tier: 1, rating: 940, title: `Αντιπαράθεση & Ματ Πύργου`, theme: `Ματ σε 1`, fen: `4k3/8/4K3/8/8/8/8/R7 w - - 0 1`, moves: [`a1a8`], prompt: `Ο λευκός βασιλιάς φράζει τη διαφυγή — δώστε ματ.` },
+      { id: 9, tier: 1, rating: 970, title: `Στήριξη Αξιωματικού b3`, theme: `Ματ σε 1`, fen: `5rk1/5ppp/8/8/8/1B6/5PPP/5Q1K w - - 0 1`, moves: [`f1f7`], prompt: `Ο αξιωματικός b3 καλύπτει το f7 — ολοκληρώστε την επίθεση.` },
+      { id: 10, tier: 1, rating: 1000, title: `Ματ 1ης Γραμμής (Μαύρα)`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/8/2r2PPP/6K1 b - - 0 1`, moves: [`c2c1`], prompt: `Η 1η γραμμή των Λευκών είναι εντελώς ανοιχτή — ματ με τα Μαύρα.` },
+
+      { id: 11, tier: 2, rating: 1120, title: `Θυσία Αντιπερισπασμού`, theme: `Ματ σε 2`, fen: `3q2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1`, moves: [`e2e8`, `d8e8`, `e1e8`], prompt: `Τραβήξτε τη μαύρη βασίλισσα από την 8η γραμμή.` },
+      { id: 12, tier: 2, rating: 1150, title: `Ανταλλαγή στην 8η Γραμμή`, theme: `Ματ σε 2`, fen: `r5k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1`, moves: [`d2d8`, `a8d8`, `d1d8`], prompt: `Θυσιάστε τη Βασίλισσα στο d8 για να κλείσει ο Πύργος το ματ.` },
+      { id: 13, tier: 2, rating: 1190, title: `Κάρφωμα στη Στήλη e`, theme: `Κάρφωμα`, fen: `4k3/4q3/8/8/8/8/4R3/4K3 w - - 0 1`, moves: [`e2e7`], prompt: `Αποσπάστε τη βασίλισσα που βρίσκεται καρφωμένη μπροστά από τον βασιλιά.` },
+      { id: 14, tier: 2, rating: 1220, title: `Αποκεφαλισμός Πύργου`, theme: `Ματ σε 1`, fen: `2r3k1/5ppp/8/8/8/8/2Q2PPP/3R2K1 w - - 0 1`, moves: [`c2c8`], prompt: `Εκμεταλλευτείτε τη στήλη d και χτυπήστε στη 8η γραμμή.` },
+      { id: 15, tier: 2, rating: 1250, title: `Προαγωγή σε Βασίλισσα`, theme: `Προαγωγή`, fen: `4k3/2P5/4K3/8/8/8/8/8 w - - 0 1`, moves: [`c7c8q`], prompt: `Προάγετε το πιόνι και αναλάβετε πλήρη κυριαρχία.` },
+      { id: 16, tier: 2, rating: 1280, title: `Σχέδιο Βασίλισσας & Πύργου`, theme: `Ματ σε 2`, fen: `5rk1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1`, moves: [`d2d8`, `f8d8`, `d1d8`], prompt: `Καταστρέψτε τον αμυντικό πύργο στο f8.` },
+      { id: 17, tier: 2, rating: 1310, title: `Ανοιχτή Στήλη e`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/7Q/5PPP/4R1K1 w - - 0 1`, moves: [`e1e8`], prompt: `Η στήλη e είναι ορθάνοιχτη — δώστε άμεσο ματ!` },
+      { id: 18, tier: 2, rating: 1340, title: `Χτύπημα στην 1η Γραμμή (Μαύρα)`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/8/3q1PPP/3R2K1 b - - 0 1`, moves: [`d2d1`], prompt: `Ο λευκός βασιλιάς είναι παγιδευμένος πίσω από τα πιόνια του.` },
+      { id: 19, tier: 2, rating: 1370, title: `Πιρούνι Ίππου`, theme: `Πιρούνι`, fen: `4k3/8/8/8/4q3/2N5/8/4K3 w - - 0 1`, moves: [`c3e4`], prompt: `Αποκτήστε τη βασίλισσα με τον ίππο c3!` },
+      { id: 20, tier: 2, rating: 1400, title: `Διπλή Απειλή Βασίλισσας`, theme: `Τακτική`, fen: `r2qk2r/ppp2ppp/8/3n4/3Q4/8/PPP2PPP/R1B1K2R w KQkq - 0 1`, moves: [`d4g7`], prompt: `Επιτεθείτε ταυτόχρονα στον πύργο h8 και στα αδύναμα τετράγωνα.` },
+
+      { id: 21, tier: 3, rating: 1520, title: `Ματ Ασφυξίας (Smothered)`, theme: `Ματ σε 2`, fen: `6rk/6pp/4Q3/5N2/8/8/8/7K w - - 0 1`, moves: [`e6g8`, `g8g8`, `f5h6`], prompt: `Θυσιάστε τη Βασίλισσα στο g8 για ένα αξέχαστο ματ ασφυξίας!` },
+      { id: 22, tier: 3, rating: 1560, title: `Κάθετη Μπαταρία`, theme: `Ματ σε 2`, fen: `1r4k1/5ppp/8/8/8/8/1R3PPP/1R4K1 w - - 0 1`, moves: [`b2b8`, `b8b8`, `b1b8`], prompt: `Οι δύο πύργοι σπάνε την άμυνα της στήλης b.` },
+      { id: 23, tier: 3, rating: 1600, title: `Κερδισμένο Φινάλε Πιονιών`, theme: `Φινάλε`, fen: `8/8/3k4/8/3P4/3K4/8/8 w - - 0 1`, moves: [`d3e4`], prompt: `Πάρτε την αντιπαράθεση μπροστά από το πιόνι.` },
+      { id: 24, tier: 3, rating: 1640, title: `Παγίδευση στο Κέντρο`, theme: `Πιρούνι`, fen: `r1b1k2r/pppp1ppp/5n2/2b1n3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1`, moves: [`d2d4`], prompt: `Ανοίξτε το κέντρο με πιρούνι σε αξιωματικό και ίππο.` },
+      { id: 25, tier: 3, rating: 1680, title: `Διπλό Σαχ & Ματ`, theme: `Ματ σε 2`, fen: `4k3/8/4N3/8/8/8/4R3/4K3 w - - 0 1`, moves: [`e6c7`, `e8d8`, `e2e8`], prompt: `Το διπλό σαχ αναγκάζει τον βασιλιά στο d8.` },
+      { id: 26, tier: 3, rating: 1710, title: `Αποκάλυψη Σαχ`, theme: `Αποκάλυψη`, fen: `4k3/4r3/8/4B3/8/8/4R3/4K3 w - - 0 1`, moves: [`e5d6`], prompt: `Απομακρύνετε τον αξιωματικό με αποκάλυψη σαχ.` },
+      { id: 27, tier: 3, rating: 1740, title: `Ματ στη Στήλη e`, theme: `Ματ σε 2`, fen: `4r1k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1`, moves: [`e2e8`, `e8e8`, `e1e8`], prompt: `Ανταλλάξτε την ισχυρότερη μονάδα για άμεσο ματ.` },
+      { id: 28, tier: 3, rating: 1770, title: `Ανοιχτή Στήλη b`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/8/1R3PPP/R5K1 w - - 0 1`, moves: [`b2b8`], prompt: `Αξιοποιήστε την ανοιχτή στήλη b για άμεσο ματ!` },
+      { id: 29, tier: 3, rating: 1800, title: `Συνδυασμός Βασίλισσας & Ίππου`, theme: `Ματ σε 1`, fen: `6k1/5p1p/5N2/8/8/6Q1/5PPP/6K1 w - - 0 1`, moves: [`g3g8`], prompt: `Ο ίππος στο f6 στηρίζει την τελική διείσδυση στο g8!` },
+      { id: 30, tier: 3, rating: 1830, title: `Μπαταρία Στήλης c`, theme: `Ματ σε 1`, fen: `2r3k1/5ppp/8/8/8/8/2Q2PPP/2R3K1 w - - 0 1`, moves: [`c1c8`], prompt: `Η μπαταρία στη στήλη c συντρίβει την 8η γραμμή!` },
+
+      { id: 31, tier: 4, rating: 1920, title: `Ελληνικό Δώρο (Greek Gift)`, theme: `Θυσία`, fen: `r1bq1rk1/pppn1ppp/4pn2/3p4/1b1P4/2NBPN2/PPPB1PPP/R2QK2R w KQ - 0 8`, moves: [`d3h7`], prompt: `Η κλασική θυσία αξιωματικού στο h7!` },
+      { id: 32, tier: 4, rating: 1960, title: `Γέφυρα Lucena`, theme: `Φινάλε`, fen: `1K1k4/1P6/8/8/8/8/4R3/2r5 w - - 0 1`, moves: [`e2e4`], prompt: `Ανεβάστε τον πύργο στον 4ο ορίζοντα για να χτίσετε τη γέφυρα.` },
+      { id: 33, tier: 4, rating: 2000, title: `Θυσία Αξιωματικού στο f7`, theme: `Τακτική`, fen: `r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 5`, moves: [`c4f7`], prompt: `Αποστερήστε το ροκέ του μαύρου βασιλιά!` },
+      { id: 34, tier: 4, rating: 2040, title: `Διάσπαση Τριών Πιονιών`, theme: `Φινάλε`, fen: `8/ppp5/8/PPP5/8/8/8/4K2k w - - 0 1`, moves: [`b5b6`], prompt: `Η διάσημη θυσία διάσπασης τριών πιονιών για πέρασμα στη 8η.` },
+      { id: 35, tier: 4, rating: 2080, title: `Σχέδιο Philidor (Μαύρα)`, theme: `Φινάλε`, fen: `4k3/8/4P3/4K3/8/8/1r6/5R2 b - - 0 1`, moves: [`b2b6`], prompt: `Αμυνθείτε παθητικά στην 6η γραμμή πριν προωθηθεί ο βασιλιάς.` },
+      { id: 36, tier: 4, rating: 2110, title: `Έλεγχος Κέντρου`, theme: `Τακτική`, fen: `r2qk2r/ppp2ppp/2n5/3p4/3P4/2B2N2/PPP2PPP/R2QK2R w KQkq - 0 1`, moves: [`f3e5`], prompt: `Ενισχύστε τον έλεγχο του κέντρου με δυναμική ανταλλαγή.` },
+      { id: 37, tier: 4, rating: 2140, title: `Αναγκαστική Προαγωγή`, theme: `Προαγωγή`, fen: `8/4P3/4k3/8/4K3/8/8/8 w - - 0 1`, moves: [`e7e8q`], prompt: `Κερδίστε το κρίσιμο φινάλε με προαγωγή.` },
+      { id: 38, tier: 4, rating: 2160, title: `Επίθεση Πύργου & Βασίλισσας`, theme: `Ματ σε 2`, fen: `2r3k1/5p1p/8/8/8/6Q1/5PPP/4R1K1 w - - 0 1`, moves: [`e1e8`, `c8e8`, `g3g7`], prompt: `Απομακρύνετε τον αμυντικό πύργο και χτυπήστε το g7!` },
+      { id: 39, tier: 4, rating: 2180, title: `Κάθετη Διάσπαση 8ης Γραμμής`, theme: `Ματ σε 2`, fen: `3r2k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1`, moves: [`d2d8`, `d8d8`, `d1d8`], prompt: `Καταρρίψτε την άμυνα της στήλης d.` },
+      { id: 40, tier: 4, rating: 2200, title: `Ανοιχτή Στήλη e`, theme: `Κερδοφόρα Ανταλλαγή`, fen: `4rk2/5p2/4B3/8/8/8/8/4R2K w - - 0 1`, moves: [`e1e8`], prompt: `Πάρτε τον πύργο στην ανοιχτή στήλη με τη στήριξη του αξιωματικού e6!` }
+    ];
+
+    // =========================================================================
+    // 2. CHESS RULES ENGINE (BOARD, LEGAL MOVES, FEN, SAN, PGN)
+    // =========================================================================
+
+    const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+    const FILES = `abcdefgh`;
+
+    const PST = {
+      p: [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,27,27,10,5,5, 0,0,0,24,24,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-22,-22,10,10,5, 0,0,0,0,0,0,0,0],
+      n: [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+      b: [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+      r: [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+      q: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+      k: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+    };
+
+    const START_FEN = `rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1`;
+
+    function sqToName(idx) {
+      return FILES[idx % 8] + (8 - Math.floor(idx / 8));
+    }
+
+    function nameToSq(name) {
+      if (!name || name.length < 2) return -1;
+      const c = FILES.indexOf(name[0]);
+      const r = 8 - parseInt(name[1], 10);
+      if (c < 0 || c > 7 || isNaN(r) || r < 0 || r > 7) return -1;
+      return r * 8 + c;
+    }
+
+    function parseFen(fen) {
+      const parts = fen.trim().split(/\s+/);
+      if (parts.length < 4) throw new Error(`Μη έγκυρη μορφή FEN`);
+      const board = new Array(64).fill(null);
+      const rows = parts[0].split(`/`);
+      if (rows.length !== 8) throw new Error(`Λανθασμένες γραμμές FEN`);
+      for (let r = 0; r < 8; r++) {
+        let c = 0;
+        for (const ch of rows[r]) {
+          if (ch >= `1` && ch <= `8`) {
+            c += parseInt(ch, 10);
+          } else {
+            const color = ch === ch.toUpperCase() ? `w` : `b`;
+            const type = ch.toLowerCase();
+            if (!`pnbrqk`.includes(type)) throw new Error(`Άγνωστο κομμάτι FEN: ` + ch);
+            board[r * 8 + c] = { color, type };
+            c++;
+          }
+        }
+        if (c !== 8) throw new Error(`Μη έγκυρη γραμμή FEN`);
+      }
+      return {
+        board,
+        turn: parts[1] === `b` ? `b` : `w`,
+        castling: {
+          wK: parts[2].includes(`K`),
+          wQ: parts[2].includes(`Q`),
+          bK: parts[2].includes(`k`),
+          bQ: parts[2].includes(`q`)
+        },
+        ep: parts[3] === `-` ? -1 : nameToSq(parts[3]),
+        halfmove: parseInt(parts[4] || `0`, 10) || 0,
+        fullmove: parseInt(parts[5] || `1`, 10) || 1
+      };
+    }
+
+    function stateToFen(st) {
+      const rows = [];
+      for (let r = 0; r < 8; r++) {
+        let empty = 0, rowStr = ``;
+        for (let c = 0; c < 8; c++) {
+          const p = st.board[r * 8 + c];
+          if (!p) empty++;
+          else {
+            if (empty > 0) { rowStr += empty; empty = 0; }
+            rowStr += p.color === `w` ? p.type.toUpperCase() : p.type;
+          }
+        }
+        if (empty > 0) rowStr += empty;
+        rows.push(rowStr);
+      }
+      let cas = ``;
+      if (st.castling.wK) cas += `K`;
+      if (st.castling.wQ) cas += `Q`;
+      if (st.castling.bK) cas += `k`;
+      if (st.castling.bQ) cas += `q`;
+      if (!cas) cas = `-`;
+      return `${rows.join(`/`)} ${st.turn} ${cas} ${st.ep >= 0 ? sqToName(st.ep) : `-`} ${st.halfmove} ${st.fullmove}`;
+    }
+
+    function cloneState(st) {
+      return {
+        board: st.board.map(p => p ? { color: p.color, type: p.type } : null),
+        turn: st.turn,
+        castling: { ...st.castling },
+        ep: st.ep,
+        halfmove: st.halfmove,
+        fullmove: st.fullmove
+      };
+    }
+
+    function findKing(board, color) {
+      for (let i = 0; i < 64; i++) {
+        const p = board[i];
+        if (p && p.color === color && p.type === `k`) return i;
+      }
+      return -1;
+    }
+
+    function isSquareAttacked(board, sq, byColor) {
+      const r = Math.floor(sq / 8), c = sq % 8;
+      const pr = r + (byColor === `w` ? 1 : -1);
+      if (pr >= 0 && pr < 8) {
+        if (c - 1 >= 0 && board[pr * 8 + c - 1]?.color === byColor && board[pr * 8 + c - 1]?.type === `p`) return true;
+        if (c + 1 < 8 && board[pr * 8 + c + 1]?.color === byColor && board[pr * 8 + c + 1]?.type === `p`) return true;
+      }
+      for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+          const p = board[nr * 8 + nc];
+          if (p && p.color === byColor && p.type === `n`) return true;
+        }
+      }
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr === 0 && dc === 0) continue;
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+            const p = board[nr * 8 + nc];
+            if (p && p.color === byColor && p.type === `k`) return true;
+          }
+        }
+      }
+      for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+        let nr = r + dr, nc = c + dc;
+        while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+          const p = board[nr * 8 + nc];
+          if (p) { if (p.color === byColor && (p.type === `r` || p.type === `q`)) return true; break; }
+          nr += dr; nc += dc;
+        }
+      }
+      for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+        let nr = r + dr, nc = c + dc;
+        while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+          const p = board[nr * 8 + nc];
+          if (p) { if (p.color === byColor && (p.type === `b` || p.type === `q`)) return true; break; }
+          nr += dr; nc += dc;
+        }
+      }
+      return false;
+    }
+
+    function inCheck(st, color = st.turn) {
+      const kSq = findKing(st.board, color);
+      return kSq >= 0 && isSquareAttacked(st.board, kSq, color === `w` ? `b` : `w`);
+    }
+
+    function generatePseudoMoves(st) {
+      const moves = [], us = st.turn, them = us === `w` ? `b` : `w`;
+      for (let sq = 0; sq < 64; sq++) {
+        const p = st.board[sq];
+        if (!p || p.color !== us) continue;
+        const r = Math.floor(sq / 8), c = sq % 8;
+        if (p.type === `p`) {
+          const dir = us === `w` ? -1 : 1, startRow = us === `w` ? 6 : 1, promoRow = us === `w` ? 0 : 7;
+          const oneStep = (r + dir) * 8 + c;
+          if (r + dir >= 0 && r + dir < 8 && !st.board[oneStep]) {
+            if (r + dir === promoRow) {
+              for (const pr of [`q`, `r`, `b`, `n`]) moves.push({ from: sq, to: oneStep, piece: `p`, promo: pr });
+            } else {
+              moves.push({ from: sq, to: oneStep, piece: `p` });
+              if (r === startRow && !st.board[(r + dir * 2) * 8 + c]) {
+                moves.push({ from: sq, to: (r + dir * 2) * 8 + c, piece: `p`, doublePush: true });
+              }
+            }
+          }
+          for (const dc of [-1, 1]) {
+            const nc = c + dc, nr = r + dir;
+            if (nc >= 0 && nc < 8 && nr >= 0 && nr < 8) {
+              const targetSq = nr * 8 + nc, target = st.board[targetSq];
+              if (target && target.color === them) {
+                if (nr === promoRow) {
+                  for (const pr of [`q`, `r`, `b`, `n`]) moves.push({ from: sq, to: targetSq, piece: `p`, captured: target.type, promo: pr });
+                } else {
+                  moves.push({ from: sq, to: targetSq, piece: `p`, captured: target.type });
+                }
+              } else if (targetSq === st.ep) {
+                moves.push({ from: sq, to: targetSq, piece: `p`, captured: `p`, ep: true });
+              }
+            }
+          }
+        } else if (p.type === `n`) {
+          for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+              const to = nr * 8 + nc, target = st.board[to];
+              if (!target || target.color === them) moves.push({ from: sq, to, piece: `n`, captured: target ? target.type : null });
+            }
+          }
+        } else if (p.type === `k`) {
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              if (dr === 0 && dc === 0) continue;
+              const nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                const to = nr * 8 + nc, target = st.board[to];
+                if (!target || target.color === them) moves.push({ from: sq, to, piece: `k`, captured: target ? target.type : null });
+              }
+            }
+          }
+          if (!isSquareAttacked(st.board, sq, them)) {
+            if (us === `w` && sq === 60) {
+              if (st.castling.wK && !st.board[61] && !st.board[62] && st.board[63]?.type === `r` && st.board[63]?.color === `w` && !isSquareAttacked(st.board, 61, them) && !isSquareAttacked(st.board, 62, them))
+                moves.push({ from: 60, to: 62, piece: `k`, castle: `K` });
+              if (st.castling.wQ && !st.board[59] && !st.board[58] && !st.board[57] && st.board[56]?.type === `r` && st.board[56]?.color === `w` && !isSquareAttacked(st.board, 59, them) && !isSquareAttacked(st.board, 58, them))
+                moves.push({ from: 60, to: 58, piece: `k`, castle: `Q` });
+            } else if (us === `b` && sq === 4) {
+              if (st.castling.bK && !st.board[5] && !st.board[6] && st.board[7]?.type === `r` && st.board[7]?.color === `b` && !isSquareAttacked(st.board, 5, them) && !isSquareAttacked(st.board, 6, them))
+                moves.push({ from: 4, to: 6, piece: `k`, castle: `k` });
+              if (st.castling.bQ && !st.board[3] && !st.board[2] && !st.board[1] && st.board[0]?.type === `r` && st.board[0]?.color === `b` && !isSquareAttacked(st.board, 3, them) && !isSquareAttacked(st.board, 2, them))
+                moves.push({ from: 4, to: 2, piece: `k`, castle: `q` });
+            }
+          }
+        } else {
+          const dirs = p.type === `b` ? [[-1,-1],[-1,1],[1,-1],[1,1]] : p.type === `r` ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+          for (const [dr, dc] of dirs) {
+            let nr = r + dr, nc = c + dc;
+            while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+              const to = nr * 8 + nc, target = st.board[to];
+              if (!target) moves.push({ from: sq, to, piece: p.type });
+              else { if (target.color === them) moves.push({ from: sq, to, piece: p.type, captured: target.type }); break; }
+              nr += dr; nc += dc;
+            }
+          }
+        }
+      }
+      return moves;
+    }
+
+    function applyMove(st, mv) {
+      const next = cloneState(st), us = st.turn, moving = next.board[mv.from];
+      next.board[mv.from] = null;
+      if (mv.ep) next.board[us === `w` ? mv.to + 8 : mv.to - 8] = null;
+      next.board[mv.to] = { color: us, type: mv.promo || moving.type };
+      if (mv.castle === `K`) { next.board[61] = next.board[63]; next.board[63] = null; }
+      else if (mv.castle === `Q`) { next.board[59] = next.board[56]; next.board[56] = null; }
+      else if (mv.castle === `k`) { next.board[5] = next.board[7]; next.board[7] = null; }
+      else if (mv.castle === `q`) { next.board[3] = next.board[0]; next.board[0] = null; }
+      if (moving.type === `k`) {
+        if (us === `w`) { next.castling.wK = false; next.castling.wQ = false; }
+        else { next.castling.bK = false; next.castling.bQ = false; }
+      }
+      if (mv.from === 63 || mv.to === 63) next.castling.wK = false;
+      if (mv.from === 56 || mv.to === 56) next.castling.wQ = false;
+      if (mv.from === 7 || mv.to === 7) next.castling.bK = false;
+      if (mv.from === 0 || mv.to === 0) next.castling.bQ = false;
+      next.ep = mv.doublePush ? (mv.from + mv.to) / 2 : -1;
+      next.halfmove = (moving.type === `p` || mv.captured) ? 0 : st.halfmove + 1;
+      if (us === `b`) next.fullmove = st.fullmove + 1;
+      next.turn = us === `w` ? `b` : `w`;
+      return next;
+    }
+
+    function generateLegalMoves(st) {
+      const us = st.turn;
+      return generatePseudoMoves(st).filter(mv => !inCheck(applyMove(st, mv), us));
+    }
+
+    function moveToUci(mv) {
+      return sqToName(mv.from) + sqToName(mv.to) + (mv.promo || ``);
+    }
+
+    function moveToSan(st, mv, allLegal) {
+      if (mv.castle === `K` || mv.castle === `k`) return withCheckSuffix(st, mv, `O-O`);
+      if (mv.castle === `Q` || mv.castle === `q`) return withCheckSuffix(st, mv, `O-O-O`);
+      const pChar = mv.piece === `p` ? `` : mv.piece.toUpperCase();
+      let disambig = ``;
+      if (mv.piece !== `p`) {
+        const others = (allLegal || generateLegalMoves(st)).filter(m => m.piece === mv.piece && m.to === mv.to && m.from !== mv.from);
+        if (others.length > 0) {
+          const sameFile = others.some(m => (m.from % 8) === (mv.from % 8));
+          const sameRank = others.some(m => Math.floor(m.from / 8) === Math.floor(mv.from / 8));
+          if (!sameFile) disambig = FILES[mv.from % 8];
+          else if (!sameRank) disambig = String(8 - Math.floor(mv.from / 8));
+          else disambig = sqToName(mv.from);
+        }
+      } else if (mv.captured) {
+        disambig = FILES[mv.from % 8];
+      }
+      return withCheckSuffix(st, mv, pChar + disambig + (mv.captured ? `x` : ``) + sqToName(mv.to) + (mv.promo ? `=` + mv.promo.toUpperCase() : ``));
+    }
+
+    function withCheckSuffix(st, mv, base) {
+      const next = applyMove(st, mv);
+      if (inCheck(next, next.turn)) return base + (generateLegalMoves(next).length === 0 ? `#` : `+`);
+      return base;
+    }
+
+    function parseSanMove(st, sanStr) {
+      const clean = sanStr.replace(/[+#!?]+$/g, ``).trim();
+      const legal = generateLegalMoves(st);
+      for (const mv of legal) {
+        if (moveToSan(st, mv, legal).replace(/[+#!?]+$/g, ``) === clean) return mv;
+      }
+      return null;
+    }
+
+    function hasInsufficientMaterial(st) {
+      const pieces = { w: [], b: [] };
+      for (let i = 0; i < 64; i++) {
+        const p = st.board[i];
+        if (p && p.type !== `k`) pieces[p.color].push({ type: p.type, sq: i });
+      }
+      const wLen = pieces.w.length, bLen = pieces.b.length;
+      if (wLen === 0 && bLen === 0) return true;
+      if ((wLen === 1 && bLen === 0 && (pieces.w[0].type === `n` || pieces.w[0].type === `b`)) ||
+          (bLen === 1 && wLen === 0 && (pieces.b[0].type === `n` || pieces.b[0].type === `b`))) return true;
+      if (wLen === 1 && bLen === 1 && pieces.w[0].type === `b` && pieces.b[0].type === `b`) {
+        return ((Math.floor(pieces.w[0].sq / 8) + (pieces.w[0].sq % 8)) % 2) === ((Math.floor(pieces.b[0].sq / 8) + (pieces.b[0].sq % 8)) % 2);
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // 3. STOCKFISH-STYLE AI ENGINE (ALPHA-BETA + QUIESCENCE + ELO SCALING)
+    // =========================================================================
+
+    function evaluateBoard(st) {
+      let score = 0;
+      for (let i = 0; i < 64; i++) {
+        const p = st.board[i];
+        if (!p) continue;
+        const pstIdx = p.color === `w` ? i : (7 - Math.floor(i / 8)) * 8 + (i % 8);
+        const total = PIECE_VALUES[p.type] + (PST[p.type][pstIdx] || 0);
+        score += p.color === `w` ? total : -total;
+      }
+      return score + (st.turn === `w` ? 12 : -12);
+    }
+
+    function orderMoves(moves) {
+      return moves.sort((a, b) => {
+        const sA = (a.captured ? PIECE_VALUES[a.captured] * 10 - PIECE_VALUES[a.piece] : 0) + (a.promo ? 800 : 0);
+        const sB = (b.captured ? PIECE_VALUES[b.captured] * 10 - PIECE_VALUES[b.piece] : 0) + (b.promo ? 800 : 0);
+        return sB - sA;
+      });
+    }
+
+    function quiescence(st, alpha, beta, maximizing, nodesLeft) {
+      const standPat = evaluateBoard(st);
+      if (nodesLeft.count <= 0) return standPat;
+      nodesLeft.count--;
+      if (maximizing) {
+        if (standPat >= beta) return beta;
+        if (alpha < standPat) alpha = standPat;
+        for (const mv of orderMoves(generateLegalMoves(st).filter(m => m.captured || m.promo))) {
+          const sc = quiescence(applyMove(st, mv), alpha, beta, false, nodesLeft);
+          if (sc >= beta) return beta;
+          if (sc > alpha) alpha = sc;
+        }
+        return alpha;
+      } else {
+        if (standPat <= alpha) return alpha;
+        if (beta > standPat) beta = standPat;
+        for (const mv of orderMoves(generateLegalMoves(st).filter(m => m.captured || m.promo))) {
+          const sc = quiescence(applyMove(st, mv), alpha, beta, true, nodesLeft);
+          if (sc <= alpha) return alpha;
+          if (sc < beta) beta = sc;
+        }
+        return beta;
+      }
+    }
+
+    function minimax(st, depth, alpha, beta, maximizing, nodesLeft) {
+      if (nodesLeft.count <= 0) return evaluateBoard(st);
+      nodesLeft.count--;
+      const legal = generateLegalMoves(st);
+      if (legal.length === 0) return inCheck(st, st.turn) ? (maximizing ? -90000 - depth : 90000 + depth) : 0;
+      if (depth <= 0) return quiescence(st, alpha, beta, maximizing, nodesLeft);
+      orderMoves(legal);
+      if (maximizing) {
+        let maxEval = -Infinity;
+        for (const mv of legal) {
+          const ev = minimax(applyMove(st, mv), depth - 1, alpha, beta, false, nodesLeft);
+          if (ev > maxEval) maxEval = ev;
+          if (ev > alpha) alpha = ev;
+          if (beta <= alpha) break;
+        }
+        return maxEval;
+      } else {
+        let minEval = Infinity;
+        for (const mv of legal) {
+          const ev = minimax(applyMove(st, mv), depth - 1, alpha, beta, true, nodesLeft);
+          if (ev < minEval) minEval = ev;
+          if (ev < beta) beta = ev;
+          if (beta <= alpha) break;
+        }
+        return minEval;
+      }
+    }
+
+    function findBestMove(st, elo = 1400) {
+      const legal = generateLegalMoves(st);
+      if (legal.length === 0) return { move: null, evalCp: 0 };
+
+      if (elo >= 1000 && gameHistory.length < 8 && !puzzleMode) {
+        const currentSans = gameHistory.map(h => h.san);
+        const candidates = [];
+        for (const op of ECO_OPENINGS) {
+          if (op.san.length > currentSans.length && currentSans.every((s, i) => op.san[i] === s)) {
+            const mv = parseSanMove(st, op.san[currentSans.length]);
+            if (mv) candidates.push(mv);
+          }
+        }
+        if (candidates.length > 0 && Math.random() < (elo >= 1500 ? 0.72 : 0.5)) {
+          const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+          return { move: chosen, evalCp: evaluateBoard(applyMove(st, chosen)) };
+        }
+      }
+
+      let depth = 2, nodeBudget = 3500, noiseCp = 0;
+      if (elo <= 600) { depth = 1; nodeBudget = 400; noiseCp = 260; }
+      else if (elo <= 900) { depth = 1; nodeBudget = 800; noiseCp = 130; }
+      else if (elo <= 1200) { depth = 2; nodeBudget = 2200; noiseCp = 65; }
+      else if (elo <= 1500) { depth = 2; nodeBudget = 4500; noiseCp = 25; }
+      else if (elo <= 1800) { depth = 3; nodeBudget = 10000; noiseCp = 8; }
+      else if (elo <= 2000) { depth = 3; nodeBudget = 16000; noiseCp = 0; }
+      else { depth = 4; nodeBudget = 22000; noiseCp = 0; }
+
+      const maximizing = st.turn === `w`;
+      const ordered = orderMoves([...legal]);
+      const scored = [];
+      const nodesLeft = { count: nodeBudget };
+
+      for (const mv of ordered) {
+        const rawScore = minimax(applyMove(st, mv), depth - 1, -Infinity, Infinity, !maximizing, nodesLeft);
+        const jitter = noiseCp > 0 ? (Math.random() * 2 - 1) * noiseCp : 0;
+        scored.push({ mv, rawScore, noisyScore: rawScore + jitter });
+      }
+      scored.sort((a, b) => maximizing ? b.noisyScore - a.noisyScore : a.noisyScore - b.noisyScore);
+
+      if (elo <= 600 && scored.length > 2 && Math.random() < 0.35) {
+        const pick = scored[Math.min(scored.length - 1, Math.floor(Math.random() * Math.min(4, scored.length)))];
+        return { move: pick.mv, evalCp: pick.rawScore };
+      }
+      return { move: scored[0].mv, evalCp: scored[0].rawScore };
+    }
+
+    // =========================================================================
+    // 4. SVG PIECE RENDERER (10 DISTINCT STYLES)
+    // =========================================================================
+
+    function getPieceSvg(color, type, styleId) {
+      if (styleId === `unicode`) {
+        const mapW = { k: `♔`, q: `♕`, r: `♖`, b: `♗`, n: `♘`, p: `♙` };
+        const mapB = { k: `♚`, q: `♛`, r: `♜`, b: `♝`, n: `♞`, p: `♟` };
+        const ch = color === `w` ? mapW[type] : mapB[type];
+        const fill = color === `w` ? `var(--pw-fill)` : `var(--pb-fill)`;
+        const stroke = color === `w` ? `var(--pw-stroke)` : `var(--pb-stroke)`;
+        return `<svg viewBox="0 0 45 45" aria-hidden="true"><text x="22.5" y="34" text-anchor="middle" font-size="33" fill="${fill}" stroke="${stroke}" stroke-width="1.2" font-family="serif">${ch}</text></svg>`;
+      }
+      const fill = color === `w` ? `var(--pw-fill)` : `var(--pb-fill)`;
+      const stroke = color === `w` ? `var(--pw-stroke)` : `var(--pb-stroke)`;
+      const accent = color === `w` ? `var(--pw-accent)` : `var(--pb-accent)`;
+      const sw = styleId === `woodcut` ? `2.1` : styleId === `minimal` ? `1.4` : `1.65`;
+      const extraFilter = styleId === `glass` ? `opacity="0.92"` : ``;
+
+      if (styleId === `modern` || styleId === `minimal`) {
+        const shapes = {
+          p: `<circle cx="22.5" cy="14" r="5.5"/><path d="M14 36h17l-3.5-13h-10z"/>`,
+          r: `<rect x="13" y="10" width="19" height="6" rx="1"/><rect x="15" y="16" width="15" height="15"/><rect x="12" y="31" width="21" height="5" rx="1"/>`,
+          n: `<path d="M14 36h18v-5l-4-11-5-8-9 4 3 5-5 4 4 3z"/>`,
+          b: `<path d="M22.5 8l7 11-3 12h-8l-3-12z"/><circle cx="22.5" cy="7" r="2.2"/><rect x="13" y="32" width="19" height="4" rx="1"/>`,
+          q: `<path d="M10 14l5 12 7.5-15 7.5 15 5-12-3 21H13z"/><circle cx="10" cy="12" r="2"/><circle cx="22.5" cy="9" r="2.2"/><circle cx="35" cy="12" r="2"/>`,
+          k: `<path d="M22.5 7v8M18.5 11h8"/><path d="M12 18c4-3 17-3 21 0l-3 17H15z"/>`
+        };
+        return `<svg viewBox="0 0 45 45" ${extraFilter} aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round">${shapes[type]}</g></svg>`;
+      }
+
+      const paths = {
+        p: `<path d="M22.5 9a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z"/><path d="M18.5 18.2c-2.8 1.5-4.3 4.2-3 7h14c1.3-2.8-.2-5.5-3-7z"/><path d="M13 35.5c2.2-3.2 4.5-6.5 4.8-10.3h9.4c.3 3.8 2.6 7.1 4.8 10.3H13z"/><rect x="11" y="35.5" width="23" height="3.5" rx="1.2"/>`,
+        r: `<path d="M12 10h4v3.5h4.2V10h4.6v3.5H29V10h4v6.5l-2.5 2.5v12.5l2.5 2.5v4H12v-4l2.5-2.5V19L12 16.5z"/><line x1="14.5" y1="19" x2="30.5" y2="19" stroke="${accent}" stroke-width="1.4"/><line x1="14.5" y1="31.5" x2="30.5" y2="31.5" stroke="${accent}" stroke-width="1.4"/>`,
+        n: `<path d="M15 36h18v-3.5c-2.5-3.5-2-10-1-15-1.2-4.8-5.5-8.5-10.5-8.5l-1.5-2.5-2.5 2.8c-4.2 1.2-7.5 4.8-8.2 9.5l3.2 1.8 4-2.1 1.5 2.4c-3.5 3.5-5.5 8-3 15z"/><circle cx="16.5" cy="14.5" r="1.2" fill="${stroke}"/><path d="M27.5 15c1.5 4 1.5 11.5-.5 16.5" fill="none" stroke="${accent}" stroke-width="1.4"/>`,
+        b: `<circle cx="22.5" cy="7.5" r="2.3"/><path d="M16 29c-2.5-3.8-2.2-10.5 6.5-17.5C31.2 18.5 31.5 25.2 29 29z"/><path d="M18.5 18.5l8 5M22.5 16v8" stroke="${accent}" stroke-width="1.5" stroke-linecap="round"/><path d="M13 33.5c3.5-2 15.5-2 19 0l1.5 3.5h-22z"/>`,
+        q: `<circle cx="9.5" cy="13" r="2.1"/><circle cx="15.5" cy="9.5" r="2.1"/><circle cx="22.5" cy="8" r="2.3"/><circle cx="29.5" cy="9.5" r="2.1"/><circle cx="35.5" cy="13" r="2.1"/><path d="M10.5 15.2l5 12.8 1-16.3 6 15.8 6-15.8 1 16.3 5-12.8-3 18.8H13.5z"/><path d="M12.5 34h20v4h-20z" fill="${accent}" opacity="0.85"/>`,
+        k: `<path d="M22.5 6v6M19.5 9h6" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/><path d="M22.5 12.5c-2.5 0-4.5 2-4.5 4.2 0 1.4.8 2.6 1.8 3.3h5.4c1-.7 1.8-1.9 1.8-3.3 0-2.2-2-4.2-4.5-4.2z"/><path d="M10.5 21.5c1.8-4.5 9-5.5 12-1 3-4.5 10.2-3.5 12 1 1.5 3.8-1.5 8.5-4.5 11.5H15c-3-3-6-7.7-4.5-11.5z"/><path d="M13.5 33h18v4.5h-18z" fill="${accent}" opacity="0.88"/>`
+      };
+      return `<svg viewBox="0 0 45 45" ${extraFilter} aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${paths[type]}</g></svg>`;
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO SOUND SYNTHESIS
+    // =========================================================================
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === `suspended`) audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(kind) {
+      if (!appState.prefs.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      if (kind === `move`) {
+        osc.type = `triangle`; osc.frequency.setValueAtTime(240, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.06);
+        gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now); osc.stop(now + 0.075);
+      } else if (kind === `capture`) {
+        osc.type = `sawtooth`; osc.frequency.setValueAtTime(320, now); osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+        gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now); osc.stop(now + 0.11);
+      } else if (kind === `check`) {
+        osc.type = `sine`; osc.frequency.setValueAtTime(520, now); osc.frequency.setValueAtTime(660, now + 0.07);
+        gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (kind === `castle`) {
+        osc.type = `triangle`; osc.frequency.setValueAtTime(210, now); osc.frequency.setValueAtTime(290, now + 0.06);
+        gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now); osc.stop(now + 0.15);
+      } else if (kind === `lowtime`) {
+        osc.type = `square`; osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.start(now); osc.stop(now + 0.1);
+      } else if (kind === `gameover`) {
+        osc.type = `sine`; osc.frequency.setValueAtTime(380, now); osc.frequency.setValueAtTime(480, now + 0.1); osc.frequency.setValueAtTime(580, now + 0.2);
+        gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.start(now); osc.stop(now + 0.43);
+      }
+    }
+
+    // =========================================================================
+    // 6. APPLICATION STATE & STANDALONE LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+
+    const STORAGE_KEY = `glauka_skaki_state_v1`;
+    const DEFAULT_PROFILE = { userElo: 1200, puzzleElo: 1200, solvedPuzzles: [], byElo: {}, recentGames: [] };
+    const appState = {
+      theme: `dark`, boardTheme: `glauka`, pieceStyle: `staunton`, gameMode: `ai`, aiElo: 1400,
+      humanColorPref: `w`, humanColor: `w`, flipped: false, timeControl: { min: 5, inc: 0 },
+      prefs: { autoQueen: false, premove: true, showEvalBar: true, showCoords: true, showLegal: true, soundEnabled: true },
+      profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE))
+    };
+
+    let currentState = parseFen(START_FEN), initialFen = START_FEN, gameHistory = [], viewPly = 0;
+    let selectedSq = -1, legalForSelected = [], premoveQueue = null, gameEnded = false, gameResultText = ``;
+    let aiThinking = false, aiTimeoutId = null, clocks = { w: 300000, b: 300000 }, clockInterval = null, lastTickTime = 0;
+    let lowTimeAlerted = { w: false, b: false }, userArrows = [], userHighlights = new Set(), hintArrow = null, rightDragStart = -1;
+    let ecoFilter = `ALL`, puzzleFilter = `ALL`, puzzleMode = null, reviewData = null, deferredInstallPrompt = null, confirmTimers = {}, dragInfo = null;
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: appState.theme, boardTheme: appState.boardTheme, pieceStyle: appState.pieceStyle,
+          gameMode: appState.gameMode, aiElo: appState.aiElo, humanColorPref: appState.humanColorPref,
+          timeControl: appState.timeControl, prefs: appState.prefs, profile: appState.profile
+        }));
+      } catch (err) {}
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === `object`) {
+          if (saved.theme) appState.theme = saved.theme;
+          if (saved.boardTheme) appState.boardTheme = saved.boardTheme;
+          if (saved.pieceStyle) appState.pieceStyle = saved.pieceStyle;
+          if (saved.gameMode) appState.gameMode = saved.gameMode;
+          if (saved.aiElo) appState.aiElo = Number(saved.aiElo);
+          if (saved.humanColorPref) appState.humanColorPref = saved.humanColorPref;
+          if (saved.timeControl) appState.timeControl = saved.timeControl;
+          if (saved.prefs) appState.prefs = { ...appState.prefs, ...saved.prefs };
+          if (saved.profile) appState.profile = { ...DEFAULT_PROFILE, ...saved.profile };
+        }
+      } catch (err) {}
+    }
+
+    // =========================================================================
+    // 7. UI HELPERS, TOASTS & CLOCKS
+    // =========================================================================
+
+    function showToast(msg) {
+      const el = document.getElementById(`toast-bar`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`visible`);
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove(`visible`), 2800);
+    }
+
+    function formatClock(ms) {
+      if (appState.timeControl.min === 0 && appState.timeControl.inc === 0) return `∞`;
+      const clamped = Math.max(0, ms), totalSec = Math.ceil(clamped / 1000);
+      const min = Math.floor(totalSec / 60), sec = totalSec % 60;
+      if (clamped < 15000 && clamped > 0) {
+        return `${String(min).padStart(2, `0`)}:${String(sec).padStart(2, `0`)}.${Math.floor((clamped % 1000) / 100)}`;
+      }
+      return `${String(min).padStart(2, `0`)}:${String(sec).padStart(2, `0`)}`;
+    }
+
+    function startClockTimer() {
+      stopClockTimer();
+      if (appState.timeControl.min === 0 && appState.timeControl.inc === 0) return;
+      lastTickTime = performance.now();
+      clockInterval = setInterval(() => {
+        if (gameEnded || puzzleMode || viewPly !== gameHistory.length || (gameHistory.length === 0 && currentState.turn === `w`)) {
+          lastTickTime = performance.now(); return;
+        }
+        const now = performance.now(), delta = now - lastTickTime;
+        lastTickTime = now;
+        const side = currentState.turn;
+        clocks[side] -= delta;
+        if (clocks[side] <= 15000 && clocks[side] > 0 && !lowTimeAlerted[side]) {
+          lowTimeAlerted[side] = true;
+          playSound(`lowtime`);
+          showToast(`Προσοχή: κάτω από 15 δευτερόλεπτα για ${side === `w` ? `τα Λευκά` : `τα Μαύρα`}!`);
+        }
+        if (clocks[side] <= 0) {
+          clocks[side] = 0;
+          stopClockTimer();
+          finishGame(side === `w` ? `0-1` : `1-0`, `Λήξη χρόνου — νίκη για ${side === `w` ? `τα Μαύρα` : `τα Λευκά`}`);
+        }
+        renderPlayerBars();
+      }, 100);
+    }
+
+    function stopClockTimer() {
+      if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+    }
+
+    // =========================================================================
+    // 8. BOARD RENDERING & INTERACTION
+    // =========================================================================
+
+    function getDisplayState() {
+      if (viewPly === gameHistory.length) return currentState;
+      if (viewPly === 0) return parseFen(initialFen);
+      return gameHistory[viewPly - 1].stateAfter;
+    }
+
+    function getLastMoveSquares() {
+      if (viewPly === 0) return null;
+      const item = gameHistory[viewPly - 1];
+      return item ? { from: item.move.from, to: item.move.to } : null;
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById(`chessboard-grid`);
+      if (!grid) return;
+      const st = getDisplayState(), lastMv = getLastMoveSquares();
+      const checkedKingSq = inCheck(st, st.turn) ? findKing(st.board, st.turn) : -1;
+      const legalTargets = new Set(legalForSelected.map(m => m.to));
+
+      grid.innerHTML = ``;
+      for (let vr = 0; vr < 8; vr++) {
+        for (let vc = 0; vc < 8; vc++) {
+          const r = appState.flipped ? 7 - vr : vr, c = appState.flipped ? 7 - vc : vc, sq = r * 8 + c;
+          const sqEl = document.createElement(`div`);
+          sqEl.className = `sq ${(r + c) % 2 === 0 ? `light` : `dark`}`;
+          sqEl.dataset.sq = sq;
+          if (lastMv && (sq === lastMv.from || sq === lastMv.to)) sqEl.classList.add(`last-move`);
+          if (sq === selectedSq) sqEl.classList.add(`selected`);
+          if (premoveQueue && (sq === premoveQueue.from || sq === premoveQueue.to)) sqEl.classList.add(`premove`);
+          if (sq === checkedKingSq) sqEl.classList.add(`in-check`);
+          if (userHighlights.has(sq)) sqEl.classList.add(`user-highlight`);
+          if (appState.prefs.showLegal && legalTargets.has(sq) && viewPly === gameHistory.length) {
+            sqEl.classList.add(st.board[sq] ? `legal-capture` : `legal-dot`);
+          }
+          if (appState.prefs.showCoords) {
+            if (vc === 0) { const s = document.createElement(`span`); s.className = `sq-coord-rank`; s.textContent = String(8 - r); sqEl.appendChild(s); }
+            if (vr === 7) { const s = document.createElement(`span`); s.className = `sq-coord-file`; s.textContent = FILES[c]; sqEl.appendChild(s); }
+          }
+          const piece = st.board[sq];
+          if (piece) {
+            const pWrap = document.createElement(`div`);
+            pWrap.className = `piece-wrap`;
+            pWrap.innerHTML = getPieceSvg(piece.color, piece.type, appState.pieceStyle);
+            sqEl.appendChild(pWrap);
+          }
+          sqEl.addEventListener(`pointerdown`, (e) => onSquarePointerDown(e, sq));
+          sqEl.addEventListener(`pointerup`, (e) => onSquarePointerUp(e, sq));
+          grid.appendChild(sqEl);
+        }
+      }
+      renderBoardArrows();
+      renderPlayerBars();
+      updateEvalBar(st);
+      updateOpeningBadge();
+      updateStatusBanner(st);
+      updateFenPgnInputs(st);
+    }
+
+    function sqCenterSvg(sq) {
+      const r = Math.floor(sq / 8), c = sq % 8;
+      return { x: (appState.flipped ? 7 - c : c) * 100 + 50, y: (appState.flipped ? 7 - r : r) * 100 + 50 };
+    }
+
+    function renderBoardArrows() {
+      const svg = document.getElementById(`board-arrows-svg`);
+      if (!svg) return;
+      let defs = `<defs>
+        <marker id="arr-gold" markerWidth="4" markerHeight="4" refX="2.4" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="rgba(223,170,91,0.88)"/></marker>
+        <marker id="arr-sky" markerWidth="4" markerHeight="4" refX="2.4" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="rgba(124,196,232,0.92)"/></marker>
+      </defs>`;
+      let shapes = ``;
+      const allArrows = [...userArrows];
+      if (hintArrow) allArrows.push({ from: hintArrow.from, to: hintArrow.to, kind: `sky` });
+      for (const arr of allArrows) {
+        if (arr.from === arr.to) continue;
+        const p1 = sqCenterSvg(arr.from), p2 = sqCenterSvg(arr.to);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+        const ex = p2.x - (dx / len) * 18, ey = p2.y - (dy / len) * 18;
+        const sx = p1.x + (dx / len) * 14, sy = p1.y + (dy / len) * 14;
+        shapes += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${arr.kind === `sky` ? `rgba(124,196,232,0.88)` : `rgba(223,170,91,0.84)`}" stroke-width="14" stroke-linecap="round" marker-end="${arr.kind === `sky` ? `url(#arr-sky)` : `url(#arr-gold)`}"/>`;
+      }
+      svg.innerHTML = defs + shapes;
+    }
+
+    function isHumanTurn(st) {
+      if (gameEnded) return false;
+      if (puzzleMode || appState.gameMode === `2p`) return true;
+      return st.turn === appState.humanColor;
+    }
+
+    function onSquarePointerDown(e, sq) {
+      if (e.button === 2) { rightDragStart = sq; return; }
+      if (e.button !== 0) return;
+      if (userArrows.length > 0 || userHighlights.size > 0 || hintArrow) {
+        userArrows = []; userHighlights.clear(); hintArrow = null;
+      }
+      if (viewPly !== gameHistory.length) { jumpToPly(gameHistory.length); return; }
+      if (gameEnded) return;
+      const st = currentState, clickedPiece = st.board[sq];
+
+      if (appState.gameMode === `ai` && !puzzleMode && st.turn !== appState.humanColor) {
+        if (!appState.prefs.premove) return;
+        if (selectedSq >= 0 && selectedSq !== sq) {
+          premoveQueue = { from: selectedSq, to: sq };
+          selectedSq = -1; legalForSelected = [];
+          renderBoard();
+          showToast(`Premove ορίστηκε: ${sqToName(premoveQueue.from)} → ${sqToName(premoveQueue.to)}`);
+          return;
+        }
+        if (clickedPiece && clickedPiece.color === appState.humanColor) {
+          premoveQueue = null; selectedSq = sq; legalForSelected = []; renderBoard();
+        } else {
+          premoveQueue = null; selectedSq = -1; renderBoard();
+        }
+        return;
+      }
+
+      if (selectedSq >= 0) {
+        const matchingMoves = legalForSelected.filter(m => m.to === sq);
+        if (matchingMoves.length > 0) { executeHumanCandidates(matchingMoves); return; }
+      }
+
+      if (clickedPiece && clickedPiece.color === st.turn && isHumanTurn(st)) {
+        selectedSq = sq;
+        legalForSelected = generateLegalMoves(st).filter(m => m.from === sq);
+        renderBoard();
+        const ghost = document.getElementById(`drag-ghost`);
+        if (ghost) {
+          ghost.innerHTML = getPieceSvg(clickedPiece.color, clickedPiece.type, appState.pieceStyle);
+          ghost.style.display = `flex`;
+          ghost.style.left = e.clientX + `px`;
+          ghost.style.top = e.clientY + `px`;
+          dragInfo = { fromSq: sq, startX: e.clientX, startY: e.clientY, moved: false };
+        }
+      } else {
+        selectedSq = -1; legalForSelected = []; renderBoard();
+      }
+    }
+
+    function onSquarePointerUp(e, sq) {
+      if (e.button === 2 && rightDragStart >= 0) {
+        if (rightDragStart === sq) {
+          if (userHighlights.has(sq)) userHighlights.delete(sq); else userHighlights.add(sq);
+        } else {
+          const idx = userArrows.findIndex(a => a.from === rightDragStart && a.to === sq);
+          if (idx >= 0) userArrows.splice(idx, 1); else userArrows.push({ from: rightDragStart, to: sq, kind: `gold` });
+        }
+        rightDragStart = -1;
+        renderBoard();
+      }
+    }
+
+    window.addEventListener(`pointermove`, (e) => {
+      if (!dragInfo) return;
+      const ghost = document.getElementById(`drag-ghost`);
+      if (ghost) { ghost.style.left = e.clientX + `px`; ghost.style.top = e.clientY + `px`; }
+      if (Math.hypot(e.clientX - dragInfo.startX, e.clientY - dragInfo.startY) > 6) dragInfo.moved = true;
+    });
+
+    window.addEventListener(`pointerup`, (e) => {
+      if (!dragInfo) return;
+      const ghost = document.getElementById(`drag-ghost`);
+      if (ghost) ghost.style.display = `none`;
+      if (dragInfo.moved) {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const sqEl = el ? el.closest(`.sq`) : null;
+        if (sqEl) {
+          const targetSq = parseInt(sqEl.dataset.sq, 10);
+          if (!isNaN(targetSq) && targetSq !== dragInfo.fromSq) {
+            const matching = legalForSelected.filter(m => m.to === targetSq);
+            if (matching.length > 0) executeHumanCandidates(matching);
+          }
+        }
+      }
+      dragInfo = null;
+    });
+
+    function executeHumanCandidates(candidates) {
+      if (candidates.length === 1) { performMove(candidates[0], true); return; }
+      if (appState.prefs.autoQueen) { performMove(candidates.find(m => m.promo === `q`) || candidates[0], true); return; }
+      showPromotionModal(candidates);
+    }
+
+    function showPromotionModal(candidates) {
+      const overlay = document.getElementById(`promo-overlay`), choices = document.getElementById(`promo-choices`);
+      if (!overlay || !choices) return;
+      const color = currentState.turn;
+      choices.innerHTML = ``;
+      for (const mv of candidates) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`; btn.className = `promo-btn`;
+        btn.innerHTML = getPieceSvg(color, mv.promo, appState.pieceStyle);
+        btn.onclick = () => { overlay.classList.remove(`open`); performMove(mv, true); };
+        choices.appendChild(btn);
+      }
+      overlay.classList.add(`open`);
+    }
+
+    function performMove(mv, fromHuman) {
+      if (puzzleMode && fromHuman) { handlePuzzleMoveAttempt(mv); return; }
+      const legal = generateLegalMoves(currentState), san = moveToSan(currentState, mv, legal), uci = moveToUci(mv);
+      const stateBefore = cloneState(currentState), movingSide = currentState.turn;
+      currentState = applyMove(currentState, mv);
+      gameHistory.push({ stateBefore, stateAfter: cloneState(currentState), move: mv, san, uci, evalCp: evaluateBoard(currentState) });
+      viewPly = gameHistory.length; selectedSq = -1; legalForSelected = []; hintArrow = null;
+
+      if (!puzzleMode && (appState.timeControl.min > 0 || appState.timeControl.inc > 0) && gameHistory.length > 1) {
+        clocks[movingSide] += appState.timeControl.inc * 1000;
+      }
+
+      const nextLegal = generateLegalMoves(currentState), gaveCheck = inCheck(currentState, currentState.turn);
+      if (gaveCheck) playSound(`check`);
+      else if (mv.castle) playSound(`castle`);
+      else if (mv.captured) playSound(`capture`);
+      else playSound(`move`);
+
+      if (nextLegal.length === 0) {
+        if (gaveCheck) finishGame(movingSide === `w` ? `1-0` : `0-1`, `Ματ! Νίκη για ${movingSide === `w` ? `τα Λευκά` : `τα Μαύρα`}`);
+        else finishGame(`1/2-1/2`, `Ισοπαλία λόγω Πατ`);
+      } else if (currentState.halfmove >= 100) finishGame(`1/2-1/2`, `Ισοπαλία (κανόνας 50 κινήσεων)`);
+      else if (hasInsufficientMaterial(currentState)) finishGame(`1/2-1/2`, `Ισοπαλία λόγω ανεπαρκούς υλικού`);
+      else if (isThreefoldRepetition()) finishGame(`1/2-1/2`, `Ισοπαλία λόγω τριπλής επανάληψης`);
+
+      renderMoveList();
+      renderBoard();
+      if (!gameEnded && !puzzleMode && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+    }
+
+    function isThreefoldRepetition() {
+      if (gameHistory.length < 8) return false;
+      const key = (st) => stateToFen(st).split(` `).slice(0, 4).join(` `);
+      const cur = key(currentState);
+      let count = key(parseFen(initialFen)) === cur ? 2 : 1;
+      for (const h of gameHistory) if (key(h.stateAfter) === cur) count++;
+      return count >= 3;
+    }
+
+    function scheduleAiMove() {
+      if (aiTimeoutId) clearTimeout(aiTimeoutId);
+      aiThinking = true;
+      updateStatusBanner(currentState);
+      const delay = appState.aiElo <= 800 ? 220 : appState.aiElo <= 1500 ? 320 : 420;
+      aiTimeoutId = setTimeout(() => {
+        aiThinking = false;
+        if (gameEnded || puzzleMode || currentState.turn === appState.humanColor) return;
+        const { move } = findBestMove(currentState, appState.aiElo);
+        if (move) {
+          performMove(move, false);
+          if (!gameEnded && premoveQueue) {
+            const pm = premoveQueue; premoveQueue = null;
+            const candidates = generateLegalMoves(currentState).filter(m => m.from === pm.from && m.to === pm.to);
+            if (candidates.length > 0) setTimeout(() => performMove(candidates.find(m => m.promo === `q`) || candidates[0], true), 60);
+            else renderBoard();
+          }
+        }
+      }, delay);
+    }
+
+    // =========================================================================
+    // 9. PLAYER BARS, EVAL BAR, MOVE HISTORY & STATUS
+    // =========================================================================
+
+    function computeCapturedAndMaterial(st) {
+      const startCounts = { p: 8, n: 2, b: 2, r: 2, q: 1 };
+      const curCounts = { w: { p:0,n:0,b:0,r:0,q:0 }, b: { p:0,n:0,b:0,r:0,q:0 } };
+      let matW = 0, matB = 0;
+      for (const cell of st.board) {
+        if (!cell || cell.type === `k`) continue;
+        curCounts[cell.color][cell.type]++;
+        if (cell.color === `w`) matW += Math.round(PIECE_VALUES[cell.type] / 100);
+        else matB += Math.round(PIECE_VALUES[cell.type] / 100);
+      }
+      const capByW = [], capByB = [];
+      for (const t of [`q`, `r`, `b`, `n`, `p`]) {
+        for (let i = 0; i < Math.max(0, startCounts[t] - curCounts.b[t]); i++) capByW.push({ color: `b`, type: t });
+        for (let i = 0; i < Math.max(0, startCounts[t] - curCounts.w[t]); i++) capByB.push({ color: `w`, type: t });
+      }
+      return { capByW, capByB, diff: matW - matB };
+    }
+
+    function renderPlayerBars() {
+      const topSide = appState.flipped ? `w` : `b`, botSide = appState.flipped ? `b` : `w`;
+      const mat = computeCapturedAndMaterial(getDisplayState());
+      const configureBar = (prefix, side) => {
+        const bar = document.getElementById(`${prefix}-player-bar`), avatar = document.getElementById(`${prefix}-player-avatar`);
+        const nameEl = document.getElementById(`${prefix}-player-name`), eloEl = document.getElementById(`${prefix}-player-elo`);
+        const capEl = document.getElementById(`${prefix}-captured`), clkEl = document.getElementById(`${prefix}-clock`);
+        if (!bar || !avatar || !nameEl || !eloEl || !capEl || !clkEl) return;
+
+        const isAiSide = appState.gameMode === `ai` && side !== appState.humanColor && !puzzleMode;
+        if (isAiSide) {
+          avatar.innerHTML = `<img src="icon-192.png?v=1" alt="Γλαύκα AI">`;
+          nameEl.textContent = `Γλαύκα AI`; eloEl.textContent = `(${appState.aiElo} Elo)`;
+        } else {
+          avatar.textContent = side === `w` ? `Λ` : `Μ`;
+          nameEl.textContent = appState.gameMode === `2p` ? (side === `w` ? `Παίκτης Λευκών` : `Παίκτης Μαύρων`) : `Εσείς`;
+          eloEl.textContent = side === `w` ? `Λευκά` : `Μαύρα`;
+        }
+
+        const isActive = !gameEnded && currentState.turn === side && viewPly === gameHistory.length;
+        bar.classList.toggle(`active-turn`, isActive);
+        const caps = side === `w` ? mat.capByW : mat.capByB, adv = side === `w` ? mat.diff : -mat.diff;
+        capEl.innerHTML = caps.map(p => `<span class="cap-piece">${getPieceSvg(p.color, p.type, appState.pieceStyle)}</span>`).join(``) + (adv > 0 ? `<span class="mat-adv">+${adv}</span>` : ``);
+        clkEl.textContent = puzzleMode ? `Γρίφος` : formatClock(clocks[side]);
+        clkEl.classList.toggle(`active`, isActive && !puzzleMode);
+        clkEl.classList.toggle(`low-time`, !puzzleMode && clocks[side] > 0 && clocks[side] < 15000);
+      };
+      configureBar(`top`, topSide); configureBar(`bottom`, botSide);
+    }
+
+    function updateEvalBar(st) {
+      const wrap = document.getElementById(`eval-bar-wrap`);
+      if (!wrap) return;
+      wrap.style.display = appState.prefs.showEvalBar ? `flex` : `none`;
+      if (!appState.prefs.showEvalBar) return;
+      let cp = evaluateBoard(st);
+      if (generateLegalMoves(st).length === 0 && inCheck(st, st.turn)) cp = st.turn === `w` ? -9900 : 9900;
+      const pawns = cp / 100, pct = Math.max(4, Math.min(96, 50 + 50 * (2 / (1 + Math.exp(-0.38 * pawns)) - 1)));
+      const whiteBar = document.getElementById(`eval-bar-white`), track = document.getElementById(`eval-bar-track`);
+      const topLbl = document.getElementById(`eval-score-top`), botLbl = document.getElementById(`eval-score-bot`);
+      if (whiteBar && track) { track.style.justifyContent = appState.flipped ? `flex-start` : `flex-end`; whiteBar.style.height = pct + `%`; }
+      const txt = Math.abs(cp) >= 9000 ? `Ματ` : (pawns >= 0 ? `+` : ``) + pawns.toFixed(1);
+      if (topLbl && botLbl) {
+        topLbl.textContent = cp >= 0 ? (appState.flipped ? txt : ``) : (appState.flipped ? `` : txt);
+        botLbl.textContent = cp >= 0 ? (appState.flipped ? `` : txt) : (appState.flipped ? txt : ``);
+      }
+    }
+
+    function updateOpeningBadge() {
+      const codePill = document.getElementById(`eco-code-pill`), nameText = document.getElementById(`eco-name-text`);
+      if (!codePill || !nameText) return;
+      if (puzzleMode) { codePill.textContent = `#${puzzleMode.puzzle.id}`; nameText.textContent = puzzleMode.puzzle.title; return; }
+      const sans = gameHistory.slice(0, viewPly).map(h => h.san);
+      let matched = null;
+      for (const op of ECO_OPENINGS) {
+        if (op.san.length <= sans.length && op.san.every((s, i) => sans[i] === s) && (!matched || op.san.length > matched.san.length)) matched = op;
+      }
+      codePill.textContent = matched ? matched.eco : `A00`;
+      nameText.textContent = matched ? matched.name : (sans.length === 0 ? `Αρχική Θέση` : `Ελεύθερο Παιχνίδι`);
+    }
+
+    function updateStatusBanner(st) {
+      const el = document.getElementById(`game-status-text`);
+      if (!el) return;
+      el.className = `status-banner-text`;
+      if (puzzleMode) { el.textContent = gameEnded ? `Γρίφος ολοκληρώθηκε!` : `Σειρά ${st.turn === `w` ? `Λευκών` : `Μαύρων`} — Βρείτε την κίνηση`; el.classList.add(gameEnded ? `success` : `alert`); return; }
+      if (gameEnded) { el.textContent = gameResultText; el.classList.add(`success`); return; }
+      if (viewPly !== gameHistory.length) { el.textContent = `Προβολή κίνησης ${viewPly} / ${gameHistory.length}`; el.classList.add(`alert`); return; }
+      if (aiThinking) { el.textContent = `Η Γλαύκα σκέφτεται…`; el.classList.add(`alert`); return; }
+      if (inCheck(st, st.turn)) { el.textContent = `Σαχ στον ${st.turn === `w` ? `Λευκό` : `Μαύρο`} Βασιλιά!`; el.classList.add(`danger`); return; }
+      el.textContent = st.turn === `w` ? `Σειρά των Λευκών` : `Σειρά των Μαύρων`;
+    }
+
+    function renderMoveList() {
+      const box = document.getElementById(`move-list-scroll`);
+      if (!box) return;
+      if (gameHistory.length === 0) { box.innerHTML = `<div style="color:var(--on-surface-variant); padding:8px; text-align:center;">Δεν έχουν παιχτεί κινήσεις ακόμα.</div>`; return; }
+      let html = ``;
+      for (let i = 0; i < gameHistory.length; i += 2) {
+        const wItem = gameHistory[i], bItem = gameHistory[i + 1];
+        const wTag = reviewData?.items[i]?.tag || ``, bTag = reviewData?.items[i + 1]?.tag || ``;
+        html += `<div class="move-row"><span class="move-num">${Math.floor(i / 2) + 1}.</span>
+          <span class="move-cell ${viewPly === i + 1 ? `active` : ``}" onclick="jumpToPly(${i + 1})"><span>${wItem.san}</span>${wTag ? `<span class="move-quality ${wTag.cls}">${wTag.sym}</span>` : ``}</span>
+          ${bItem ? `<span class="move-cell ${viewPly === i + 2 ? `active` : ``}" onclick="jumpToPly(${i + 2})"><span>${bItem.san}</span>${bTag ? `<span class="move-quality ${bTag.cls}">${bTag.sym}</span>` : ``}</span>` : `<span></span>`}</div>`;
+      }
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function jumpToPly(ply) {
+      viewPly = Math.max(0, Math.min(gameHistory.length, ply));
+      selectedSq = -1; legalForSelected = []; hintArrow = null;
+      renderMoveList(); renderBoard();
+    }
+
+    // =========================================================================
+    // 10. GAME LIFECYCLE, HINTS, UNDO, RESIGN, PGN/FEN
+    // =========================================================================
+
+    function startNewGame(customFen = START_FEN, preserveMode = false) {
+      if (!preserveMode) puzzleMode = null;
+      const apb = document.getElementById(`active-puzzle-box`);
+      if (apb && !puzzleMode) apb.style.display = `none`;
+      if (aiTimeoutId) clearTimeout(aiTimeoutId);
+      aiThinking = false; currentState = parseFen(customFen); initialFen = customFen;
+      gameHistory = []; viewPly = 0; selectedSq = -1; legalForSelected = []; premoveQueue = null;
+      hintArrow = null; userArrows = []; userHighlights.clear(); reviewData = null; gameEnded = false; gameResultText = ``;
+
+      appState.humanColor = appState.humanColorPref === `random` ? (Math.random() < 0.5 ? `w` : `b`) : appState.humanColorPref;
+      appState.flipped = (appState.gameMode === `ai` && appState.humanColor === `b` && !puzzleMode);
+
+      const ms = appState.timeControl.min * 60000;
+      clocks = { w: ms, b: ms }; lowTimeAlerted = { w: false, b: false };
+      startClockTimer();
+
+      const revGrid = document.getElementById(`review-summary-grid`), revList = document.getElementById(`review-moves-list`);
+      if (revGrid) revGrid.style.display = `none`;
+      if (revList) revList.innerHTML = ``;
+
+      updateTopbarSubtitle(); renderMoveList(); renderBoard();
+      if (!puzzleMode && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+    }
+
+    function finishGame(resultCode, reasonText) {
+      if (gameEnded) return;
+      gameEnded = true; gameResultText = `${reasonText} (${resultCode})`;
+      stopClockTimer(); playSound(`gameover`); showToast(gameResultText);
+
+      if (!puzzleMode && appState.gameMode === `ai` && gameHistory.length >= 2) {
+        const eloKey = String(appState.aiElo);
+        if (!appState.profile.byElo[eloKey]) appState.profile.byElo[eloKey] = { played: 0, wins: 0, draws: 0, losses: 0 };
+        const bucket = appState.profile.byElo[eloKey];
+        bucket.played++;
+        let outcome = `draw`;
+        if (resultCode === `1-0`) outcome = appState.humanColor === `w` ? `win` : `loss`;
+        else if (resultCode === `0-1`) outcome = appState.humanColor === `b` ? `win` : `loss`;
+
+        if (outcome === `win`) { bucket.wins++; appState.profile.userElo = Math.min(2600, appState.profile.userElo + Math.max(8, Math.round(24 + (appState.aiElo - appState.profile.userElo) * 0.04))); }
+        else if (outcome === `loss`) { bucket.losses++; appState.profile.userElo = Math.max(400, appState.profile.userElo - Math.max(6, Math.round(20 - (appState.aiElo - appState.profile.userElo) * 0.03))); }
+        else bucket.draws++;
+
+        appState.profile.recentGames.unshift({
+          date: new Date().toLocaleDateString(`el-GR`), aiElo: appState.aiElo, color: appState.humanColor,
+          result: resultCode, outcome, eco: document.getElementById(`eco-code-pill`)?.textContent || `A00`, moves: Math.ceil(gameHistory.length / 2)
+        });
+        appState.profile.recentGames = appState.profile.recentGames.slice(0, 15);
+        savePersistedState(); renderProfileStats();
+      }
+      renderBoard();
+    }
+
+    function undoLastTurn() {
+      if (puzzleMode) { showToast(`Στη λειτουργία γρίφων χρησιμοποιήστε το «Επανάληψη».`); return; }
+      if (gameHistory.length === 0) return;
+      if (aiTimeoutId) clearTimeout(aiTimeoutId);
+      aiThinking = false; gameEnded = false; gameResultText = ``;
+      const steps = (appState.gameMode === `ai` && currentState.turn === appState.humanColor && gameHistory.length >= 2) ? 2 : 1;
+      for (let i = 0; i < steps && gameHistory.length > 0; i++) gameHistory.pop();
+      currentState = gameHistory.length > 0 ? cloneState(gameHistory[gameHistory.length - 1].stateAfter) : parseFen(initialFen);
+      viewPly = gameHistory.length; selectedSq = -1; legalForSelected = []; hintArrow = null;
+      renderMoveList(); renderBoard(); showToast(`Έγινε αναίρεση κίνησης.`);
+    }
+
+    function requestHint() {
+      if (gameEnded) return;
+      if (puzzleMode) { puzzleHint(); return; }
+      const st = getDisplayState(), { move } = findBestMove(st, 1900);
+      if (!move) return;
+      hintArrow = { from: move.from, to: move.to };
+      renderBoardArrows();
+      showToast(`Υπόδειξη Γλαύκας: ${moveToSan(st, move)}`);
+    }
+
+    function flipBoard() { appState.flipped = !appState.flipped; renderBoard(); }
+
+    function resignGame(btnEl) {
+      if (gameEnded || puzzleMode) return;
+      if (!btnEl.dataset.armed) {
+        btnEl.dataset.armed = `1`; btnEl.textContent = `Επιβεβαίωση;`;
+        clearTimeout(confirmTimers.resign);
+        confirmTimers.resign = setTimeout(() => { delete btnEl.dataset.armed; btnEl.textContent = `Παραίτηση`; }, 3000);
+        return;
+      }
+      delete btnEl.dataset.armed; btnEl.textContent = `Παραίτηση`;
+      const loser = appState.gameMode === `ai` ? appState.humanColor : currentState.turn;
+      finishGame(loser === `w` ? `0-1` : `1-0`, `Παραίτηση — νίκη για ${loser === `w` ? `τα Μαύρα` : `τα Λευκά`}`);
+    }
+
+    function offerDraw() {
+      if (gameEnded || puzzleMode) return;
+      if (appState.gameMode === `2p`) { finishGame(`1/2-1/2`, `Ισοπαλία με κοινή συμφωνία`); return; }
+      const cp = evaluateBoard(currentState), aiAhead = appState.humanColor === `w` ? -cp : cp;
+      if (aiAhead <= 45) finishGame(`1/2-1/2`, `Η Γλαύκα αποδέχθηκε την ισοπαλία`);
+      else showToast(`Η Γλαύκα αρνείται την ισοπαλία (έχει πλεονέκτημα).`);
+    }
+
+    function updateFenPgnInputs(st) {
+      const fenInp = document.getElementById(`fen-input`), pgnBox = document.getElementById(`pgn-textarea`);
+      if (fenInp) fenInp.value = stateToFen(st);
+      if (pgnBox) pgnBox.value = buildPgnString();
+    }
+
+    function buildPgnString() {
+      const eco = document.getElementById(`eco-code-pill`)?.textContent || `A00`;
+      const opName = document.getElementById(`eco-name-text`)?.textContent || `Παρτίδα`;
+      const res = gameEnded && gameResultText.includes(`1-0`) ? `1-0` : gameEnded && gameResultText.includes(`0-1`) ? `0-1` : gameEnded ? `1/2-1/2` : `*`;
+      const headers = [
+        `[Event "Σκάκι — Γλαύκα (Pro)"]`, `[Date "${new Date().toISOString().slice(0, 10)}"]`,
+        `[White "${appState.gameMode === `ai` && appState.humanColor === `b` ? `Γλαύκα AI (${appState.aiElo})` : `Παίκτης`}"]`,
+        `[Black "${appState.gameMode === `ai` && appState.humanColor === `w` ? `Γλαύκα AI (${appState.aiElo})` : `Παίκτης`}"]`,
+        `[ECO "${eco}"]`, `[Opening "${opName}"]`, `[Result "${res}"]`
+      ];
+      if (initialFen !== START_FEN) headers.push(`[FEN "${initialFen}"]`);
+      let movesTxt = ``;
+      for (let i = 0; i < gameHistory.length; i++) {
+        if (i % 2 === 0) movesTxt += `${Math.floor(i / 2) + 1}. `;
+        movesTxt += gameHistory[i].san + ` `;
+      }
+      return headers.join(`\n`) + `\n\n` + movesTxt.trim() + (res !== `*` ? ` ` + res : ``);
+    }
+
+    function loadFromFenInput() {
+      const val = document.getElementById(`fen-input`)?.value.trim();
+      if (!val) return;
+      try { parseFen(val); startNewGame(val); showToast(`Η θέση FEN φορτώθηκε επιτυχώς.`); }
+      catch (err) { showToast(`Σφάλμα FEN: ${err.message}`); }
+    }
+
+    function loadFromPgnInput() {
+      const raw = document.getElementById(`pgn-textarea`)?.value || ``;
+      const tokens = raw.replace(/\[[^\]]*\]/g, ``).replace(/\{[^}]*\}/g, ``).replace(/\d+\.+/g, ` `).trim().split(/\s+/).filter(t => t && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t));
+      if (tokens.length === 0) { showToast(`Δεν βρέθηκαν έγκυρες κινήσεις PGN.`); return; }
+      startNewGame(START_FEN);
+      for (const tok of tokens) {
+        const mv = parseSanMove(currentState, tok);
+        if (!mv) { showToast(`Μη αναγνωρίσιμη κίνηση PGN: ${tok}`); break; }
+        const san = moveToSan(currentState, mv, generateLegalMoves(currentState)), stateBefore = cloneState(currentState);
+        currentState = applyMove(currentState, mv);
+        gameHistory.push({ stateBefore, stateAfter: cloneState(currentState), move: mv, san, uci: moveToUci(mv), evalCp: evaluateBoard(currentState) });
+      }
+      viewPly = gameHistory.length; renderMoveList(); renderBoard();
+      showToast(`Φορτώθηκαν ${gameHistory.length} ημικινήσεις από PGN.`);
+    }
+
+    function copyPgn() {
+      const txt = buildPgnString();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast(`Το PGN αντιγράφηκε στο πρόχειρο.`));
+      else showToast(`PGN έτοιμο στο πλαίσιο κειμένου.`);
+    }
+
+    function downloadPgn() {
+      const blob = new Blob([buildPgnString()], { type: `application/x-chess-pgn;charset=utf-8` });
+      const url = URL.createObjectURL(blob), a = document.createElement(`a`);
+      a.href = url; a.download = `glauka_chess_${Date.now()}.pgn`; a.click(); URL.revokeObjectURL(url);
+      showToast(`Έγινε λήψη του αρχείου .pgn.`);
+    }
+
+    // =========================================================================
+    // 11. SETTINGS, ECO BOOK, PUZZLES & GAME REVIEW
+    // =========================================================================
+
+    function switchTab(tabId) {
+      document.querySelectorAll(`.tab-btn`).forEach(b => b.classList.toggle(`active`, b.dataset.tab === tabId));
+      document.querySelectorAll(`.tab-pane`).forEach(p => p.classList.toggle(`active`, p.id === `pane-${tabId}`));
+      if (tabId === `stats`) renderProfileStats();
+    }
+
+    function toggleSidePanel() { document.getElementById(`main-workspace`)?.classList.toggle(`panel-collapsed`); }
+
+    function updateTopbarSubtitle() {
+      const sub = document.getElementById(`topbar-subtitle`);
+      if (!sub) return;
+      if (puzzleMode) sub.textContent = `Λειτουργία Γρίφων • ${puzzleMode.puzzle.rating} Elo`;
+      else if (appState.gameMode === `2p`) sub.textContent = `Τοπικό 2 Παικτών • ${appState.timeControl.min}+${appState.timeControl.inc}`;
+      else sub.textContent = `Κλασικό Σκάκι • vs AI (${appState.aiElo} Elo)`;
+    }
+
+    function setGameMode(mode) {
+      appState.gameMode = mode;
+      document.getElementById(`mode-ai-btn`)?.classList.toggle(`active`, mode === `ai`);
+      document.getElementById(`mode-2p-btn`)?.classList.toggle(`active`, mode === `2p`);
+      const block = document.getElementById(`ai-config-block`);
+      if (block) block.style.display = mode === `ai` ? `flex` : `none`;
+      savePersistedState(); startNewGame();
+    }
+
+    function setAiElo(val) {
+      appState.aiElo = Number(val);
+      const disp = document.getElementById(`elo-display`), cap = document.getElementById(`elo-tier-caption`), slider = document.getElementById(`elo-slider`);
+      if (disp) disp.textContent = `${appState.aiElo} Elo`;
+      if (cap) cap.textContent = ELO_TIERS[appState.aiElo] || ``;
+      if (slider) slider.value = appState.aiElo;
+      updateTopbarSubtitle(); renderPlayerBars(); savePersistedState();
+    }
+
+    function setHumanColor(c) {
+      appState.humanColorPref = c;
+      document.getElementById(`color-w-btn`)?.classList.toggle(`active`, c === `w`);
+      document.getElementById(`color-b-btn`)?.classList.toggle(`active`, c === `b`);
+      document.getElementById(`color-r-btn`)?.classList.toggle(`active`, c === `random`);
+      savePersistedState(); startNewGame();
+    }
+
+    function applyTimeControl(min, inc, btnEl) {
+      appState.timeControl = { min: Number(min), inc: Number(inc) };
+      document.querySelectorAll(`.time-chip`).forEach(c => c.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      const cm = document.getElementById(`custom-min`), ci = document.getElementById(`custom-inc`);
+      if (cm) cm.value = min; if (ci) ci.value = inc;
+      savePersistedState(); startNewGame();
+      showToast(min === 0 && inc === 0 ? `Χρονόμετρο απενεργοποιήθηκε.` : `Χρόνος ορίστηκε σε ${min}+${inc}.`);
+    }
+
+    function applyCustomTime() {
+      const m = Math.max(0, Math.min(180, parseInt(document.getElementById(`custom-min`)?.value || `5`, 10) || 0));
+      const inc = Math.max(0, Math.min(60, parseInt(document.getElementById(`custom-inc`)?.value || `0`, 10) || 0));
+      applyTimeControl(m, inc, null);
+    }
+
+    function setEcoFilter(fam, btnEl) {
+      ecoFilter = fam;
+      document.querySelectorAll(`#eco-family-pills .filter-pill`).forEach(p => p.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderOpeningsList();
+    }
+
+    function renderOpeningsList() {
+      const list = document.getElementById(`openings-list`);
+      if (!list) return;
+      const q = (document.getElementById(`opening-search`)?.value || ``).trim().toLowerCase();
+      const filtered = ECO_OPENINGS.filter(op => (ecoFilter === `ALL` || op.fam === ecoFilter) && (!q || op.name.toLowerCase().includes(q) || op.eco.toLowerCase().includes(q) || op.san.join(` `).toLowerCase().includes(q)));
+      if (filtered.length === 0) { list.innerHTML = `<div class="well-box" style="text-align:center; color:var(--on-surface-variant);">Δεν βρέθηκαν ανοίγματα για «${q}».</div>`; return; }
+      list.innerHTML = ``;
+      for (const op of filtered) {
+        const card = document.createElement(`div`); card.className = `catalog-card`;
+        card.innerHTML = `<div class="catalog-head"><span class="catalog-title">${op.name}</span><span class="eco-pill">${op.eco}</span></div>
+          <div class="catalog-moves">${op.san.map((s, idx) => idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}.${s}` : s).join(` `)}</div><div class="catalog-desc">${op.desc}</div>`;
+        card.onclick = () => startFromOpening(op);
+        list.appendChild(card);
+      }
+    }
+
+    function startFromOpening(op) {
+      startNewGame(START_FEN);
+      for (const sanStr of op.san) {
+        const mv = parseSanMove(currentState, sanStr);
+        if (!mv) break;
+        const san = moveToSan(currentState, mv, generateLegalMoves(currentState)), stateBefore = cloneState(currentState);
+        currentState = applyMove(currentState, mv);
+        gameHistory.push({ stateBefore, stateAfter: cloneState(currentState), move: mv, san, uci: moveToUci(mv), evalCp: evaluateBoard(currentState) });
+      }
+      viewPly = gameHistory.length; renderMoveList(); renderBoard();
+      showToast(`Εκκίνηση από ${op.eco} — ${op.name}`);
+      if (appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+    }
+
+    function setPuzzleFilter(tier, btnEl) {
+      puzzleFilter = tier;
+      document.querySelectorAll(`#puzzle-tier-pills .filter-pill`).forEach(p => p.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderPuzzlesList();
+    }
+
+    function renderPuzzlesList() {
+      const list = document.getElementById(`puzzles-list`), eloEl = document.getElementById(`puzzle-user-elo`), countEl = document.getElementById(`puzzle-solved-count`);
+      if (eloEl) eloEl.textContent = appState.profile.puzzleElo;
+      if (countEl) countEl.textContent = `${appState.profile.solvedPuzzles.length} / ${PUZZLES.length}`;
+      if (!list) return;
+      list.innerHTML = ``;
+      for (const pz of PUZZLES.filter(p => puzzleFilter === `ALL` || String(p.tier) === puzzleFilter)) {
+        const solved = appState.profile.solvedPuzzles.includes(pz.id);
+        const card = document.createElement(`div`); card.className = `catalog-card`;
+        card.innerHTML = `<div class="catalog-head"><span class="catalog-title">${solved ? `✓ ` : ``}#${pz.id} • ${pz.title}</span><span class="eco-pill" style="${solved ? `background:var(--mint-tint);color:var(--positive);border-color:var(--positive);` : ``}">${pz.rating} Elo</span></div><div class="catalog-desc">${pz.theme} — ${pz.prompt}</div>`;
+        card.onclick = () => loadPuzzle(pz);
+        list.appendChild(card);
+      }
+    }
+
+    function loadPuzzle(pz) {
+      puzzleMode = { puzzle: pz, stepIdx: 0 };
+      startNewGame(pz.fen, true);
+      appState.flipped = currentState.turn === `b`;
+      const box = document.getElementById(`active-puzzle-box`);
+      if (box) box.style.display = `flex`;
+      document.getElementById(`active-puzzle-title`).textContent = `Γρίφος #${pz.id}: ${pz.title}`;
+      document.getElementById(`active-puzzle-rating`).textContent = `${pz.rating} Elo • ${pz.theme}`;
+      document.getElementById(`active-puzzle-prompt`).textContent = pz.prompt;
+      updateTopbarSubtitle(); renderBoard();
+    }
+
+    function handlePuzzleMoveAttempt(mv) {
+      const pz = puzzleMode.puzzle, uci = moveToUci(mv), expected = pz.moves[puzzleMode.stepIdx];
+      const nextSt = applyMove(currentState, mv), isDirectMate = inCheck(nextSt, nextSt.turn) && generateLegalMoves(nextSt).length === 0;
+      if (uci === expected || isDirectMate) {
+        const san = moveToSan(currentState, mv, generateLegalMoves(currentState)), stateBefore = cloneState(currentState);
+        currentState = nextSt;
+        gameHistory.push({ stateBefore, stateAfter: cloneState(currentState), move: mv, san, uci, evalCp: evaluateBoard(currentState) });
+        viewPly = gameHistory.length; puzzleMode.stepIdx++; selectedSq = -1; legalForSelected = []; hintArrow = null;
+        playSound(isDirectMate ? `check` : `move`); renderMoveList(); renderBoard();
+        if (puzzleMode.stepIdx >= pz.moves.length || isDirectMate) {
+          gameEnded = true; gameResultText = `Εξαιρετικά! Ο γρίφος #${pz.id} λύθηκε!`;
+          if (!appState.profile.solvedPuzzles.includes(pz.id)) { appState.profile.solvedPuzzles.push(pz.id); appState.profile.puzzleElo += 18; savePersistedState(); }
+          playSound(`gameover`); showToast(gameResultText); renderPuzzlesList(); renderBoard();
+        } else {
+          setTimeout(() => {
+            if (!puzzleMode) return;
+            const replyUci = pz.moves[puzzleMode.stepIdx], replyLegal = generateLegalMoves(currentState), replyMv = replyLegal.find(m => moveToUci(m) === replyUci);
+            if (replyMv) {
+              const rSan = moveToSan(currentState, replyMv, replyLegal), rBefore = cloneState(currentState);
+              currentState = applyMove(currentState, replyMv);
+              gameHistory.push({ stateBefore: rBefore, stateAfter: cloneState(currentState), move: replyMv, san: rSan, uci: replyUci, evalCp: evaluateBoard(currentState) });
+              viewPly = gameHistory.length; puzzleMode.stepIdx++; playSound(`move`); renderMoveList(); renderBoard();
+            }
+          }, 320);
+        }
+      } else {
+        selectedSq = -1; legalForSelected = []; renderBoard();
+        showToast(`Όχι αυτή η κίνηση — δοκιμάστε ξανά!`);
+      }
+    }
+
+    function puzzleHint() {
+      if (!puzzleMode || gameEnded) return;
+      const expected = puzzleMode.puzzle.moves[puzzleMode.stepIdx];
+      if (!expected) return;
+      hintArrow = { from: nameToSq(expected.slice(0, 2)), to: nameToSq(expected.slice(2, 4)) };
+      renderBoardArrows(); showToast(`Υπόδειξη: κοιτάξτε το βέλος στη σκακιέρα.`);
+    }
+
+    function retryActivePuzzle() { if (puzzleMode) loadPuzzle(puzzleMode.puzzle); }
+    function nextPuzzle() { if (!puzzleMode) { loadPuzzle(PUZZLES[0]); return; } loadPuzzle(PUZZLES[(PUZZLES.findIndex(p => p.id === puzzleMode.puzzle.id) + 1) % PUZZLES.length]); }
+    function exitPuzzleMode() { puzzleMode = null; const box = document.getElementById(`active-puzzle-box`); if (box) box.style.display = `none`; startNewGame(START_FEN); }
+
+    function runGameReview() {
+      if (gameHistory.length === 0) { showToast(`Παίξτε ή εισάγετε μια παρτίδα για ανασκόπηση.`); return; }
+      const items = []; let sumAccW = 0, cntW = 0, sumAccB = 0, cntB = 0;
+      for (let i = 0; i < gameHistory.length; i++) {
+        const h = gameHistory[i], mover = h.stateBefore.turn, { move: bestMv, evalCp: bestCp } = findBestMove(h.stateBefore, 1700);
+        const cpLoss = Math.max(0, mover === `w` ? (bestCp - h.evalCp) : (h.evalCp - bestCp));
+        let tag = { label: `Καλή`, sym: `✓`, cls: `q-good` };
+        if (bestMv && moveToUci(bestMv) === h.uci) tag = { label: `Καλύτερη`, sym: `★`, cls: `q-best` };
+        else if (cpLoss <= 25) tag = { label: `Εξαιρετική`, sym: `!`, cls: `q-great` };
+        else if (cpLoss <= 80) tag = { label: `Ανακρίβεια`, sym: `?!`, cls: `q-inacc` };
+        else if (cpLoss <= 200) tag = { label: `Λάθος`, sym: `?`, cls: `q-mistake` };
+        else tag = { label: `Σοβαρό Σφάλμα`, sym: `??`, cls: `q-blunder` };
+        const acc = Math.max(10, Math.min(100, 100 * Math.exp(-0.0035 * cpLoss)));
+        if (mover === `w`) { sumAccW += acc; cntW++; } else { sumAccB += acc; cntB++; }
+        items.push({ ply: i + 1, san: h.san, mover, evalCp: h.evalCp, cpLoss, bestSan: bestMv ? moveToSan(h.stateBefore, bestMv) : h.san, tag });
+      }
+      const accW = cntW > 0 ? Math.round(sumAccW / cntW) : 100, accB = cntB > 0 ? Math.round(sumAccB / cntB) : 100;
+      reviewData = { items, accW, accB };
+      document.getElementById(`review-summary-grid`).style.display = `grid`;
+      document.getElementById(`rev-acc-w`).textContent = accW + `%`;
+      document.getElementById(`rev-acc-b`).textContent = accB + `%`;
+      renderReviewChart(items); renderReviewList(items); renderMoveList();
+      showToast(`Η ανασκόπηση ολοκληρώθηκε!`);
+    }
+
+    function renderReviewChart(items) {
+      const svg = document.getElementById(`review-eval-svg`);
+      if (!svg || items.length === 0) return;
+      const w = 360, mid = 45, step = w / Math.max(1, items.length), points = [`0,${mid}`];
+      items.forEach((it, idx) => {
+        const y = mid - (Math.max(-800, Math.min(800, it.evalCp)) / 800) * 38;
+        points.push(`${((idx + 1) * step).toFixed(1)},${y.toFixed(1)}`);
+      });
+      svg.innerHTML = `<line x1="0" y1="${mid}" x2="${w}" y2="${mid}" stroke="var(--outline)" stroke-dasharray="3 3" stroke-width="1"/>
+        <polygon points="0,${mid} ${points.join(` `)} ${w},${mid}" fill="rgba(223,170,91,0.22)"/>
+        <polyline points="${points.join(` `)}" fill="none" stroke="var(--primary)" stroke-width="2"/>
+        ${items.map((it, idx) => {
+          const x = (idx + 1) * step, y = mid - (Math.max(-800, Math.min(800, it.evalCp)) / 800) * 38;
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--tertiary)" style="cursor:pointer" onclick="jumpToPly(${it.ply})"><title>${it.san} (${it.tag.label})</title></circle>`;
+        }).join(``)}`;
+    }
+
+    function renderReviewList(items) {
+      const list = document.getElementById(`review-moves-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+      for (const it of items) {
+        const num = Math.ceil(it.ply / 2), row = document.createElement(`div`);
+        row.className = `catalog-card`;
+        row.innerHTML = `<div class="catalog-head"><span class="catalog-title">${it.mover === `w` ? `${num}.` : `${num}...`} ${it.san}</span><span class="move-quality ${it.tag.cls}">${it.tag.sym} ${it.tag.label}</span></div><div class="catalog-desc">Καλύτερη: <strong>${it.bestSan}</strong> • Απώλεια: ${Math.round(it.cpLoss)} cp</div>`;
+        row.onclick = () => jumpToPly(it.ply);
+        list.appendChild(row);
+      }
+    }
+
+    function playFromCurrentPly() {
+      puzzleMode = null;
+      const apb = document.getElementById(`active-puzzle-box`);
+      if (apb) apb.style.display = `none`;
+      if (viewPly < gameHistory.length) {
+        gameHistory = gameHistory.slice(0, viewPly);
+        currentState = gameHistory.length > 0 ? cloneState(gameHistory[gameHistory.length - 1].stateAfter) : parseFen(initialFen);
+      }
+      gameEnded = false; gameResultText = ``; reviewData = null; startClockTimer();
+      renderMoveList(); renderBoard(); switchTab(`game`);
+      showToast(`Συνεχίζετε την παρτίδα από την κίνηση ${viewPly}!`);
+      if (appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+    }
+
+    // =========================================================================
+    // 12. APPEARANCE, STATS & PWA INSTALL
+    // =========================================================================
+
+    function renderThemeSelectors() {
+      const bGrid = document.getElementById(`board-themes-grid`);
+      if (bGrid) {
+        bGrid.innerHTML = ``;
+        for (const t of BOARD_THEMES) {
+          const btn = document.createElement(`button`); btn.type = `button`;
+          btn.className = `theme-swatch-btn ${appState.boardTheme === t.id ? `active` : ``}`;
+          btn.innerHTML = `<span class="swatch-squares"><i style="background:${t.l}"></i><i style="background:${t.d}"></i></span><span>${t.name}</span>`;
+          btn.onclick = () => { appState.boardTheme = t.id; document.documentElement.dataset.boardTheme = t.id; renderThemeSelectors(); savePersistedState(); };
+          bGrid.appendChild(btn);
+        }
+      }
+      const pGrid = document.getElementById(`piece-styles-grid`);
+      if (pGrid) {
+        pGrid.innerHTML = ``;
+        for (const ps of PIECE_STYLES) {
+          const btn = document.createElement(`button`); btn.type = `button`;
+          btn.className = `piece-style-btn ${appState.pieceStyle === ps.id ? `active` : ``}`;
+          btn.innerHTML = `<span class="piece-preview">${getPieceSvg(`w`, `n`, ps.id)}</span><span>${ps.name}</span>`;
+          btn.onclick = () => { appState.pieceStyle = ps.id; document.documentElement.dataset.pieceTheme = ps.id; renderThemeSelectors(); renderBoard(); savePersistedState(); };
+          pGrid.appendChild(btn);
+        }
+      }
+    }
+
+    function updatePreference(key, val) { appState.prefs[key] = Boolean(val); savePersistedState(); renderBoard(); }
+
+    function toggleDarkLight() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      document.documentElement.dataset.theme = appState.theme;
+      const meta = document.getElementById(`meta-theme-color`);
+      if (meta) meta.content = appState.theme === `dark` ? `#0a101d` : `#f6f2e9`;
+      savePersistedState();
+    }
+
+    function toggleSound() {
+      appState.prefs.soundEnabled = !appState.prefs.soundEnabled;
+      const chk = document.getElementById(`chk-sound`);
+      if (chk) chk.checked = appState.prefs.soundEnabled;
+      savePersistedState(); showToast(appState.prefs.soundEnabled ? `Οι ήχοι ενεργοποιήθηκαν.` : `Οι ήχοι απενεργοποιήθηκαν.`);
+    }
+
+    function renderProfileStats() {
+      const eloEl = document.getElementById(`profile-elo-val`), wdlEl = document.getElementById(`profile-wdl-val`);
+      const tbody = document.getElementById(`elo-stats-tbody`), recentList = document.getElementById(`recent-games-list`);
+      let totP = 0, totW = 0;
+      for (const k of Object.keys(appState.profile.byElo)) { totP += appState.profile.byElo[k].played; totW += appState.profile.byElo[k].wins; }
+      if (eloEl) eloEl.textContent = appState.profile.userElo;
+      if (wdlEl) wdlEl.textContent = `${totP} / ${totW}`;
+      if (tbody) {
+        let rows = ``;
+        for (let e = 400; e <= 2200; e += 100) {
+          const b = appState.profile.byElo[String(e)] || { played: 0, wins: 0, draws: 0, losses: 0 };
+          rows += `<tr><td>${e}</td><td class="num">${b.played}</td><td class="num">${b.wins}</td><td class="num">${b.draws}</td><td class="num">${b.losses}</td><td class="num">${b.played > 0 ? Math.round((b.wins / b.played) * 100) + `%` : `—`}</td></tr>`;
+        }
+        tbody.innerHTML = rows;
+      }
+      if (recentList) {
+        recentList.innerHTML = appState.profile.recentGames.length === 0
+          ? `<div class="well-box" style="text-align:center; color:var(--on-surface-variant);">Δεν υπάρχουν καταγεγραμμένες παρτίδες ακόμα.</div>`
+          : appState.profile.recentGames.map(g => `<div class="catalog-card"><div class="catalog-head"><span class="catalog-title">vs AI (${g.aiElo} Elo) • ${g.eco}</span><span class="eco-pill">${g.result}</span></div><div class="catalog-desc">${g.date} • ${g.color === `w` ? `Λευκά` : `Μαύρα`} • ${g.moves} κινήσεις</div></div>`).join(``);
+      }
+    }
+
+    function exportProfileJson() {
+      const blob = new Blob([JSON.stringify(appState.profile, null, 2)], { type: `application/json` });
+      const url = URL.createObjectURL(blob), a = document.createElement(`a`);
+      a.href = url; a.download = `glauka_chess_profile.json`; a.click(); URL.revokeObjectURL(url);
+      showToast(`Έγινε εξαγωγή του προφίλ σε JSON.`);
+    }
+
+    function resetProfileStats(btnEl) {
+      if (!btnEl.dataset.armed) {
+        btnEl.dataset.armed = `1`; btnEl.textContent = `Πατήστε ξανά για μηδενισμό`;
+        clearTimeout(confirmTimers.resetStats);
+        confirmTimers.resetStats = setTimeout(() => { delete btnEl.dataset.armed; btnEl.textContent = `Μηδενισμός Στατιστικών`; }, 3000);
+        return;
+      }
+      delete btnEl.dataset.armed; btnEl.textContent = `Μηδενισμός Στατιστικών`;
+      appState.profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+      savePersistedState(); renderProfileStats(); renderPuzzlesList();
+      showToast(`Τα στατιστικά μηδενίστηκαν.`);
+    }
+
+    window.addEventListener(`beforeinstallprompt`, (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+
+    function handlePwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+      } else {
+        showToast(`Η εφαρμογή «Σκάκι — Γλαύκα» είναι PWA-ready! Χρησιμοποιήστε το μενού του browser «Εγκατάσταση εφαρμογής».`);
+      }
+    }
+
+    function registerServiceWorker() {
+      if (`serviceWorker` in navigator && window.location.protocol.startsWith(`http`)) {
+        navigator.serviceWorker.register(`sw.js`, { scope: `./` }).catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION
+    // =========================================================================
+
+    function initApp() {
+      loadPersistedState();
+      document.documentElement.dataset.theme = appState.theme;
+      document.documentElement.dataset.boardTheme = appState.boardTheme;
+      document.documentElement.dataset.pieceTheme = appState.pieceStyle;
+      const meta = document.getElementById(`meta-theme-color`);
+      if (meta) meta.content = appState.theme === `dark` ? `#0a101d` : `#f6f2e9`;
+
+      setAiElo(appState.aiElo);
+      document.getElementById(`mode-ai-btn`)?.classList.toggle(`active`, appState.gameMode === `ai`);
+      document.getElementById(`mode-2p-btn`)?.classList.toggle(`active`, appState.gameMode === `2p`);
+      const aiBlock = document.getElementById(`ai-config-block`);
+      if (aiBlock) aiBlock.style.display = appState.gameMode === `ai` ? `flex` : `none`;
+      document.getElementById(`color-w-btn`)?.classList.toggle(`active`, appState.humanColorPref === `w`);
+      document.getElementById(`color-b-btn`)?.classList.toggle(`active`, appState.humanColorPref === `b`);
+      document.getElementById(`color-r-btn`)?.classList.toggle(`active`, appState.humanColorPref === `random`);
+
+      const tcKey = `${appState.timeControl.min}|${appState.timeControl.inc}`;
+      document.querySelectorAll(`.time-chip`).forEach(c => c.classList.toggle(`active`, c.dataset.tc === tcKey));
+      const cm = document.getElementById(`custom-min`), ci = document.getElementById(`custom-inc`);
+      if (cm) cm.value = appState.timeControl.min; if (ci) ci.value = appState.timeControl.inc;
+
+      const chkMap = { 'chk-autoqueen': `autoQueen`, 'chk-premove': `premove`, 'chk-evalbar': `showEvalBar`, 'chk-coords': `showCoords`, 'chk-legal': `showLegal`, 'chk-sound': `soundEnabled` };
+      for (const [id, key] of Object.entries(chkMap)) {
+        const el = document.getElementById(id); if (el) el.checked = Boolean(appState.prefs[key]);
+      }
+
+      renderThemeSelectors();
+      renderOpeningsList();
+      renderPuzzlesList();
+      renderProfileStats();
+      registerServiceWorker();
+      startNewGame(START_FEN);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
