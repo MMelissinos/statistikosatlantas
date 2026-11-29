@@ -1,11 +1,11 @@
-const CACHE_NAME = 'glafka-shell-v5';
+const CACHE_NAME = 'glafka-shell-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-n2-192.png',
-  './icon-n2-512.png',
-  './icon-n2-maskable-512.png'
+  './icon-n3-192.png',
+  './icon-n3-512.png',
+  './icon-n3-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
