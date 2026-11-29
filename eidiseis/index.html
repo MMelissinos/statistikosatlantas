@@ -516,9 +516,11 @@
             <select id="newFeedCat" class="field-select">
               <option value="Ελλάδα">Ελλάδα</option>
               <option value="Οικονομία">Οικονομία</option>
-              <option value="Κόσμος">Κόσμος</option>
-              <option value="Τεχνολογία">Τεχνολογία</option>
-              <option value="Δεδομένα">Δεδομένα</option>
+              <option value="AI & Tech">AI &amp; Tech</option>
+              <option value="Marketing & PPC">Marketing &amp; PPC</option>
+              <option value="Αθλητικά">Αθλητικά</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Καριέρα">Καριέρα</option>
             </select>
             <button class="btn accent" type="submit">Προσθήκη</button>
           </form>
@@ -557,13 +559,13 @@
     (() => {
       const GLAFKA_HASH = 'e5b3e229c08b5534e833b1873e561cee3800e29a827862d01312329d6a030d43';
       const DEFAULT_PROXY = 'https://ichothiki-proxy.statistikosatlantas.workers.dev/?url=';
-      const CATEGORIES = ['Όλες', 'Ελλάδα', 'Οικονομία', 'Κόσμος', 'Τεχνολογία', 'Δεδομένα'];
+      const CATEGORIES = ['Όλες', 'Ελλάδα', 'Οικονομία', 'AI & Tech', 'Marketing & PPC', 'Αθλητικά', 'Gaming', 'Καριέρα'];
 
       const KEYS = {
-        feeds: 'eidiseis_feeds_v1',
+        feeds: 'eidiseis_feeds_v2',
         read: 'eidiseis_read_v1',
         fav: 'eidiseis_fav_v1',
-        cache: 'eidiseis_cache_v1',
+        cache: 'eidiseis_cache_v2',
         proxy: 'eidiseis_proxy_v1',
         theme: 'eidiseis_theme_v1',
         font: 'eidiseis_font_v1',
@@ -571,12 +573,52 @@
       };
 
       const STARTER_FEEDS = [
-        { id: 'sa', name: 'Στατιστικός Άτλαντας', url: 'https://statistikosatlantas.com/feed/', category: 'Δεδομένα', enabled: true },
-        { id: 'naft', name: 'Ναυτεμπορική', url: 'https://www.naftemporiki.gr/feed/', category: 'Οικονομία', enabled: true },
+        // Ελλάδα & Κόσμος
         { id: 'kath', name: 'Καθημερινή', url: 'https://www.kathimerini.gr/infeeds/rss/nx-rss-feed.xml', category: 'Ελλάδα', enabled: true },
+        { id: 'vima', name: 'Το Βήμα', url: 'https://www.tovima.gr/feed/', category: 'Ελλάδα', enabled: true },
+        { id: 'lifo', name: 'LiFO', url: 'https://www.lifo.gr/rss.xml', category: 'Ελλάδα', enabled: true },
+        { id: 'bbc', name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'Ελλάδα', enabled: true },
+        { id: 'guard_w', name: 'The Guardian World', url: 'https://www.theguardian.com/world/rss', category: 'Ελλάδα', enabled: true },
+        // Οικονομία & Δεδομένα
+        { id: 'sa', name: 'Στατιστικός Άτλαντας', url: 'https://statistikosatlantas.com/feed/', category: 'Οικονομία', enabled: true },
+        { id: 'naft', name: 'Ναυτεμπορική', url: 'https://www.naftemporiki.gr/feed/', category: 'Οικονομία', enabled: true },
         { id: 'ot', name: 'Οικονομικός Ταχυδρόμος', url: 'https://www.ot.gr/feed/', category: 'Οικονομία', enabled: true },
-        { id: 'bbc', name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'Κόσμος', enabled: true },
-        { id: 'ars', name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'Τεχνολογία', enabled: true }
+        { id: 'econ', name: 'The Economist (Finance)', url: 'https://www.economist.com/finance-and-economics/rss.xml', category: 'Οικονομία', enabled: true },
+        { id: 'ft', name: 'Financial Times', url: 'https://www.ft.com/rss/home', category: 'Οικονομία', enabled: true },
+        // AI & Τεχνολογία
+        { id: 'openai', name: 'OpenAI News', url: 'https://openai.com/news/rss.xml', category: 'AI & Tech', enabled: true },
+        { id: 'deepmind', name: 'Google DeepMind', url: 'https://deepmind.google/blog/rss.xml', category: 'AI & Tech', enabled: true },
+        { id: 'simonw', name: 'Simon Willison (AI)', url: 'https://simonwillison.net/atom/everything/', category: 'AI & Tech', enabled: true },
+        { id: 'tc_ai', name: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'AI & Tech', enabled: true },
+        { id: 'mit_tr', name: 'MIT Technology Review', url: 'https://www.technologyreview.com/feed/', category: 'AI & Tech', enabled: true },
+        { id: 'ars', name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'AI & Tech', enabled: true },
+        { id: 'verge', name: 'The Verge', url: 'https://www.theverge.com/rss/index.xml', category: 'AI & Tech', enabled: true },
+        { id: 'hn', name: 'Hacker News', url: 'https://hnrss.org/frontpage', category: 'AI & Tech', enabled: true },
+        // Marketing & PPC
+        { id: 'sel', name: 'Search Engine Land', url: 'https://searchengineland.com/feed', category: 'Marketing & PPC', enabled: true },
+        { id: 'ppchero', name: 'PPC Hero', url: 'https://www.ppchero.com/feed/', category: 'Marketing & PPC', enabled: true },
+        { id: 'wordstream', name: 'WordStream', url: 'https://www.wordstream.com/blog/feed', category: 'Marketing & PPC', enabled: true },
+        { id: 'ahrefs', name: 'Ahrefs Blog', url: 'https://ahrefs.com/blog/feed/', category: 'Marketing & PPC', enabled: true },
+        { id: 'moz', name: 'Moz Blog', url: 'https://moz.com/feeds/blog.rss', category: 'Marketing & PPC', enabled: true },
+        { id: 'seround', name: 'Search Engine Roundtable', url: 'https://www.seroundtable.com/index.xml', category: 'Marketing & PPC', enabled: true },
+        // Αθλητικά (Ποδόσφαιρο & Μπάσκετ)
+        { id: 'gazzetta', name: 'Gazzetta.gr', url: 'https://www.gazzetta.gr/rss', category: 'Αθλητικά', enabled: true },
+        { id: 'eurohoops', name: 'Eurohoops (GR)', url: 'https://www.eurohoops.net/el/feed/', category: 'Αθλητικά', enabled: true },
+        { id: 'guard_fb', name: 'The Guardian Football', url: 'https://www.theguardian.com/football/rss', category: 'Αθλητικά', enabled: true },
+        { id: 'espn_fb', name: 'ESPN Football', url: 'https://www.espn.com/espn/rss/soccer/news', category: 'Αθλητικά', enabled: true },
+        { id: 'espn_nba', name: 'ESPN NBA', url: 'https://www.espn.com/espn/rss/nba/news', category: 'Αθλητικά', enabled: true },
+        // Gaming
+        { id: 'eurogamer', name: 'Eurogamer', url: 'https://www.eurogamer.net/feed', category: 'Gaming', enabled: true },
+        { id: 'pcgamer', name: 'PC Gamer', url: 'https://www.pcgamer.com/rss/', category: 'Gaming', enabled: true },
+        { id: 'rps', name: 'Rock Paper Shotgun', url: 'https://www.rockpapershotgun.com/feed', category: 'Gaming', enabled: true },
+        { id: 'ign', name: 'IGN', url: 'https://feeds.feedburner.com/ign/all', category: 'Gaming', enabled: true },
+        // Επαγγελματική Βελτίωση / Καριέρα
+        { id: 'fs', name: 'Farnam Street', url: 'https://fs.blog/feed/', category: 'Καριέρα', enabled: true },
+        { id: 'jclear', name: 'James Clear', url: 'https://jamesclear.com/feed', category: 'Καριέρα', enabled: true },
+        { id: 'caln', name: 'Cal Newport', url: 'https://calnewport.com/blog/feed/', category: 'Καριέρα', enabled: true },
+        { id: 'strat', name: 'Stratechery', url: 'https://stratechery.com/feed/', category: 'Καριέρα', enabled: true },
+        { id: 'lenny', name: 'Lenny’s Newsletter', url: 'https://www.lennysnewsletter.com/feed', category: 'Καριέρα', enabled: true },
+        { id: 'ness', name: 'Ness Labs', url: 'https://nesslabs.com/feed', category: 'Καριέρα', enabled: true }
       ];
 
       // Gate check only when opened outside Glafka iframe
@@ -712,7 +754,7 @@
         const nodes = isAtom ? [...xml.querySelectorAll('entry')] : [...xml.querySelectorAll('item')];
         const out = [];
 
-        for (const node of nodes.slice(0, 45)) {
+        for (const node of nodes.slice(0, 15)) {
           const title = stripHtml(node.querySelector('title')?.textContent || '');
           if (!title) continue;
 
@@ -798,7 +840,7 @@
 
         articles = [...byId.values()]
           .sort((a, b) => (b.ts || 0) - (a.ts || 0))
-          .slice(0, 260);
+          .slice(0, 450);
 
         saveJSON(KEYS.cache, articles);
         const nowStr = new Date().toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
