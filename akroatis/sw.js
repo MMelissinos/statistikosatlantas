@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akroatis-glafka-v10';
+const CACHE_NAME = 'akroatis-glafka-v11';
 const SHELL_ASSETS = [
   './',
   './index.html',

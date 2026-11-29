@@ -610,7 +610,7 @@
 <!-- PIN Lock Screen -->
 <div class="lock-screen" id="lockScreen" hidden>
   <form class="lock-card" id="unlockForm" autocomplete="off">
-    <img src="icon-192.png?v=root1" alt="Ηχοθήκη">
+    <img src="icon-art-192.png?v=art1" alt="Ηχοθήκη">
     <div>
       <h1>Ηχοθήκη</h1>
       <p>Ιδιωτικό Podcast Player</p>
@@ -624,7 +624,7 @@
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <img src="icon-192.png?v=root1" alt="Ηχοθήκη">
+      <img src="icon-art-192.png?v=art1" alt="Ηχοθήκη">
       <div>
         <div class="brand-title">Ηχοθήκη</div>
         <div class="brand-sub">Στατιστικός Άτλαντας · Podcast Player</div>
@@ -713,7 +713,7 @@
   <div class="player-inner">
     <div class="player-top">
       <div class="player-track">
-        <img class="player-art" id="playerArt" src="icon-192.png?v=root1" alt="">
+        <img class="player-art" id="playerArt" src="icon-art-192.png?v=art1" alt="">
         <div class="player-titles">
           <div class="player-ep" id="playerEp">—</div>
           <div class="player-pod" id="playerPod">—</div>
@@ -806,7 +806,7 @@
     {
       url: 'https://anchor.fm/s/11a2088dc/podcast/rss',
       title: 'Στατιστικός Άτλαντας · Ηχητικά Ντοκιμαντέρ',
-      image: 'icon-192.png?v=root1',
+      image: 'icon-art-192.png?v=art1',
       count: null
     }
   ];
@@ -1013,7 +1013,7 @@
     const itunesImg = channel.getElementsByTagName('itunes:image')[0]?.getAttribute('href');
     const imgNode = directChild(channel, 'image');
     const stdImg = directChild(imgNode, 'url')?.textContent?.trim();
-    const image = itunesImg || stdImg || 'icon-192.png?v=root1';
+    const image = itunesImg || stdImg || 'icon-art-192.png?v=art1';
 
     const rawItems = Array.from(channel.querySelectorAll('item'));
     const episodes = [];
@@ -1061,9 +1061,9 @@
 
       const img = document.createElement('img');
       img.className = 'sub-art';
-      img.src = s.image || 'icon-192.png?v=root1';
+      img.src = s.image || 'icon-art-192.png?v=art1';
       img.alt = s.title;
-      img.onerror = () => { img.src = 'icon-192.png?v=root1'; };
+      img.onerror = () => { img.src = 'icon-art-192.png?v=art1'; };
 
       const meta = document.createElement('div');
       meta.className = 'sub-meta';
@@ -1135,9 +1135,9 @@
 
       // Render Hero
       $('podHero').hidden = false;
-      $('heroImg').src = pod.image || 'icon-192.png?v=root1';
+      $('heroImg').src = pod.image || 'icon-art-192.png?v=art1';
       $('heroImg').alt = pod.title;
-      $('heroImg').onerror = () => { $('heroImg').src = 'icon-192.png?v=root1'; };
+      $('heroImg').onerror = () => { $('heroImg').src = 'icon-art-192.png?v=art1'; };
       $('heroTitle').textContent = pod.title;
       $('heroDesc').textContent = pod.desc || 'Χωρίς περιγραφή.';
       $('heroMeta').textContent = [
@@ -1398,8 +1398,8 @@
     $('playerDock').hidden = false;
     $('playerEp').textContent = ep.title;
     $('playerPod').textContent = ep.podcastTitle || activePodcast?.title || '';
-    $('playerArt').src = ep.image || activePodcast?.image || 'icon-192.png?v=root1';
-    $('playerArt').onerror = () => { $('playerArt').src = 'icon-192.png?v=root1'; };
+    $('playerArt').src = ep.image || activePodcast?.image || 'icon-art-192.png?v=art1';
+    $('playerArt').onerror = () => { $('playerArt').src = 'icon-art-192.png?v=art1'; };
 
     const saved = progress[ep.id];
     const resumePos = (saved && !saved.played && saved.pos > 5) ? saved.pos : 0;
@@ -1658,7 +1658,7 @@
           const url = o.getAttribute('xmlUrl')?.trim();
           const title = o.getAttribute('title') || o.getAttribute('text') || url;
           if (url && !subs.some((s) => s.url === url)) {
-            subs.push({ url, title, image: 'icon-192.png?v=root1', count: null });
+            subs.push({ url, title, image: 'icon-art-192.png?v=art1', count: null });
             added++;
           }
         });

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pinakothiki-glafka-v4';
+const CACHE_NAME = 'pinakothiki-glafka-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png?v=root1', './icon-512.png?v=root1', './icon-maskable-512.png?v=root1'];
 
 self.addEventListener('install', (e) => {

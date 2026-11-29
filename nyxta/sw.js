@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyxta-glafka-v5';
+const CACHE_NAME = 'nyxta-glafka-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
