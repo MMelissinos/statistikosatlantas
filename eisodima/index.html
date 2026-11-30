@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πού βρίσκεται το εισόδημά σου; Θέση στην κατανομή εισοδήματος Ελλάδας και ΕΕ</title>
+<meta name="description" content="Γράψτε το καθαρό εισόδημα του νοικοκυριού σας και πόσα άτομα ζουν σε αυτό και δείτε σε ποιο εκατοστημόριο βρίσκεστε στην Ελλάδα και στην ΕΕ, και πόσο απέχετε από το όριο φτώχειας (Eurostat, EU-SILC).">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://tools.statistikosatlantas.com/eisodima/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Στατιστικός Άτλαντας">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://tools.statistikosatlantas.com/eisodima/">
+<meta property="og:title" content="Πού βρίσκεται το εισόδημά σου; · Στατιστικός Άτλαντας">
+<meta property="og:description" content="Η θέση του νοικοκυριού σου στην κατανομή εισοδήματος της Ελλάδας και της ΕΕ, με επίσημα στοιχεία Eurostat.">
+<meta property="og:image" content="https://tools.statistikosatlantas.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Θέση στην κατανομή εισοδήματος Ελλάδας και ΕΕ","description":"Υπολογίζει το ισοδύναμο διαθέσιμο εισόδημα με την τροποποιημένη κλίμακα του ΟΟΣΑ και τη θέση του νοικοκυριού στην κατανομή εισοδήματος της Ελλάδας και της ΕΕ-27, καθώς και την απόσταση από το όριο κινδύνου φτώχειας (Eurostat, EU-SILC).","url":"https://tools.statistikosatlantas.com/eisodima/","inLanguage":"el","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Στατιστικός Άτλαντας","url":"https://statistikosatlantas.com/about/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+<header class="atlas-site-header">
+  <div class="atlas-header-inner">
+    <a class="atlas-brand" href="https://statistikosatlantas.com/">
+      <img src="https://statistikosatlantas.wordpress.com/wp-content/uploads/2026/11/glafka-owl.png" alt="" width="34" height="34">
+      Στατιστικός <span>Άτλαντας</span>
+    </a>
+    <nav class="atlas-nav" aria-label="Κύριο μενού">
+      <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+      <a href="https://tools.statistikosatlantas.com/" aria-current="page">Εργαλεία</a>
+      <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+      <a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a>
+      <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+      <a href="https://statistikosatlantas.com/category/akouste/">Ακούστε</a>
+      <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
+    </nav>
+    <details class="atlas-mobile-nav">
+      <summary aria-label="Άνοιγμα μενού">☰</summary>
+      <nav class="atlas-mobile-panel" aria-label="Κύριο μενού κινητού">
+        <a href="https://statistikosatlantas.com/">Αρχική</a>
+        <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+        <a href="https://tools.statistikosatlantas.com/" aria-current="page">Εργαλεία</a>
+        <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+        <a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a>
+        <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+        <a href="https://statistikosatlantas.com/category/akouste/">Ακούστε</a>
+        <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+<div class="kicker">Εργαλείο · Εισόδημα</div>
+<h1>Πού βρίσκεται το εισόδημά σου;</h1>
+<p class="muted">Γράψε το καθαρό εισόδημα του νοικοκυριού σου και πόσα άτομα ζουν σε αυτό. Το εργαλείο το μετατρέπει σε «ισοδύναμο» εισόδημα, όπως κάνει η Eurostat, και δείχνει πόσοι στην Ελλάδα και στην ΕΕ ζουν με λιγότερα.</p>
+<div class="presets" aria-label="Γρήγορα παραδείγματα">
+  <button type="button" class="pill" data-preset="12000,y,1,0">Μόνος/η, 12.000 € τον χρόνο</button>
+  <button type="button" class="pill" data-preset="25000,y,2,2">Ζευγάρι με 2 παιδιά, 25.000 €</button>
+  <button type="button" class="pill" data-preset="18000,y,2,0">Ζευγάρι συνταξιούχων, 18.000 €</button>
+  <button type="button" class="pill" data-preset="14000,y,1,1">Μονογονεϊκή οικογένεια, 14.000 €</button>
+  <button type="button" class="pill" data-preset="3500,m,2,1">3.500 € τον μήνα, 3 άτομα</button>
+</div>
+
+<div class="calc-grid">
+  <div>
+    <label for="income">Καθαρό εισόδημα νοικοκυριού (€)</label>
+    <input id="income" type="number" min="0" step="100" value="12000" inputmode="decimal">
+    <small class="hint">Όλων των μελών μαζί, μετά από φόρους και εισφορές, μαζί με συντάξεις και επιδόματα.</small>
+  </div>
+  <div>
+    <label for="per">Το ποσό είναι</label>
+    <select id="per"><option value="y">τον χρόνο</option><option value="m">τον μήνα (× 12)</option></select>
+    <small class="hint">Αν παίρνεις 14 μισθούς, γράψε το ετήσιο ποσό.</small>
+  </div>
+  <div class="two">
+    <div><label for="adults">Ενήλικες</label><input id="adults" type="number" min="1" max="12" step="1" value="1" inputmode="numeric"><small class="hint">14 ετών και άνω</small></div>
+    <div><label for="kids">Παιδιά</label><input id="kids" type="number" min="0" max="12" step="1" value="0" inputmode="numeric"><small class="hint">κάτω των 14</small></div>
+  </div>
+</div>
+
+<section id="result" class="card result" aria-live="polite"></section>
+
+<div id="kpiRow" class="kpi-row" hidden>
+  <div class="kpi"><span class="kpi-lbl">Ισοδύναμο εισόδημα</span><b id="kpi1">—</b><small id="kpi1s"></small></div>
+  <div class="kpi"><span class="kpi-lbl">Θέση στην ΕΕ-27</span><b id="kpi2">—</b><small id="kpi2s"></small></div>
+  <div class="kpi"><span class="kpi-lbl">Όριο φτώχειας για το νοικοκυριό σου</span><b id="kpi3">—</b><small id="kpi3s"></small></div>
+</div>
+
+<div class="actions-row">
+  <button id="copyBtn" type="button" class="copy-btn">Αντιγραφή αποτελέσματος</button>
+  <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+</div>
+
+<div class="chart-card">
+  <div class="chart-head">
+    <h2>Η κατανομή του ισοδύναμου εισοδήματος</h2>
+    <span id="chartHover" class="chart-hover">Πέρασε τον δείκτη πάνω από το γράφημα</span>
+  </div>
+  <svg id="chart" class="chart" viewBox="0 0 640 230" role="img" aria-labelledby="chartTitle chartDesc">
+    <title id="chartTitle">Ισοδύναμο διαθέσιμο εισόδημα ανά εκατοστημόριο στην Ελλάδα και στην ΕΕ-27</title>
+    <desc id="chartDesc">Διαδραστικό γραμμικό διάγραμμα: στον οριζόντιο άξονα το ποσοστό του πληθυσμού από το φτωχότερο προς το πλουσιότερο και στον κάθετο το ετήσιο ισοδύναμο εισόδημα. Η μπλε γραμμή είναι η Ελλάδα, η πορτοκαλί διακεκομμένη η ΕΕ-27 και η πορτοκαλί κουκκίδα το δικό σου νοικοκυριό.</desc>
+    <g id="chartBody"></g>
+  </svg>
+  <div class="chart-legend"><span><i></i>Ελλάδα</span><span><i class="alt"></i>ΕΕ-27 (σε ευρώ)</span></div>
+</div>
+
+<div class="note">
+<p><b>Πώς διαβάζεται:</b> ένα νοικοκυριό με τρία άτομα δεν χρειάζεται τριπλάσια χρήματα από ένα άτομο που ζει μόνο, γιατί μοιράζεται σπίτι, ρεύμα και άλλα έξοδα. Γι' αυτό η Eurostat διαιρεί το εισόδημα με τις «ισοδύναμες μονάδες»: 1 για τον πρώτο ενήλικα, 0,5 για κάθε άλλο άτομο 14 ετών και άνω και 0,3 για κάθε παιδί κάτω των 14. Το αποτέλεσμα αντιστοιχεί σε κάθε μέλος του νοικοκυριού. Το εκατοστημόριο δείχνει τι ποσοστό των ατόμων ζει σε νοικοκυριά με χαμηλότερο ισοδύναμο εισόδημα.</p>
+<p><b>Μεθοδολογία:</b> Έρευνα Εισοδήματος και Συνθηκών Διαβίωσης (EU-SILC) <span class="yr"></span>, με εισοδήματα του προηγούμενου έτους. Τα ενδιάμεσα εκατοστημόρια υπολογίζονται με γραμμική παρεμβολή ανάμεσα στα όρια που δημοσιεύει η Eurostat (1ο–5ο, δεκατημόρια, τεταρτημόρια, 95ο–99ο). Η σύγκριση με την ΕΕ γίνεται σε μονάδες αγοραστικής δύναμης (PPS), ώστε να λαμβάνονται υπόψη οι διαφορές στις τιμές. Όριο κινδύνου φτώχειας: 60% του διάμεσου ισοδύναμου εισοδήματος της χώρας. Επειδή τα στοιχεία αφορούν εισοδήματα προηγούμενου έτους, ένα φετινό εισόδημα μπορεί να εμφανίζεται λίγο ψηλότερα στην κατανομή απ' ό,τι στην πραγματικότητα.</p>
+<p><b>Πηγή:</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table" target="_blank" rel="noopener">Eurostat, ilc_di01</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_li01/default/table" target="_blank" rel="noopener">ilc_li01</a>. <span id="sourceStatus">Φόρτωση τελευταίων στοιχείων…</span></p>
+<p>Δεν αποθηκεύουμε το εισόδημα ή τα στοιχεία σας. Ο υπολογισμός γίνεται αποκλειστικά στη συσκευή σας.</p>
+</div>
+</main>
+<footer class="atlas-site-footer">
+  <div class="atlas-footer-inner">
+    <span>© Στατιστικός Άτλαντας</span>
+    <nav class="atlas-footer-links" aria-label="Σύνδεσμοι υποσέλιδου">
+      <a href="https://tools.statistikosatlantas.com/">Όλα τα εργαλεία</a>
+      <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+      <a href="https://statistikosatlantas.com/">Αρχική</a>
+      <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+      <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+      <a href="https://statistikosatlantas.com/piges/">Πηγές</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.pill{font:inherit;font-size:.84rem;padding:6px 11px;border:1px solid #c9d3e0;border-radius:999px;background:#fff;color:var(--ink,#1e293b);cursor:pointer;transition:border-color .15s,background .15s}
+.pill:hover,.pill:focus-visible{border-color:var(--blue);background:var(--pale)}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;align-items:start;margin:16px 0 20px}
+.calc-grid label{margin-top:0;display:block}.calc-grid input,.calc-grid select{width:100%;max-width:none;box-sizing:border-box}
+select,input[type=date]{font:inherit;font-size:1.05rem;padding:10px 12px;border:1px solid #c9d3e0;border-radius:6px;background:#fff;color:inherit;min-height:46px}
+.hint{display:block;color:var(--muted);font-size:.76rem;margin-top:4px;line-height:1.35}
+.quick-amounts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.amt-btn{font:inherit;font-size:.78rem;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#f8fafc;color:var(--muted);cursor:pointer}
+.amt-btn:hover{border-color:var(--blue);color:var(--blue)}
+.result{margin-top:16px}.result strong{display:block;font-size:clamp(1.6rem,5vw,2.3rem);color:var(--blue);line-height:1.15;margin-bottom:8px}.result span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
+.result.warn strong{color:#b45309}
+.card.result{display:block}
+.card.result b{display:inline;font-size:inherit;line-height:inherit;margin:0;color:inherit;font-weight:700}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.kpi-lbl{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.kpi b{font-size:1.12rem;color:var(--blue)}
+.kpi small{display:block;color:var(--muted);font-size:.74rem;margin-top:3px}
+.actions-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.copy-btn{font:inherit;font-size:.86rem;padding:7px 13px;border:1px solid #c9d3e0;border-radius:6px;background:#fff;color:var(--blue);cursor:pointer;font-weight:600}
+.copy-btn:hover{background:var(--pale);border-color:var(--blue)}
+.copy-status{font-size:.84rem;color:var(--muted)}
+.chart-card{border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px;background:#fff}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chart-card h2{font-size:1.05rem;margin:0}
+.chart-hover{font-size:.84rem;color:var(--blue);font-weight:600}
+.chart{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.chart-line{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.chart-line.alt{stroke:#e67e22;stroke-dasharray:6 5;stroke-width:2.6}
+.chart-area{fill:var(--pale)}.chart-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.chart-base{stroke:#b8c4d4;stroke-width:1}
+.chart-lbl{font-size:11px;fill:var(--muted)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--blue)}
+.chart-legend i.alt{background:#e67e22}
+.chart-years{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+@media(max-width:720px){.calc-grid{grid-template-columns:1fr 1fr}.kpi-row{grid-template-columns:1fr}}
+@media(max-width:420px){.calc-grid{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{white-space:nowrap}
+</style>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=(n,d=2)=>n.toLocaleString("el-GR",{style:"currency",currency:"EUR",minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(n,d=0)=>n.toLocaleString("el-GR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=1,sign=false)=>(sign&&n>0?"+":"")+num(n,d)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function syncQuery(obj){const u=new URL(location.href);for(const [k,v] of Object.entries(obj)){if(v===null||v===undefined||v==="")u.searchParams.delete(k);else u.searchParams.set(k,v)}history.replaceState(null,"",u);return u.toString()}
+function copyBind(getText){$("copyBtn").addEventListener("click",async()=>{try{const t=getText();if(!t)throw 0;await navigator.clipboard.writeText(t);$("copyStatus").textContent="Αντιγράφηκε!"}catch{$("copyStatus").textContent="Δεν ήταν δυνατή η αντιγραφή."}setTimeout(()=>{$("copyStatus").textContent=""},2500)})}
+/* hover για SVG διάγραμμα: points=[{x,y,label}] σε συντεταγμένες viewBox */
+function hoverChart(svgId,getPoints,onHover,vbW=640){const svg=$(svgId);const mv=cx=>{const pts=getPoints();if(!pts.length)return;const r=svg.getBoundingClientRect();const mx=(cx-r.left)/r.width*vbW;let b=pts[0],bd=1e9;for(const p of pts){const d=Math.abs(p.x-mx);if(d<bd){bd=d;b=p}}onHover(b)};svg.addEventListener("mousemove",e=>mv(e.clientX));svg.addEventListener("touchmove",e=>{if(e.touches[0])mv(e.touches[0].clientX)},{passive:true});svg.addEventListener("mouseleave",()=>onHover(null))}
+
+let FB={"year":2025,"income_year":2024,"p":[1,2,3,4,5,10,20,25,30,40,50,60,70,75,80,90,95,96,97,98,99],"updated":"2026-10-23","el_eur":[1700,2761,3274,3780,4190,5537,7110,8150,8916,10269,11700,13184,14818,15900,17056,20796,26476,29280,32624,36933,49279],"el_pps":[1978,3212,3808,4398,4875,6442,8272,9482,10373,11947,13612,15338,17239,18498,19843,24194,30802,34064,37954,42968,57331],"eu_eur":[4062,6168,7559,8451,9173,11605,14949,16368,17704,20327,22937,25819,29247,31289,33780,42084,51589,55096,59898,67439,82421],"eu_pps":[3930,6017,7372,8260,8981,11400,14722,16131,17457,20050,22636,25490,28871,30898,33375,41570,50939,54423,59051,66482,81066],"el_median_prev":10850,"eu_median_prev":21596,"el_pov60_single":7020};
+const Q=["P1","P2","P3","P4","P5","D1","D2","Q1","D3","D4","D5","D6","D7","Q3","D8","D9","P95","P96","P97","P98","P99"];
+const API=y=>"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di01?lang=en&geo=EL&geo=EU27_2020&statinfo=TC&unit=EUR&unit=PPS&time="+y+"&"+Q.map(q=>"quant_inc="+q).join("&");
+let lastSummary="",pts=[];
+
+function units(a,k){return 1+0.5*Math.max(0,a-1)+0.3*k}
+function rank(x,cut){const p=FB.p;if(x<cut[0])return{v:p[0],below:true};if(x>=cut.at(-1))return{v:p.at(-1),above:true};
+  for(let i=0;i<cut.length-1;i++){if(x>=cut[i]&&x<cut[i+1]){const t=(x-cut[i])/(cut[i+1]-cut[i]);return{v:p[i]+t*(p[i+1]-p[i])}}}return{v:p.at(-1),above:true}}
+const rTxt=r=>r.below?"κάτω από το 1%":r.above?"πάνω από το 99%":`${num(Math.floor(r.v))}%`;
+const median=a=>a[FB.p.indexOf(50)];
+
+function readQuery(){const p=new URLSearchParams(location.search);const i=parseFloat(p.get("inc")),a=parseInt(p.get("ad"),10),k=parseInt(p.get("ch"),10);
+  if(i>=0)$("income").value=i;if(p.get("per")==="m")$("per").value="m";if(a>=1)$("adults").value=a;if(k>=0)$("kids").value=k}
+
+function drawChart(eq,rEl){
+  const x0=58,x1=620,yTop=16,yBot=192,P=FB.p,el=FB.el_eur,eu=FB.eu_eur;
+  const yMax=Math.max(el.at(-1),eu.at(-1),eq||0)*1.05;
+  const X=p=>x0+p/100*(x1-x0),Y=v=>yBot-Math.min(v,yMax)/yMax*(yBot-yTop);
+  const path=a=>a.map((v,i)=>(i?"L":"M")+X(P[i]).toFixed(1)+","+Y(v).toFixed(1)).join("");
+  let g="";for(let k=0;k<=4;k++){const v=yMax*k/4,y=Y(v);g+=`<line class="${k?"chart-grid":"chart-base"}" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/><text class="chart-lbl" x="${x0-6}" y="${y+4}" text-anchor="end">${num(v/1000)}χ €</text>`}
+  [0,10,25,50,75,90,100].forEach(p=>{g+=`<text class="chart-lbl" x="${X(p)}" y="${yBot+15}" text-anchor="middle">${p}%</text>`});
+  const pov=0.6*median(el);
+  g+=`<line x1="${x0}" x2="${x1}" y1="${Y(pov)}" y2="${Y(pov)}" stroke="#b45309" stroke-width="1" stroke-dasharray="2 3"/><text class="chart-lbl" x="${x1}" y="${Y(pov)-4}" text-anchor="end" style="fill:#b45309">όριο φτώχειας ${num(pov)} €</text>`;
+  let me="";if(eq>0&&rEl){const px=X(Math.min(99.5,Math.max(0.5,rEl.v)));me=`<circle cx="${px}" cy="${Y(eq)}" r="7" fill="#e67e22" stroke="#fff" stroke-width="2"><title>Το νοικοκυριό σου: ${num(eq)} € ισοδύναμο εισόδημα</title></circle>`}
+  $("chartBody").innerHTML=`${g}<path class="chart-line alt" d="${path(eu)}"/><path class="chart-line" d="${path(el)}"/>${me}<line id="hl" x1="-9" x2="-9" y1="${yTop}" y2="${yBot}" stroke="#94a3b8" style="display:none"/>`;
+  pts=P.map((p,i)=>({x:X(p),p,el:el[i],eu:eu[i]}));
+}
+
+function calculate(){
+  const inc=parseFloat($("income").value),per=$("per").value,a=parseInt($("adults").value,10),k=parseInt($("kids").value,10);
+  const res=$("result");res.classList.remove("warn");
+  if(!(inc>=0)||!(a>=1&&a<=12)||!(k>=0&&k<=12)){res.classList.add("warn");res.innerHTML="<strong>—</strong>Συμπλήρωσε εισόδημα, τουλάχιστον έναν ενήλικα και 0 έως 12 παιδιά.";$("kpiRow").hidden=true;drawChart(0,null);lastSummary="";return}
+  const annual=per==="m"?inc*12:inc,u=units(a,k),eq=annual/u;
+  const rEl=rank(eq,FB.el_eur),ppsF=median(FB.el_pps)/median(FB.el_eur),rEu=rank(eq*ppsF,FB.eu_pps);
+  const povHH=0.6*median(FB.el_eur)*u,gap=annual-povHH,med=median(FB.el_eur);
+  const url=syncQuery({inc,per:per==="m"?"m":null,ad:a,ch:k});
+  const people=a+k;
+  res.innerHTML=`<strong>${rEl.above?"Στο πλουσιότερο 1%":rEl.below?"Στο φτωχότερο 1%":`Πάνω από το ${rTxt(rEl)} του πληθυσμού`}</strong>Με ${money(annual,0)} τον χρόνο για ${people} ${people===1?"άτομο":"άτομα"}, το ισοδύναμο εισόδημα είναι <b>${money(eq,0)}</b> ανά μέλος. ${rEl.above?"Περισσότερο από το 99% των ατόμων στην Ελλάδα ζει με λιγότερα.":rEl.below?"Λιγότερο από το 1% των ατόμων στην Ελλάδα ζει με λιγότερα.":`Περίπου το ${rTxt(rEl)} των ατόμων στην Ελλάδα ζει σε νοικοκυριά με χαμηλότερο ισοδύναμο εισόδημα.`}<span>Διάμεσος στην Ελλάδα: ${money(med,0)} (EU-SILC ${FB.year}, εισοδήματα ${FB.income_year}). ${eq>=med?`Είσαι ${pct((eq/med-1)*100,0)} πάνω από τον διάμεσο.`:`Είσαι ${pct((1-eq/med)*100,0)} κάτω από τον διάμεσο.`}</span>`;
+  $("kpiRow").hidden=false;
+  $("kpi1").textContent=money(eq,0);$("kpi1s").textContent=`${money(annual,0)} / ${num(u,1)} ισοδύναμες μονάδες`;
+  $("kpi2").textContent=rEu.above?"πάνω από το 99%":rEu.below?"κάτω από το 1%":`πάνω από το ${rTxt(rEu)}`;$("kpi2s").textContent=`σε μονάδες αγοραστικής δύναμης (διάμεσος ΕΕ ${money(median(FB.eu_eur),0)})`;
+  $("kpi3").textContent=money(povHH,0)+" τον χρόνο";$("kpi3s").textContent=gap>=0?`είσαι ${money(gap,0)} πάνω από το όριο`:`είσαι ${money(-gap,0)} κάτω από το όριο`;
+  if(gap<0){$("kpi3").style.color="#b45309"}else $("kpi3").style.color="";
+  lastSummary=`Νοικοκυριό ${people} ατόμων με ${money(annual,0)} τον χρόνο: ισοδύναμο εισόδημα ${money(eq,0)}, ${rEl.above?"στο ανώτερο 1%":rEl.below?"στο κατώτερο 1%":`πάνω από το ${rTxt(rEl)}`} στην Ελλάδα (Eurostat, EU-SILC ${FB.year}). ${url}`;
+  drawChart(eq,rEl);
+}
+
+readQuery();calculate();
+["income","adults","kids"].forEach(id=>$(id).addEventListener("input",calculate));
+$("per").addEventListener("change",calculate);
+document.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{const [i,p,a,k]=b.dataset.preset.split(",");$("income").value=i;$("per").value=p;$("adults").value=a;$("kids").value=k;calculate()}));
+copyBind(()=>lastSummary);
+hoverChart("chart",()=>pts,p=>{const hl=$("hl");if(!hl)return;if(!p){hl.style.display="none";return}hl.setAttribute("x1",p.x);hl.setAttribute("x2",p.x);hl.style.display="block";
+  $("chartHover").textContent=`Το ${p.p}% ζει με λιγότερα από ${money(p.el,0)} στην Ελλάδα · ${money(p.eu,0)} στην ΕΕ`});
+document.querySelectorAll(".yr").forEach(e=>e.textContent=FB.year);
+
+function parse(d,year){const ids=d.id,size=d.size,cat={};ids.forEach(k=>{cat[k]=Object.entries(d.dimension[k].category.index).sort((a,b)=>a[1]-b[1]).map(x=>x[0])});
+  const v={};for(const [i,x] of Object.entries(d.value)){let n=+i;const pos={};for(let j=ids.length-1;j>=0;j--){pos[ids[j]]=cat[ids[j]][n%size[j]];n=Math.floor(n/size[j])}v[`${pos.geo}|${pos.unit}|${pos.quant_inc}`]=x}
+  const get=(g,u)=>Q.map(q=>v[`${g}|${u}|${q}`]);const o={el_eur:get("EL","EUR"),el_pps:get("EL","PPS"),eu_eur:get("EU27_2020","EUR"),eu_pps:get("EU27_2020","PPS")};
+  for(const a of Object.values(o))if(a.some(x=>x==null))return null;return o}
+const nextYear=FB.year+1;
+fetch(API(nextYear)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const o=parse(d,nextYear);if(!o)throw 0;
+  Object.assign(FB,o,{year:nextYear,income_year:nextYear-1});document.querySelectorAll(".yr").forEach(e=>e.textContent=FB.year);calculate();
+  $("sourceStatus").textContent=`Ζωντανά στοιχεία Eurostat, EU-SILC ${FB.year}.`;
+}).catch(()=>{$("sourceStatus").textContent=`Ενσωματωμένα επίσημα στοιχεία Eurostat, EU-SILC ${FB.year} (εισοδήματα ${FB.income_year}). Δεν υπάρχει ακόμη νεότερη έρευνα.`});
+</script>
+</body>
+</html>
