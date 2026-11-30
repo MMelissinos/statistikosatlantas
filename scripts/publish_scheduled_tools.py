@@ -9,7 +9,9 @@
 Όταν φτάσει η ημερομηνία (ώρα Ελλάδας), το script:
   1. φέρνει τον φάκελο <slug>/ στο main (χωρίς το card.json),
   2. προσθέτει την κάρτα στη σωστή κατηγορία της αρχικής index.html,
-     στο ItemList του JSON-LD και στο sitemap.xml,
+     στο ItemList του JSON-LD και στο sitemap.xml, και — αν η κατηγορία έχει
+     δική της σελίδα (CATEGORY_PAGES, π.χ. kostos-zois/) — και εκεί, στην ενότητα
+     του προαιρετικού πεδίου "group" του card.json,
   3. κάνει commit και push στο main,
   4. μετονομάζει το branch σε published/<YYYY-MM-DD>-<slug> (δεν σβήνεται τίποτα).
 
@@ -38,6 +40,12 @@ CATEGORIES = {
     "perioxi-cat": "Περιοχές & περιφέρειες",
     "kostos": "Κόστος ζωής & νοικοκυριό",
     "epidomata": "Επιδόματα: δικαιούμαι;",
+}
+
+# Κατηγορίες με δική τους σελίδα (όταν μια κατηγορία φτάνει 6–8 εργαλεία). Η κάρτα μπαίνει
+# στην ενότητα card.json["group"] (π.χ. "kz-times"), αλλιώς στην προεπιλεγμένη.
+CATEGORY_PAGES = {
+    "kostos": {"dir": "kostos-zois", "groups": ("kz-times", "kz-spiti", "kz-chrimata"), "default": "kz-chrimata"},
 }
 
 
@@ -107,6 +115,36 @@ def add_to_homepage(slug: str, card: dict) -> None:
     p.write_text(s, encoding="utf-8", newline="")
 
 
+def add_to_category_page(slug: str, card: dict) -> str | None:
+    """Προσθέτει την κάρτα στη σελίδα κατηγορίας (αν υπάρχει) — ενότητα, ItemList JSON-LD."""
+    cfg = CATEGORY_PAGES.get(card["category"])
+    if not cfg:
+        return None
+    p = ROOT / cfg["dir"] / "index.html"
+    if not p.exists():
+        return None
+    s = p.read_text(encoding="utf-8")
+    rel = f"{cfg['dir']}/index.html"
+    if f'href="../{slug}/"' in s:
+        print(f"  κάρτα για {slug}/ υπάρχει ήδη στη σελίδα {cfg['dir']}/")
+        return rel
+    group = card.get("group") if card.get("group") in cfg["groups"] else cfg["default"]
+    start = s.index(f'id="{group}"')
+    end = s.index("</section>", start)
+    sec = re.sub(r'\s*<p class="cat-empty[^"]*">.*?</p>', "", s[start:end], flags=re.S)  # βγαίνει το «έρχονται σύντομα»
+    a = f'  <a class="card" href="../{slug}/"><b>{html.escape(card["title"], quote=False)}</b>{html.escape(card["description"], quote=False)}</a>\n  '
+    s = s[:start] + sec.rstrip() + "\n" + a + s[end:]
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+    data = json.loads(m.group(1))
+    items = data["mainEntity"]["itemListElement"]
+    items.append({"@type": "ListItem", "position": len(items) + 1, "url": SITE + slug + "/", "name": card.get("name") or card["title"]})
+    data["mainEntity"]["numberOfItems"] = len(items)
+    s = s[:m.start(1)] + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + s[m.end(1):]
+    p.write_text(s, encoding="utf-8", newline="")
+    print(f"  + σελίδα κατηγορίας {cfg['dir']}/ (ενότητα {group})")
+    return rel
+
+
 def add_to_sitemap(slug: str, day: dt.date) -> None:
     p = ROOT / "sitemap.xml"
     s = p.read_text(encoding="utf-8")
@@ -126,8 +164,9 @@ def publish_one(day: dt.date, slug: str, branch: str, today: dt.date) -> bool:
     git("rm", "--quiet", "--cached", f"{slug}/card.json")
     (ROOT / slug / "card.json").unlink()  # το card.json μένει για πάντα στο branch published/
     add_to_homepage(slug, card)
+    cat_page = add_to_category_page(slug, card)
     add_to_sitemap(slug, today)
-    git("add", f"{slug}/", "index.html", "sitemap.xml")
+    git("add", f"{slug}/", "index.html", "sitemap.xml", *([cat_page] if cat_page else []))
     git("commit", "--quiet", "-m",
         f"feat({slug}): publish scheduled tool ({day.isoformat()})\n\n{card['title']}\nQueued on branch {branch}.")
     print(f"✓ Δημοσιεύτηκε: {slug}/ «{card['title']}» (κατηγορία: {CATEGORIES[card['category']]})")
