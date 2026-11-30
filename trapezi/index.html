@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πόσο ακρίβυνε το χριστουγεννιάτικο τραπέζι; Υπολογιστής με τιμές Eurostat</title>
+<meta name="description" content="Γράψτε πόσα ξοδέψατε πέρσι για αρνί, χοιρινό, γλυκά, τυριά, ξηρούς καρπούς, κρασί και άλλα, και δείτε πόσο κοστίζει φέτος το ίδιο γιορτινό τραπέζι με τους επίσημους δείκτες τιμών (Eurostat, Ελλάδα).">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://tools.statistikosatlantas.com/trapezi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Στατιστικός Άτλαντας">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://tools.statistikosatlantas.com/trapezi/">
+<meta property="og:title" content="Πόσο ακρίβυνε το χριστουγεννιάτικο τραπέζι; · Στατιστικός Άτλαντας">
+<meta property="og:description" content="Το δικό σου γιορτινό τραπέζι, είδος προς είδος, με τους επίσημους δείκτες τιμών για την Ελλάδα.">
+<meta property="og:image" content="https://tools.statistikosatlantas.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Υπολογιστής κόστους χριστουγεννιάτικου τραπεζιού","description":"Εφαρμόζει τις ετήσιες μεταβολές τιμών 21 ειδών τροφίμων και ποτών (HICP, COICOP 2018, Ελλάδα) στο περσινό γιορτινό καλάθι του χρήστη και συγκρίνει με το 2019.","url":"https://tools.statistikosatlantas.com/trapezi/","inLanguage":"el","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Στατιστικός Άτλαντας","url":"https://statistikosatlantas.com/about/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+<header class="atlas-site-header">
+  <div class="atlas-header-inner">
+    <a class="atlas-brand" href="https://statistikosatlantas.com/">
+      <img src="https://statistikosatlantas.wordpress.com/wp-content/uploads/2026/11/glafka-owl.png" alt="" width="34" height="34">
+      Στατιστικός <span>Άτλαντας</span>
+    </a>
+    <nav class="atlas-nav" aria-label="Κύριο μενού">
+      <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+      <a href="https://tools.statistikosatlantas.com/" aria-current="page">Εργαλεία</a>
+      <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+      <a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a>
+      <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+      <a href="https://statistikosatlantas.com/category/akouste/">Ακούστε</a>
+      <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
+    </nav>
+    <details class="atlas-mobile-nav">
+      <summary aria-label="Άνοιγμα μενού">☰</summary>
+      <nav class="atlas-mobile-panel" aria-label="Κύριο μενού κινητού">
+        <a href="https://statistikosatlantas.com/">Αρχική</a>
+        <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+        <a href="https://tools.statistikosatlantas.com/" aria-current="page">Εργαλεία</a>
+        <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+        <a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a>
+        <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+        <a href="https://statistikosatlantas.com/category/akouste/">Ακούστε</a>
+        <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+<div class="kicker">Εργαλείο · Κόστος ζωής</div>
+<h1>Πόσο ακρίβυνε το χριστουγεννιάτικο τραπέζι;</h1>
+<p class="muted">Γράψε πόσα ξόδεψες πέρσι για κάθε είδος του γιορτινού τραπεζιού. Το εργαλείο εφαρμόζει τη μεταβολή της τιμής κάθε είδους σε έναν χρόνο, από τον Εναρμονισμένο Δείκτη Τιμών Καταναλωτή της Eurostat για την Ελλάδα, και δείχνει πόσο κοστίζει φέτος το ίδιο τραπέζι.</p>
+<div class="presets" aria-label="Γρήγορα παραδείγματα">
+  <button type="button" class="pill" data-preset="classic">Κλασικό οικογενειακό τραπέζι</button>
+  <button type="button" class="pill" data-preset="turkey">Γαλοπούλα και γλυκά</button>
+  <button type="button" class="pill" data-preset="pork">Ρεβεγιόν με χοιρινό</button>
+  <button type="button" class="pill" data-preset="sweets">Μελομακάρονα και κουραμπιέδες στο σπίτι</button>
+  <button type="button" class="pill" data-preset="clear">Άδειασμα</button>
+</div>
+
+<p class="muted small-note">Γράψε ποσά σε ευρώ, όσα ξόδεψες περίπου πέρσι τις γιορτές. Άφησε 0 σε ό,τι δεν αγοράζεις.</p>
+<div id="items" class="items-grid"></div>
+
+<section id="result" class="card result" aria-live="polite"></section>
+
+<div id="kpiRow" class="kpi-row" hidden>
+  <div class="kpi"><span class="kpi-lbl">Το ίδιο τραπέζι φέτος</span><b id="kpi1">—</b><small id="kpi1s"></small></div>
+  <div class="kpi"><span class="kpi-lbl">Μεταβολή σε έναν χρόνο</span><b id="kpi2">—</b><small id="kpi2s"></small></div>
+  <div class="kpi"><span class="kpi-lbl">Σε σχέση με το 2019</span><b id="kpi3">—</b><small id="kpi3s"></small></div>
+</div>
+
+<div class="actions-row">
+  <button id="copyBtn" type="button" class="copy-btn">Αντιγραφή αποτελέσματος</button>
+  <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+</div>
+
+<div class="chart-card">
+  <div class="chart-head">
+    <h2 id="chartH">Μεταβολή τιμής σε έναν χρόνο, ανά είδος</h2>
+    <span id="chartHover" class="chart-hover">Πέρασε τον δείκτη πάνω από τις μπάρες</span>
+  </div>
+  <svg id="chart" class="chart" viewBox="0 0 640 500" role="img" aria-labelledby="chartTitle chartDesc">
+    <title id="chartTitle">Ετήσια μεταβολή τιμής για κάθε είδος του γιορτινού τραπεζιού στην Ελλάδα</title>
+    <desc id="chartDesc">Οριζόντιο διάγραμμα ράβδων: κάθε ράβδος δείχνει πόσο άλλαξε η τιμή ενός είδους σε σύγκριση με τον ίδιο μήνα πέρσι. Οι ράβδοι προς τα δεξιά είναι ανατιμήσεις και προς τα αριστερά πτώσεις τιμών. Με σκούρο χρώμα τα είδη που περιλαμβάνει το δικό σου τραπέζι.</desc>
+    <g id="chartBody"></g>
+  </svg>
+</div>
+
+<div class="note">
+<p><b>Πώς διαβάζεται:</b> το αποτέλεσμα δείχνει πόσο θα κόστιζαν φέτος οι ίδιες ποσότητες που αγόρασες πέρσι, αν οι τιμές κάθε είδους άλλαξαν όσο ο επίσημος δείκτης του. Δεν είναι η τιμή ενός συγκεκριμένου καταστήματος: ο δείκτης είναι μέσος όρος για όλη τη χώρα. Οι τιμές των νωπών προϊόντων (αρνί, λαχανικά, φρούτα) έχουν έντονη εποχικότητα, γι' αυτό η σύγκριση γίνεται πάντα με τον ίδιο μήνα του προηγούμενου έτους.</p>
+<p><b>Μεθοδολογία:</b> Εναρμονισμένος Δείκτης Τιμών Καταναλωτή (HICP) για την Ελλάδα, ταξινόμηση COICOP 2018, δείκτης 2015 = 100. Για κάθε είδος: φετινό κόστος = περσινό ποσό × (δείκτης τελευταίου μήνα / δείκτης ίδιου μήνα πέρσι). Η σύγκριση με το 2019 χρησιμοποιεί τον ίδιο μήνα του 2019. Το «γλυκά αρτοποιείου» αντιστοιχεί στα «λοιπά προϊόντα αρτοποιίας» (π.χ. μελομακάρονα, κουραμπιέδες, βασιλόπιτα, κουλούρια).</p>
+<p><b>Πηγή:</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table" target="_blank" rel="noopener">Eurostat, prc_hicp_minr</a>. <span id="sourceStatus">Φόρτωση τελευταίων στοιχείων…</span></p>
+<p>Δεν αποθηκεύουμε τα ποσά σας. Ο υπολογισμός γίνεται αποκλειστικά στη συσκευή σας.</p>
+</div>
+</main>
+<footer class="atlas-site-footer">
+  <div class="atlas-footer-inner">
+    <span>© Στατιστικός Άτλαντας</span>
+    <nav class="atlas-footer-links" aria-label="Σύνδεσμοι υποσέλιδου">
+      <a href="https://tools.statistikosatlantas.com/">Όλα τα εργαλεία</a>
+      <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+      <a href="https://statistikosatlantas.com/">Αρχική</a>
+      <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+      <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+      <a href="https://statistikosatlantas.com/piges/">Πηγές</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.pill{font:inherit;font-size:.84rem;padding:6px 11px;border:1px solid #c9d3e0;border-radius:999px;background:#fff;color:var(--ink,#1e293b);cursor:pointer;transition:border-color .15s,background .15s}
+.pill:hover,.pill:focus-visible{border-color:var(--blue);background:var(--pale)}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;align-items:start;margin:16px 0 20px}
+.calc-grid label{margin-top:0;display:block}.calc-grid input,.calc-grid select{width:100%;max-width:none;box-sizing:border-box}
+select,input[type=date]{font:inherit;font-size:1.05rem;padding:10px 12px;border:1px solid #c9d3e0;border-radius:6px;background:#fff;color:inherit;min-height:46px}
+.hint{display:block;color:var(--muted);font-size:.76rem;margin-top:4px;line-height:1.35}
+.quick-amounts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.amt-btn{font:inherit;font-size:.78rem;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#f8fafc;color:var(--muted);cursor:pointer}
+.amt-btn:hover{border-color:var(--blue);color:var(--blue)}
+.result{margin-top:16px}.result strong{display:block;font-size:clamp(1.6rem,5vw,2.3rem);color:var(--blue);line-height:1.15;margin-bottom:8px}.result span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
+.result.warn strong{color:#b45309}
+.card.result{display:block}
+.card.result b{display:inline;font-size:inherit;line-height:inherit;margin:0;color:inherit;font-weight:700}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.kpi-lbl{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.kpi b{font-size:1.12rem;color:var(--blue)}
+.kpi small{display:block;color:var(--muted);font-size:.74rem;margin-top:3px}
+.actions-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.copy-btn{font:inherit;font-size:.86rem;padding:7px 13px;border:1px solid #c9d3e0;border-radius:6px;background:#fff;color:var(--blue);cursor:pointer;font-weight:600}
+.copy-btn:hover{background:var(--pale);border-color:var(--blue)}
+.copy-status{font-size:.84rem;color:var(--muted)}
+.chart-card{border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px;background:#fff}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chart-card h2{font-size:1.05rem;margin:0}
+.chart-hover{font-size:.84rem;color:var(--blue);font-weight:600}
+.chart{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.chart-line{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.chart-line.alt{stroke:#e67e22;stroke-dasharray:6 5;stroke-width:2.6}
+.chart-area{fill:var(--pale)}.chart-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.chart-base{stroke:#b8c4d4;stroke-width:1}
+.chart-lbl{font-size:11px;fill:var(--muted)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--blue)}
+.chart-legend i.alt{background:#e67e22}
+.chart-years{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+@media(max-width:720px){.calc-grid{grid-template-columns:1fr 1fr}.kpi-row{grid-template-columns:1fr}}
+@media(max-width:420px){.calc-grid{grid-template-columns:1fr}}
+
+.small-note{font-size:.86rem;margin:10px 0 6px}
+.items-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;margin:8px 0 18px}
+.item{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:6px 8px 6px 11px;background:#fff}
+.item label{margin:0;font-size:.88rem;line-height:1.25}
+.item label small{display:block;color:var(--muted);font-size:.72rem}
+.item input{width:100%;box-sizing:border-box;font-size:.98rem;padding:7px 8px;text-align:right}
+.item.on{border-color:#9fb6d6;background:#f6f9fd}
+.bar{fill:#c9d7ea}.bar.on{fill:var(--blue)}.bar.neg{fill:#f2c9a8}.bar.neg.on{fill:#d9822b}
+.bar-lbl{font-size:11.5px;fill:var(--ink,#1a2433)}.bar-val{font-size:11px;fill:var(--muted)}
+.row-hit{fill:transparent}.row-hit:hover{fill:#eef3fa}
+@media(max-width:820px){.items-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.items-grid{grid-template-columns:1fr}}
+</style>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=(n,d=2)=>n.toLocaleString("el-GR",{style:"currency",currency:"EUR",minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(n,d=0)=>n.toLocaleString("el-GR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=1,sign=false)=>(sign&&n>0?"+":"")+num(n,d)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function syncQuery(obj){const u=new URL(location.href);for(const [k,v] of Object.entries(obj)){if(v===null||v===undefined||v==="")u.searchParams.delete(k);else u.searchParams.set(k,v)}history.replaceState(null,"",u);return u.toString()}
+function copyBind(getText){$("copyBtn").addEventListener("click",async()=>{try{const t=getText();if(!t)throw 0;await navigator.clipboard.writeText(t);$("copyStatus").textContent="Αντιγράφηκε!"}catch{$("copyStatus").textContent="Δεν ήταν δυνατή η αντιγραφή."}setTimeout(()=>{$("copyStatus").textContent=""},2500)})}
+/* hover για SVG διάγραμμα: points=[{x,y,label}] σε συντεταγμένες viewBox */
+function hoverChart(svgId,getPoints,onHover,vbW=640){const svg=$(svgId);const mv=cx=>{const pts=getPoints();if(!pts.length)return;const r=svg.getBoundingClientRect();const mx=(cx-r.left)/r.width*vbW;let b=pts[0],bd=1e9;for(const p of pts){const d=Math.abs(p.x-mx);if(d<bd){bd=d;b=p}}onHover(b)};svg.addEventListener("mousemove",e=>mv(e.clientX));svg.addEventListener("touchmove",e=>{if(e.touches[0])mv(e.touches[0].clientX)},{passive:true});svg.addEventListener("mouseleave",()=>onHover(null))}
+
+let FB={"months":["2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"idx":{"CP011":[101.53,101.8,101.21,101.02,100.08,99.03,98.64,98.3,98.96,99.87,100.23,100.35,101.91,102.22,101.58,102.36,102.39,103.07,100.83,100.63,101.86,102.14,102.32,101.26,101.37,101.69,101.47,101.36,102.04,104.26,103.02,104.08,105.55,105.18,106.16,105.82,106.96,109.3,110.06,112.81,114.96,117.62,116.42,117.86,119.36,121.07,122.34,122.36,123.64,125.42,125.6,125.45,127.92,132.42,131.5,130.54,130.82,133.52,133.07,133.26,133.85,133.53,132.38,132.04,131.15,133.74,133.1,133.43,135.0,134.8,133.43,132.28,133.22,133.31,135.05,134.57,134.99,137.03,137.77,136.61,136.37,137.89,137.05,137.01,139.44,140.43,141.0,140.57,139.41,140.64,137.18,136.87,136.23,140.48],"CP011223":[97.8,92.85,91.6,95.84,95.14,93.91,96.9,96.09,99.48,100.21,104.47,106.93,106.29,100.81,100.5,96.95,98.22,97.58,99.75,101.39,103.93,106.34,104.97,107.9,101.85,101.72,101.93,110.19,112.42,114.19,112.93,113.75,122.1,123.69,127.29,129.13,119.74,116.38,119.21,143.9,137.82,135.19,134.6,134.36,138.3,141.05,142.6,142.13,145.31,143.3,145.06,146.97,145.76,145.72,145.26,145.14,147.62,151.0,152.9,154.37,156.52,153.63,152.07,161.46,158.99,158.3,154.31,154.9,155.33,156.36,153.55,155.77,157.41,154.81,154.23,164.1,156.95,157.29,158.61,161.12,165.58,171.13,172.39,174.78,170.78,173.51,175.91,185.86,182.33,182.71,178.3,179.37,181.67,186.73],"CP011222":[97.2,99.69,100.93,100.02,100.96,99.64,100.15,99.31,100.83,101.07,102.44,105.08,106.31,104.93,106.19,106.82,105.32,105.75,105.62,105.53,105.51,104.71,103.87,102.59,104.52,103.34,103.15,101.17,100.81,102.56,101.65,103.44,102.8,101.16,103.28,101.08,103.17,102.25,103.38,110.11,113.23,114.8,113.7,115.49,116.53,117.85,118.21,121.04,121.74,123.53,125.98,125.68,129.93,131.83,133.05,132.54,132.31,133.47,135.26,133.65,134.9,133.31,130.53,133.32,129.79,130.48,133.05,133.01,133.44,135.29,136.76,136.59,137.63,137.1,139.27,141.63,140.13,140.42,138.66,139.01,139.96,142.18,143.54,144.26,144.23,140.14,140.06,143.53,142.51,140.59,143.42,141.01,146.16,141.47],"CP011224":[96.57,95.52,91.97,93.47,93.4,94.55,97.22,96.99,96.93,96.38,94.68,95.04,93.38,96.29,95.77,94.49,93.38,93.23,94.25,92.02,93.62,89.8,93.39,92.88,95.02,93.81,92.66,90.57,97.09,94.38,93.54,96.2,94.32,97.45,98.66,99.0,99.49,100.16,103.58,111.83,114.53,116.66,119.15,119.02,118.57,117.77,117.4,117.22,118.42,117.58,118.72,117.68,119.34,120.44,120.87,120.22,119.45,120.32,120.81,122.24,120.08,118.65,118.44,116.7,119.42,120.18,121.34,119.76,122.77,120.74,118.52,117.7,120.18,117.46,119.99,117.08,116.75,117.42,120.53,123.09,122.36,122.65,125.47,122.4,124.38,125.13,125.43,121.8,123.7,122.92,123.14,125.64,124.14,123.51],"CP011221":[101.33,102.21,102.16,101.9,102.15,100.29,101.2,101.54,102.05,102.09,102.51,102.62,102.8,102.88,102.72,102.73,102.45,103.51,103.18,103.17,102.67,102.76,102.63,102.24,103.74,103.21,103.13,102.61,102.64,102.51,102.72,102.16,103.06,103.43,104.15,106.58,106.25,107.52,108.18,115.12,116.07,116.83,118.75,120.53,121.14,122.14,123.8,126.51,127.68,130.14,131.38,132.59,132.11,132.17,133.61,133.87,133.05,133.31,133.58,134.19,134.56,136.02,136.35,135.53,135.07,135.27,137.31,137.23,136.67,139.4,139.05,140.06,142.18,143.84,149.48,151.07,153.59,155.66,157.39,158.75,161.91,170.53,175.16,177.7,178.31,180.7,179.82,180.03,180.57,179.99,179.87,180.22,181.82,181.56],"CP01131":[99.29,101.46,100.14,97.86,95.92,98.87,99.06,99.4,98.32,96.57,95.68,97.22,99.04,100.14,98.69,97.35,94.64,98.04,98.01,98.0,99.93,98.28,97.8,101.97,104.88,106.09,102.32,100.76,99.77,101.85,103.98,105.13,107.24,105.44,106.57,108.34,110.71,109.98,105.73,103.3,102.82,105.52,106.29,107.14,110.12,106.39,106.34,109.34,111.4,110.68,109.17,106.74,107.61,112.76,115.45,114.21,114.12,113.45,117.54,119.87,121.04,124.6,118.35,116.81,119.51,120.06,124.06,125.67,124.22,121.9,120.53,122.28,128.4,125.99,126.32,126.17,128.65,130.73,132.04,131.22,131.17,126.6,122.14,127.06,132.77,133.79,129.35,127.55,124.1,127.6,128.59,132.46,128.12,127.89],"CP01145":[96.61,96.85,95.76,95.7,96.13,94.21,94.85,94.17,95.94,98.21,97.89,97.13,96.87,96.39,95.63,95.87,96.61,96.1,96.91,97.38,98.16,98.62,98.75,98.42,99.12,99.07,98.42,97.66,97.43,98.49,100.34,100.67,97.79,100.12,102.21,103.87,105.42,106.65,109.72,111.98,114.68,117.69,119.28,121.53,122.82,125.03,128.51,130.02,133.45,136.27,137.89,137.59,137.96,139.05,139.42,140.23,138.48,141.67,141.49,142.17,139.45,138.53,136.56,137.17,136.55,137.8,136.44,137.93,136.47,135.37,136.85,136.59,136.03,135.97,134.82,133.63,136.54,135.16,135.66,137.38,137.89,137.4,137.89,138.02,140.15,139.42,139.55,138.25,139.6,138.03,139.39,139.49,139.52,140.68],"CP01148":[102.51,102.55,100.53,101.11,101.04,99.68,100.46,100.38,98.43,97.38,97.72,97.11,97.95,99.11,98.6,98.28,98.26,99.05,98.7,97.27,96.51,98.38,97.2,96.78,98.92,97.29,98.78,97.92,97.68,99.49,96.62,99.35,99.91,99.4,99.75,97.86,99.91,101.66,102.21,106.24,110.49,110.57,113.38,111.07,115.27,116.95,119.53,122.03,126.15,128.54,126.06,125.32,130.34,128.96,132.9,126.92,128.16,133.43,129.81,126.92,128.07,133.73,133.79,127.74,130.93,130.26,131.44,133.85,131.15,132.67,131.38,132.99,130.3,133.06,131.1,131.83,128.34,132.97,131.82,132.7,131.74,134.17,137.17,135.22,138.77,140.39,139.56,138.81,137.31,138.03,142.87,138.37,140.47,140.77],"CP011513":[96.98,97.09,96.97,93.83,93.16,92.49,94.15,91.08,90.1,91.18,92.84,90.99,90.3,88.69,89.64,89.43,87.84,87.18,86.28,85.05,85.97,84.99,86.4,87.5,88.03,87.63,87.02,86.4,88.8,88.3,88.53,91.1,101.82,103.8,102.35,102.33,101.56,103.49,106.73,107.59,110.41,110.39,112.73,112.7,115.22,116.77,120.48,122.93,124.28,127.66,125.28,127.47,133.12,134.54,134.03,139.18,148.45,169.31,186.11,194.82,208.02,209.0,209.52,208.7,208.78,208.29,209.98,207.46,206.13,199.88,198.06,193.69,186.24,173.71,160.62,149.69,136.91,139.81,153.15,138.57,129.69,126.16,123.64,127.71,129.33,126.08,124.41,122.91,121.71,121.96,119.84,117.73,114.23,115.62],"CP011131":[97.77,97.74,97.71,97.76,97.67,96.39,96.32,96.86,96.55,96.76,97.05,96.87,96.79,96.88,96.78,96.64,96.57,96.75,96.42,96.46,96.61,96.34,96.46,96.54,96.55,96.66,96.65,96.91,96.94,96.47,96.83,96.7,99.09,100.14,100.62,101.28,101.41,102.27,104.35,109.61,113.76,116.15,117.61,118.76,121.13,123.53,125.16,126.18,127.32,127.98,128.15,128.21,128.5,128.26,127.88,127.61,127.66,127.81,127.66,127.97,128.71,128.65,129.67,127.29,127.48,127.79,129.03,128.91,129.2,129.31,128.66,129.09,129.08,129.5,130.0,131.54,131.46,131.26,131.58,131.56,131.41,131.43,131.95,132.25,132.3,132.12,132.84,132.61,133.29,134.04,133.84,133.66,134.39,134.82],"CP011139":[105.21,105.41,106.27,106.19,102.73,96.63,95.96,97.11,97.46,97.73,97.76,97.32,99.26,98.92,98.38,99.29,98.81,97.23,98.71,97.35,99.06,99.02,99.23,99.45,99.93,98.71,99.05,98.35,98.16,97.43,97.72,99.74,100.06,99.4,101.51,102.29,103.12,103.92,103.41,103.0,104.89,104.48,107.9,108.41,111.27,110.45,113.16,113.07,113.13,113.57,114.02,114.17,114.24,113.88,116.07,115.23,113.3,115.33,115.88,117.36,116.66,116.01,113.67,114.33,115.81,115.01,114.42,114.82,114.99,114.29,113.26,114.33,116.36,119.06,120.11,117.8,120.6,119.93,121.06,118.55,117.83,120.27,118.58,118.22,122.62,121.59,120.1,119.27,120.47,120.43,120.99,122.21,119.24,119.94],"CP01185":[106.41,107.36,107.57,108.52,108.3,101.15,101.34,101.7,101.61,100.97,101.21,101.61,101.23,101.5,102.5,102.98,102.88,102.81,102.83,102.96,102.28,102.8,102.37,102.5,102.59,103.07,101.85,102.52,103.25,103.16,103.6,105.26,106.75,106.43,106.24,106.56,106.54,106.25,105.77,106.59,108.08,108.76,110.14,110.63,110.04,109.87,111.66,111.96,112.93,113.63,113.62,115.45,117.78,118.01,119.27,119.81,117.63,119.97,122.58,122.75,122.95,122.06,123.18,124.45,127.28,135.24,139.51,138.38,137.13,136.1,133.11,134.21,142.08,142.36,147.4,151.24,157.67,164.46,168.39,170.54,167.55,164.88,163.61,161.05,170.98,166.14,160.74,161.84,163.11,162.5,166.59,171.48,159.49,163.08],"CP01168":[91.64,91.43,91.1,91.52,90.18,89.5,88.77,89.08,89.22,89.37,90.01,90.89,91.71,92.0,92.82,90.93,92.47,91.99,92.42,91.78,91.81,92.79,92.72,91.24,92.03,91.92,91.68,90.57,90.93,91.2,90.93,91.12,91.32,90.68,91.86,92.11,92.21,92.78,93.4,93.02,93.73,93.58,94.17,94.17,94.77,94.77,95.47,95.2,96.02,95.66,97.16,96.77,96.13,96.47,96.49,96.71,96.21,97.31,97.89,98.62,99.54,99.62,98.67,101.17,100.46,101.55,100.28,101.42,101.83,102.38,102.94,102.15,102.21,103.27,103.63,104.44,105.03,105.84,106.31,106.88,107.39,110.49,114.19,115.13,117.44,118.43,119.81,118.99,118.97,118.82,119.85,120.0,119.04,118.59],"CP01162":[92.28,93.58,92.72,92.73,94.31,106.47,96.05,94.33,97.0,102.63,107.42,102.42,103.89,105.53,105.76,113.48,122.11,132.6,111.88,111.97,117.86,116.36,115.2,104.05,102.05,103.62,105.38,104.63,107.4,129.27,117.69,116.68,119.27,111.76,115.69,109.72,110.62,113.77,113.63,113.61,118.97,141.23,116.58,118.12,113.97,115.59,119.49,112.17,110.94,112.51,113.21,112.99,121.59,156.58,141.95,131.88,131.85,142.46,135.32,131.1,128.54,127.77,129.7,127.37,122.9,145.06,128.92,130.5,142.41,138.27,132.99,126.57,125.13,125.78,138.05,138.2,140.25,156.46,155.85,146.32,145.28,150.56,144.66,139.84,138.71,148.35,155.44,163.09,151.32,158.98,161.89,155.27,144.35,142.5],"CP011751":[137.56,144.35,146.36,146.05,147.54,136.93,123.65,117.26,113.84,114.27,113.47,116.23,119.12,120.5,118.38,125.57,118.31,107.63,107.02,104.1,105.72,105.32,106.23,105.57,114.26,112.49,112.99,119.75,124.22,121.15,110.09,106.77,107.68,116.76,121.65,126.2,133.78,141.26,144.38,144.53,146.25,137.01,133.83,136.69,146.97,153.12,156.98,158.78,159.48,158.62,154.08,152.37,160.16,169.54,167.61,164.06,166.07,167.48,167.5,167.53,168.51,168.17,168.37,168.41,162.53,154.53,153.83,154.91,161.56,166.45,165.71,166.44,169.15,166.23,163.59,163.24,164.36,153.7,153.07,146.69,143.29,146.58,141.3,142.34,145.57,151.74,148.07,149.09,148.97,152.95,153.73,153.67,156.46,156.81],"CP01172":[122.54,124.93,121.13,119.48,105.38,93.82,102.48,98.7,99.51,102.56,99.82,102.5,121.35,124.49,115.95,118.39,109.64,104.16,97.43,95.8,102.72,111.69,115.04,109.49,107.68,114.84,114.84,117.9,112.89,105.36,105.24,116.37,124.42,122.05,117.91,115.49,123.15,142.82,135.95,139.67,133.24,121.63,122.93,120.94,128.64,135.78,129.79,127.04,129.85,149.14,142.08,141.02,140.66,138.21,140.89,145.5,160.36,157.0,147.44,155.88,160.22,159.62,149.54,150.33,141.93,137.62,145.82,149.96,160.88,164.69,160.05,155.43,158.18,154.17,154.68,157.9,151.79,143.43,145.08,143.89,146.96,150.56,145.23,151.9,180.81,194.04,211.05,209.65,168.93,140.13,134.27,131.77,136.05,169.0],"CP01171":[122.54,124.93,121.13,119.48,105.38,93.82,102.48,98.7,99.51,102.56,99.82,102.5,121.35,124.49,115.95,118.39,109.64,104.16,97.43,95.8,102.72,111.69,115.04,109.49,107.68,114.84,114.84,117.9,112.89,105.36,105.24,116.37,124.42,122.05,117.91,115.49,123.15,142.82,135.95,139.67,133.24,121.63,122.93,120.94,128.64,135.78,129.79,127.04,129.85,149.14,142.08,141.02,140.66,138.21,140.89,145.5,160.36,157.0,147.44,155.88,160.22,159.62,149.54,150.33,141.93,137.62,145.82,149.96,160.88,164.69,160.05,155.43,158.18,154.17,154.68,157.9,151.79,143.43,145.08,143.89,146.96,150.56,145.23,151.9,175.71,183.84,184.05,169.59,165.77,157.53,154.25,154.81,180.97,191.45],"CP0212":[100.99,102.0,100.3,98.66,101.11,102.01,101.7,101.39,101.93,99.33,100.97,97.7,101.73,98.55,100.98,99.3,101.57,102.61,100.95,103.14,102.04,99.21,98.65,94.47,98.77,99.39,97.51,97.5,99.21,100.15,99.22,98.27,99.36,99.42,96.87,95.57,97.87,98.25,100.11,96.48,101.46,102.26,104.96,104.23,105.45,105.54,105.93,102.22,106.4,105.57,111.32,110.42,109.71,111.79,115.23,113.35,112.85,112.03,112.24,108.11,113.12,112.71,117.27,119.31,118.25,117.69,119.12,116.85,119.6,116.95,117.14,116.36,117.86,118.58,120.82,118.09,122.45,121.97,123.1,117.58,119.52,119.56,119.22,116.63,123.04,116.17,120.66,119.21,119.91,122.92,118.67,113.78,117.68,119.41],"CP0213":[116.45,116.61,116.65,115.32,115.51,115.19,115.6,115.46,115.59,114.19,115.39,115.98,116.86,116.83,117.02,116.76,116.04,115.78,115.39,114.01,114.91,115.38,115.45,116.72,116.74,116.19,116.53,116.64,116.07,116.41,116.51,115.47,114.88,115.58,115.42,114.99,115.6,117.09,117.19,118.79,119.53,120.12,121.17,124.81,126.05,126.96,127.14,127.36,127.82,129.7,132.41,135.95,134.66,133.98,133.75,135.19,134.24,134.3,135.64,134.69,139.24,135.39,135.73,136.65,136.55,141.07,135.43,135.87,136.01,137.26,137.49,137.86,140.16,140.54,138.02,137.24,135.54,136.19,135.35,135.52,136.45,137.4,137.48,141.68,143.45,138.03,133.84,134.41,133.68,134.01,131.36,129.39,131.16,133.66],"CP0211":[100.39,101.07,100.51,100.63,101.32,100.15,101.14,100.54,101.03,101.19,101.62,99.16,102.26,101.46,101.91,99.06,101.95,102.44,102.51,101.93,101.63,102.33,101.4,98.88,101.44,101.02,100.49,99.65,100.65,101.66,102.51,102.12,102.62,101.13,101.63,98.81,101.17,99.46,99.84,98.94,102.0,102.58,103.0,102.32,102.88,102.98,104.46,101.86,105.36,104.02,104.95,102.6,107.7,107.32,108.05,108.08,106.87,109.0,109.82,106.31,109.99,109.3,108.81,109.75,108.88,109.69,108.92,108.83,109.69,109.42,109.51,106.58,108.99,112.17,110.0,109.0,111.08,111.67,111.45,110.6,111.15,112.76,112.72,108.45,110.41,111.5,112.16,112.62,111.73,111.89,112.36,111.25,113.04,112.29],"CP01112":[101.68,100.87,101.19,102.02,102.91,102.81,103.04,102.96,107.96,108.26,105.73,102.19,105.32,107.28,106.19,107.11,109.44,109.7,109.24,111.26,111.21,111.21,109.79,105.05,111.04,111.1,109.58,108.51,110.45,110.21,111.09,110.39,110.32,111.88,113.28,109.78,118.4,122.98,124.46,126.42,137.1,142.14,145.96,149.4,154.34,154.12,150.31,146.5,150.23,151.78,151.4,143.89,155.44,153.75,154.5,150.8,150.12,150.21,141.93,138.63,142.72,142.25,140.69,139.2,140.75,143.17,140.68,141.88,141.69,138.19,138.4,131.06,140.61,142.76,138.32,127.93,141.82,145.77,142.52,139.19,142.62,142.15,140.86,133.94,141.34,142.32,136.76,132.42,141.58,143.85,145.85,144.01,143.49,140.67],"CP01181":[91.73,91.1,90.16,90.66,90.16,83.75,83.17,83.12,81.99,83.62,84.79,85.26,85.36,85.24,85.09,84.84,85.16,85.34,85.28,85.05,84.71,84.6,84.02,84.1,84.36,84.47,84.38,83.9,84.01,84.08,84.0,84.26,84.92,86.4,87.71,89.29,90.37,92.43,95.05,99.05,103.82,106.53,107.19,106.97,108.89,119.64,130.93,130.81,131.01,134.15,134.02,135.62,136.09,136.35,136.46,134.43,133.12,134.76,135.48,134.12,132.38,128.59,124.14,118.78,113.09,112.56,110.7,107.96,105.26,104.64,103.17,102.29,101.51,100.11,99.57,98.57,98.15,97.51,96.45,96.89,97.3,97.82,97.44,95.88,96.32,96.41,94.72,94.23,93.24,91.58,90.56,90.62,93.13,94.34]},"ea_food":[105.32,105.66,105.3,105.25,105.79,105.85,105.95,106.19,105.84,105.92,106.2,106.49,107.19,107.67,107.81,109.33,109.56,109.17,107.73,107.57,107.4,107.84,107.99,107.5,108.26,108.5,108.55,109.22,109.57,109.29,109.24,109.63,109.49,109.77,110.38,111.35,112.59,113.73,114.92,117.63,119.4,121.0,122.16,123.59,124.98,127.24,128.49,129.54,131.31,133.85,135.49,135.45,135.88,136.26,136.32,136.29,136.36,136.69,137.22,137.33,138.28,137.99,137.89,138.09,138.42,138.5,138.21,138.17,138.33,139.39,139.59,139.4,140.02,140.52,140.89,141.31,141.72,141.71,141.89,141.82,141.73,142.02,142.11,142.18,143.08,143.43,143.57,144.14,143.82,143.28,142.96,142.91,143.24,143.87],"updated":"2026-11-18"};
+const ITEMS=[
+ ["CP011223","Αρνί και κατσίκι","νωπό ή κατεψυγμένο"],
+ ["CP011222","Χοιρινό","νωπό ή κατεψυγμένο"],
+ ["CP011224","Πουλερικά","γαλοπούλα, κοτόπουλο"],
+ ["CP011221","Μοσχάρι","νωπό ή κατεψυγμένο"],
+ ["CP01131","Ψάρια","νωπά ή κατεψυγμένα"],
+ ["CP01145","Τυριά",""],
+ ["CP01148","Αυγά",""],
+ ["CP011513","Ελαιόλαδο",""],
+ ["CP011131","Ψωμί",""],
+ ["CP011139","Γλυκά αρτοποιείου","μελομακάρονα, κουραμπιέδες, βασιλόπιτα"],
+ ["CP01185","Σοκολάτα","και προϊόντα κακάο"],
+ ["CP01168","Ξηροί καρποί","καρύδια, αμύγδαλα κ.ά."],
+ ["CP01162","Εσπεριδοειδή","μανταρίνια, πορτοκάλια"],
+ ["CP011751","Πατάτες",""],
+ ["CP01172","Λαχανικά-καρποί","ντομάτες, πιπεριές, κολοκυθάκια"],
+ ["CP01171","Φυλλώδη λαχανικά","μαρούλι, λάχανο, σέλινο"],
+ ["CP01112","Αλεύρι",""],
+ ["CP01181","Ζάχαρη",""],
+ ["CP0212","Κρασί",""],
+ ["CP0213","Μπίρα",""],
+ ["CP0211","Ποτά και λικέρ",""]
+];
+const PRESETS={
+ classic:{CP011223:60,CP011222:40,CP011224:30,CP01145:25,CP01148:6,CP011513:15,CP011131:8,CP011139:30,CP01185:12,CP01168:15,CP01162:8,CP011751:6,CP01172:10,CP01171:6,CP0212:20,CP0213:10,CP0211:15},
+ turkey:{CP011224:55,CP01145:20,CP01148:6,CP011513:10,CP011131:8,CP011139:40,CP01185:18,CP01168:20,CP01162:10,CP011751:8,CP01172:10,CP01171:6,CP0212:25,CP0211:15},
+ pork:{CP011222:70,CP011221:25,CP01145:25,CP011513:10,CP011131:8,CP011139:25,CP01168:12,CP011751:8,CP01172:12,CP01171:8,CP0212:20,CP0213:15,CP0211:20},
+ sweets:{CP01112:8,CP01181:5,CP011513:12,CP01148:6,CP01168:25,CP01185:10,CP01162:6},
+ clear:{}
+};
+const MONTHS=["Ιανουάριο","Φεβρουάριο","Μάρτιο","Απρίλιο","Μάιο","Ιούνιο","Ιούλιο","Αύγουστο","Σεπτέμβριο","Οκτώβριο","Νοέμβριο","Δεκέμβριο"];
+const mLab=m=>MONTHS[+m.slice(5)-1]+" "+m.slice(0,4);
+const API="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&geo=EL&unit=I15&sinceTimePeriod=2019-01&"+["CP011",...ITEMS.map(i=>i[0])].map(c=>"coicop18="+c).join("&");
+let lastSummary="";
+
+function lastIdx(){const M=FB.months;for(let k=M.length-1;k>=12;k--){if(ITEMS.every(([c])=>FB.idx[c]&&FB.idx[c][k]!=null&&FB.idx[c][k-12]!=null))return k}return M.length-1}
+function ratios(){
+  const k=lastIdx(),M=FB.months,m=M[k],m19="2019"+m.slice(4),k19=M.indexOf(m19);
+  const r={};for(const [c] of [["CP011"],...ITEMS]){const s=FB.idx[c];r[c]={y:s[k]/s[k-12],v19:k19>=0&&s[k19]?s[k19]/s[k-12]:null}}  /* v19: κόστος 2019 = περσινό ποσό × I(2019)/I(πέρσι) */
+  return{k,m,mPrev:M[k-12],m19:k19>=0?m19:null,r};
+}
+
+function renderItems(){
+  $("items").innerHTML=ITEMS.map(([c,l,s],i)=>`<div class="item" id="it_${c}"><label for="a_${c}">${l}${s?`<small>${s}</small>`:""}</label><input id="a_${c}" type="number" min="0" step="1" value="0" inputmode="decimal" aria-label="${l}: ποσό πέρσι σε ευρώ"></div>`).join("");
+  ITEMS.forEach(([c])=>$("a_"+c).addEventListener("input",calculate));
+}
+function setPreset(p){const v=PRESETS[p]||{};ITEMS.forEach(([c])=>{$("a_"+c).value=v[c]||0})}
+function amounts(){const o={};ITEMS.forEach(([c])=>{const x=parseFloat($("a_"+c).value);o[c]=x>0?x:0});return o}
+function readQuery(){
+  const p=new URLSearchParams(location.search).get("v");
+  if(p){const vs=p.split(".");ITEMS.forEach(([c],i)=>{const x=parseFloat(vs[i]);$("a_"+c).value=x>0?x:0});return}
+  setPreset("classic");
+}
+
+function drawChart(R,a){
+  const rows=ITEMS.map(([c,l])=>({c,l,v:(R.r[c].y-1)*100,on:a[c]>0})).concat([{c:"CP011",l:"Όλα τα τρόφιμα",v:(R.r.CP011.y-1)*100,on:false,total:true}]).sort((x,y)=>y.v-x.v);
+  const rh=21,top=10,H=top+rows.length*rh+16;$("chart").setAttribute("viewBox",`0 0 640 ${H}`);
+  const lx=150,x0=168,x1=600;
+  const lo=Math.min(0,...rows.map(r=>r.v)),hi=Math.max(0,...rows.map(r=>r.v));const span=(hi-lo)||1;
+  const X=v=>x0+(v-lo)/span*(x1-x0),Z=X(0);
+  let g=`<line class="chart-base" x1="${Z}" y1="${top-4}" x2="${Z}" y2="${top+rows.length*rh}"/>`;
+  rows.forEach((r,i)=>{const y=top+i*rh,xa=Math.min(X(r.v),Z),w=Math.max(1,Math.abs(X(r.v)-Z));
+    g+=`<g class="row" data-i="${i}"><rect class="row-hit" x="0" y="${y-1}" width="640" height="${rh}"/><text class="bar-lbl" x="${lx}" y="${y+13}" text-anchor="end"${r.total?' font-weight="700"':""}>${esc(r.l)}</text><rect class="bar${r.v<0?" neg":""}${r.on||r.total?" on":""}" x="${xa}" y="${y+3}" width="${w}" height="${rh-7}" rx="2"/><text class="bar-val" x="${r.v<0?Z+4:xa+w+4}" y="${y+13}" text-anchor="start">${pct(r.v,1,true)}</text></g>`});
+  $("chartBody").innerHTML=g;
+  $("chartBody").querySelectorAll(".row").forEach(el=>{const r=rows[+el.dataset.i];const f=()=>{$("chartHover").textContent=`${r.l}: ${pct(r.v,1,true)} (${mLab(R.m)} σε σχέση με ${mLab(R.mPrev)})`};el.addEventListener("mouseenter",f);el.addEventListener("click",f)});
+  $("chartH").textContent=`Μεταβολή τιμής ανά είδος: ${mLab(R.m)} σε σχέση με ${mLab(R.mPrev)}`;
+}
+
+function calculate(){
+  const R=ratios(),a=amounts();
+  ITEMS.forEach(([c])=>$("it_"+c).classList.toggle("on",a[c]>0));
+  let before=0,now=0,y19=0,has19=true;
+  for(const [c] of ITEMS){if(!a[c])continue;before+=a[c];now+=a[c]*R.r[c].y;if(R.r[c].v19)y19+=a[c]*R.r[c].v19;else has19=false}
+  drawChart(R,a);
+  const url=syncQuery({v:ITEMS.map(([c])=>a[c]?+a[c].toFixed(2):0).join(".")});
+  const res=$("result");res.classList.remove("warn");
+  if(!(before>0)){res.classList.add("warn");res.innerHTML=`<strong>—</strong>Γράψε τουλάχιστον ένα ποσό ή διάλεξε ένα από τα έτοιμα τραπέζια.`;$("kpiRow").hidden=true;lastSummary="";return}
+  const d=now-before,p=d/before*100;
+  const up=[...ITEMS].filter(([c])=>a[c]>0).map(([c,l])=>({l,e:a[c]*(R.r[c].y-1)})).sort((x,y)=>y.e-x.e);
+  const top=up[0],bot=up.at(-1);
+  res.innerHTML=`<strong>${money(now)}</strong>Το τραπέζι που πέρσι κόστιζε ${money(before)} κοστίζει φέτος περίπου <b>${money(now)}</b>, δηλαδή ${money(Math.abs(d))} ${d>=0?"περισσότερα":"λιγότερα"} (${pct(p,1,true)}).<span>${top&&top.e>0.005?`Τη μεγαλύτερη επιβάρυνση φέρνει το είδος «${top.l}» (+${money(top.e)}).`:""}${bot&&bot.e<-0.005?` Τη μεγαλύτερη εξοικονόμηση δίνει το είδος «${bot.l}» (−${money(Math.abs(bot.e))}).`:""} Σύγκριση: ${mLab(R.m)} με ${mLab(R.mPrev)}.</span>`;
+  $("kpiRow").hidden=false;
+  $("kpi1").textContent=money(now);$("kpi1s").textContent=`πέρσι ${money(before)}`;
+  $("kpi2").textContent=pct(p,1,true);$("kpi2s").textContent=`όλα τα τρόφιμα: ${pct((R.r.CP011.y-1)*100,1,true)}`;
+  if(has19&&y19>0){const p19=(now/y19-1)*100;$("kpi3").textContent=pct(p19,1,true);$("kpi3s").textContent=`το ίδιο τραπέζι το 2019: ${money(y19)}`}else{$("kpi3").textContent="—";$("kpi3s").textContent="δεν υπάρχουν στοιχεία 2019"}
+  lastSummary=`Το γιορτινό μου τραπέζι: πέρσι ${money(before)}, φέτος ${money(now)} (${pct(p,1,true)}), με τους δείκτες τιμών της Eurostat για την Ελλάδα (${mLab(R.m)}). ${url}`;
+}
+
+renderItems();readQuery();calculate();
+document.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{setPreset(b.dataset.preset);calculate()}));
+copyBind(()=>lastSummary);
+$("chart").addEventListener("mouseleave",()=>{const R=ratios();$("chartHover").textContent=`Όλα τα τρόφιμα: ${pct((R.r.CP011.y-1)*100,1,true)}`});
+function fromEurostat(d){
+  const ids=d.id,size=d.size,cat={};ids.forEach(k=>{cat[k]=Object.entries(d.dimension[k].category.index).sort((a,b)=>a[1]-b[1]).map(x=>x[0])});
+  const months=cat.time,idx={};
+  for(const [i,v] of Object.entries(d.value)){let n=+i;const pos={};for(let j=ids.length-1;j>=0;j--){pos[ids[j]]=cat[ids[j]][n%size[j]];n=Math.floor(n/size[j])}(idx[pos.coicop18]??=new Array(months.length).fill(null))[months.indexOf(pos.time)]=v}
+  return{months,idx,ea_food:[]};
+}
+fetch(API).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+  const f=fromEurostat(d);if(f.months.length<FB.months.length||!ITEMS.every(([c])=>f.idx[c]))throw Error("short");
+  FB=f;calculate();$("sourceStatus").textContent=`Ζωντανά στοιχεία Eurostat έως ${mLab(f.months.at(-1))}.`;
+}).catch(()=>{$("sourceStatus").textContent=`Χρησιμοποιείται το ενσωματωμένο επίσημο αντίγραφο της Eurostat (έως ${mLab(FB.months.at(-1))}).`});
+</script>
+</body>
+</html>
