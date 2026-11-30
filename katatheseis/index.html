@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πόσο «λιώνουν» οι καταθέσεις σου; Πραγματική απόδοση με τα επιτόκια της ΕΚΤ</title>
+<meta name="description" content="Δείτε πόσους τόκους φέρνουν οι καταθέσεις σας και πόση αγοραστική δύναμη χάνουν από τον πληθωρισμό, με τα επίσημα μέσα επιτόκια καταθέσεων (ΕΚΤ) και τον πληθωρισμό (Eurostat) για την Ελλάδα και την ευρωζώνη.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://tools.statistikosatlantas.com/katatheseis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Στατιστικός Άτλαντας">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://tools.statistikosatlantas.com/katatheseis/">
+<meta property="og:title" content="Πόσο «λιώνουν» οι καταθέσεις σου; · Στατιστικός Άτλαντας">
+<meta property="og:description" content="Τόκοι, φόρος και πληθωρισμός: η πραγματική απόδοση των καταθέσεων στην Ελλάδα, με επίσημα στοιχεία ΕΚΤ και Eurostat.">
+<meta property="og:image" content="https://tools.statistikosatlantas.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Υπολογιστής πραγματικής απόδοσης καταθέσεων","description":"Υπολογίζει ονομαστική και πραγματική αξία καταθέσεων ταμιευτηρίου ή προθεσμίας με τα μέσα επιτόκια καταθέσεων νοικοκυριών της ΕΚΤ (MIR) και τον ετήσιο πληθωρισμό HICP της Eurostat, για την Ελλάδα και την ευρωζώνη.","url":"https://tools.statistikosatlantas.com/katatheseis/","inLanguage":"el","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Στατιστικός Άτλαντας","url":"https://statistikosatlantas.com/about/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+<header class="atlas-site-header">
+  <div class="atlas-header-inner">
+    <a class="atlas-brand" href="https://statistikosatlantas.com/">
+      <img src="https://statistikosatlantas.wordpress.com/wp-content/uploads/2026/11/glafka-owl.png" alt="" width="34" height="34">
+      Στατιστικός <span>Άτλαντας</span>
+    </a>
+    <nav class="atlas-nav" aria-label="Κύριο μενού">
+      <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+      <a href="https://tools.statistikosatlantas.com/" aria-current="page">Εργαλεία</a>
+      <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+      <a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a>
+      <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+      <a href="https://statistikosatlantas.com/category/akouste/">Ακούστε</a>
+      <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
+    </nav>
+    <details class="atlas-mobile-nav">
+      <summary aria-label="Άνοιγμα μενού">☰</summary>
+      <nav class="atlas-mobile-panel" aria-label="Κύριο μενού κινητού">
+        <a href="https://statistikosatlantas.com/">Αρχική</a>
+        <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+        <a href="https://tools.statistikosatlantas.com/" aria-current="page">Εργαλεία</a>
+        <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+        <a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a>
+        <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+        <a href="https://statistikosatlantas.com/category/akouste/">Ακούστε</a>
+        <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+<div class="kicker">Εργαλείο · Οικονομία</div>
+<h1>Πόσο «λιώνουν» οι καταθέσεις σου;</h1>
+<p class="muted">Γράψε ποσό, είδος κατάθεσης και για πόσα χρόνια θα την κρατήσεις. Το εργαλείο συμπληρώνει το μέσο επιτόκιο καταθέσεων στην Ελλάδα (ΕΚΤ) και τον πληθωρισμό (Eurostat), και δείχνει τι θα αξίζουν τα χρήματά σου σε σημερινές τιμές.</p>
+<div class="presets" aria-label="Γρήγορα παραδείγματα">
+  <button type="button" class="pill" data-preset="on,10000,1">Ταμιευτήριο 10.000 € για 1 χρόνο</button>
+  <button type="button" class="pill" data-preset="on,30000,5">Ταμιευτήριο 30.000 € για 5 χρόνια</button>
+  <button type="button" class="pill" data-preset="tm,20000,1">Προθεσμιακή 20.000 € για 1 χρόνο</button>
+  <button type="button" class="pill" data-preset="tm,50000,3">Προθεσμιακή 50.000 € για 3 χρόνια</button>
+</div>
+
+<div class="calc-grid">
+  <div>
+    <label for="type">Είδος κατάθεσης</label>
+    <select id="type">
+      <option value="on">Ταμιευτήριο / όψεως (ελεύθερη ανάληψη)</option>
+      <option value="tm">Προθεσμιακή έως 1 έτος (νέες καταθέσεις)</option>
+    </select>
+  </div>
+  <div>
+    <label for="amount">Ποσό (€)</label>
+    <input id="amount" type="number" min="0" step="500" value="10000" inputmode="decimal">
+    <div class="quick-amounts" id="quick"></div>
+  </div>
+  <div>
+    <label for="years">Για πόσα χρόνια</label>
+    <input id="years" type="number" min="1" max="30" step="1" value="1" inputmode="numeric">
+  </div>
+  <div>
+    <label for="rate">Επιτόκιο (% τον χρόνο)</label>
+    <input id="rate" type="number" min="0" max="20" step="0.01" value="0.03" inputmode="decimal">
+    <small class="hint" id="rateHint"></small>
+  </div>
+  <div>
+    <label for="infl">Πληθωρισμός (%)</label>
+    <input id="infl" type="number" min="-5" max="30" step="0.1" value="3" inputmode="decimal">
+    <small class="hint" id="inflHint"></small>
+  </div>
+  <div>
+    <label class="check"><input id="tax" type="checkbox" checked> Παρακράτηση φόρου 15% στους τόκους</label>
+    <small class="hint">Αυτοτελής φορολόγηση τόκων καταθέσεων (άρθρο 64, ν. 4172/2013).</small>
+  </div>
+</div>
+
+<section id="result" class="card result" aria-live="polite"></section>
+
+<div id="kpiRow" class="kpi-row" hidden>
+  <div class="kpi"><span class="kpi-lbl">Καθαροί τόκοι</span><b id="kpi1">—</b><small id="kpi1s"></small></div>
+  <div class="kpi"><span class="kpi-lbl">Πραγματική απόδοση τον χρόνο</span><b id="kpi2">—</b><small id="kpi2s"></small></div>
+  <div class="kpi"><span class="kpi-lbl">Αγοραστική δύναμη που χάνεται</span><b id="kpi3">—</b><small id="kpi3s"></small></div>
+</div>
+
+<div class="actions-row">
+  <button id="copyBtn" type="button" class="copy-btn">Αντιγραφή αποτελέσματος</button>
+  <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+</div>
+
+<div class="chart-card">
+  <div class="chart-head">
+    <h2 id="chartH">Επιτόκιο καταθέσεων και πληθωρισμός στην Ελλάδα</h2>
+    <span id="chartHover" class="chart-hover">Πέρασε τον δείκτη πάνω από το γράφημα</span>
+  </div>
+  <svg id="chart" class="chart" viewBox="0 0 640 215" role="img" aria-labelledby="chartTitle chartDesc">
+    <title id="chartTitle">Μέσο επιτόκιο καταθέσεων και ετήσιος πληθωρισμός στην Ελλάδα ανά μήνα από το 2014</title>
+    <desc id="chartDesc">Διαδραστικό γραμμικό διάγραμμα: η μπλε γραμμή είναι το μέσο επιτόκιο του είδους κατάθεσης που επέλεξες και η πορτοκαλί διακεκομμένη ο ετήσιος πληθωρισμός. Όταν ο πληθωρισμός είναι πάνω από το επιτόκιο, οι καταθέσεις χάνουν αγοραστική δύναμη.</desc>
+    <g id="chartBody"></g>
+  </svg>
+  <div class="chart-legend"><span><i></i>Επιτόκιο κατάθεσης (Ελλάδα)</span><span><i class="alt"></i>Πληθωρισμός (Ελλάδα)</span></div>
+</div>
+
+<div class="note">
+<p><b>Πώς διαβάζεται:</b> η «ονομαστική» αξία είναι όσα ευρώ θα έχεις στον λογαριασμό. Η «πραγματική» αξία είναι τι θα μπορείς να αγοράσεις με αυτά, σε σημερινές τιμές. Αν ο πληθωρισμός είναι μεγαλύτερος από το καθαρό επιτόκιο, τα χρήματα αυξάνονται αλλά αγοράζουν λιγότερα. Ο πληθωρισμός των επόμενων ετών δεν είναι γνωστός: το εργαλείο συμπληρώνει τον μέσο όρο των τελευταίων 12 μηνών και μπορείς να τον αλλάξεις.</p>
+<p><b>Μεθοδολογία:</b> επιτόκια καταθέσεων νοικοκυριών σε ευρώ από τα στατιστικά MIR της ΕΚΤ: μίας ημέρας (όψεως/ταμιευτηρίου) και νέες καταθέσεις με συμφωνημένη διάρκεια έως 1 έτος. Πληθωρισμός: ετήσια μεταβολή του Εναρμονισμένου Δείκτη Τιμών Καταναλωτή (Eurostat). Οι τόκοι κεφαλαιοποιούνται μία φορά τον χρόνο με σταθερό επιτόκιο. Πραγματική απόδοση = (1 + καθαρό επιτόκιο) / (1 + πληθωρισμός) − 1. Οι καταθέσεις έως 100.000 € ανά καταθέτη και ανά τράπεζα καλύπτονται από το Ταμείο Εγγύησης Καταθέσεων και Επενδύσεων (Οδηγία 2014/49/ΕΕ).</p>
+<p><b>Πηγές:</b> <a href="https://data.ecb.europa.eu/data/datasets/MIR" target="_blank" rel="noopener">ECB Data Portal, MIR</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table" target="_blank" rel="noopener">Eurostat, prc_hicp_minr</a>. <span id="sourceStatus">Φόρτωση τελευταίων στοιχείων…</span></p>
+<p>Δεν αποθηκεύουμε τα ποσά ή τις επιλογές σας. Ο υπολογισμός γίνεται αποκλειστικά στη συσκευή σας. Το εργαλείο είναι ενημερωτικό και δεν αποτελεί επενδυτική συμβουλή.</p>
+</div>
+</main>
+<footer class="atlas-site-footer">
+  <div class="atlas-footer-inner">
+    <span>© Στατιστικός Άτλαντας</span>
+    <nav class="atlas-footer-links" aria-label="Σύνδεσμοι υποσέλιδου">
+      <a href="https://tools.statistikosatlantas.com/">Όλα τα εργαλεία</a>
+      <a href="https://tools.statistikosatlantas.com/xartis/">Χάρτης</a>
+      <a href="https://statistikosatlantas.com/">Αρχική</a>
+      <a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a>
+      <a href="https://statistikosatlantas.com/category/odigoi/">Οδηγοί</a>
+      <a href="https://statistikosatlantas.com/piges/">Πηγές</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.pill{font:inherit;font-size:.84rem;padding:6px 11px;border:1px solid #c9d3e0;border-radius:999px;background:#fff;color:var(--ink,#1e293b);cursor:pointer;transition:border-color .15s,background .15s}
+.pill:hover,.pill:focus-visible{border-color:var(--blue);background:var(--pale)}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;align-items:start;margin:16px 0 20px}
+.calc-grid label{margin-top:0;display:block}.calc-grid input,.calc-grid select{width:100%;max-width:none;box-sizing:border-box}
+select,input[type=date]{font:inherit;font-size:1.05rem;padding:10px 12px;border:1px solid #c9d3e0;border-radius:6px;background:#fff;color:inherit;min-height:46px}
+.hint{display:block;color:var(--muted);font-size:.76rem;margin-top:4px;line-height:1.35}
+.quick-amounts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.amt-btn{font:inherit;font-size:.78rem;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#f8fafc;color:var(--muted);cursor:pointer}
+.amt-btn:hover{border-color:var(--blue);color:var(--blue)}
+.result{margin-top:16px}.result strong{display:block;font-size:clamp(1.6rem,5vw,2.3rem);color:var(--blue);line-height:1.15;margin-bottom:8px}.result span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
+.result.warn strong{color:#b45309}
+.card.result{display:block}
+.card.result b{display:inline;font-size:inherit;line-height:inherit;margin:0;color:inherit;font-weight:700}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.kpi-lbl{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.kpi b{font-size:1.12rem;color:var(--blue)}
+.kpi small{display:block;color:var(--muted);font-size:.74rem;margin-top:3px}
+.actions-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.copy-btn{font:inherit;font-size:.86rem;padding:7px 13px;border:1px solid #c9d3e0;border-radius:6px;background:#fff;color:var(--blue);cursor:pointer;font-weight:600}
+.copy-btn:hover{background:var(--pale);border-color:var(--blue)}
+.copy-status{font-size:.84rem;color:var(--muted)}
+.chart-card{border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px;background:#fff}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chart-card h2{font-size:1.05rem;margin:0}
+.chart-hover{font-size:.84rem;color:var(--blue);font-weight:600}
+.chart{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.chart-line{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.chart-line.alt{stroke:#e67e22;stroke-dasharray:6 5;stroke-width:2.6}
+.chart-area{fill:var(--pale)}.chart-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.chart-base{stroke:#b8c4d4;stroke-width:1}
+.chart-lbl{font-size:11px;fill:var(--muted)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--blue)}
+.chart-legend i.alt{background:#e67e22}
+.chart-years{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+@media(max-width:720px){.calc-grid{grid-template-columns:1fr 1fr}.kpi-row{grid-template-columns:1fr}}
+@media(max-width:420px){.calc-grid{grid-template-columns:1fr}}
+
+.check{display:flex!important;align-items:center;gap:8px;font-weight:600;margin-top:30px!important}
+.check input{width:auto!important;transform:scale(1.2)}
+@media(max-width:720px){.check{margin-top:8px!important}}
+</style>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=(n,d=2)=>n.toLocaleString("el-GR",{style:"currency",currency:"EUR",minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(n,d=0)=>n.toLocaleString("el-GR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=1,sign=false)=>(sign&&n>0?"+":"")+num(n,d)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function syncQuery(obj){const u=new URL(location.href);for(const [k,v] of Object.entries(obj)){if(v===null||v===undefined||v==="")u.searchParams.delete(k);else u.searchParams.set(k,v)}history.replaceState(null,"",u);return u.toString()}
+function copyBind(getText){$("copyBtn").addEventListener("click",async()=>{try{const t=getText();if(!t)throw 0;await navigator.clipboard.writeText(t);$("copyStatus").textContent="Αντιγράφηκε!"}catch{$("copyStatus").textContent="Δεν ήταν δυνατή η αντιγραφή."}setTimeout(()=>{$("copyStatus").textContent=""},2500)})}
+/* hover για SVG διάγραμμα: points=[{x,y,label}] σε συντεταγμένες viewBox */
+function hoverChart(svgId,getPoints,onHover,vbW=640){const svg=$(svgId);const mv=cx=>{const pts=getPoints();if(!pts.length)return;const r=svg.getBoundingClientRect();const mx=(cx-r.left)/r.width*vbW;let b=pts[0],bd=1e9;for(const p of pts){const d=Math.abs(p.x-mx);if(d<bd){bd=d;b=p}}onHover(b)};svg.addEventListener("mousemove",e=>mv(e.clientX));svg.addEventListener("touchmove",e=>{if(e.touches[0])mv(e.touches[0].clientX)},{passive:true});svg.addEventListener("mouseleave",()=>onHover(null))}
+
+let FB={"months":["2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"dep_on_GR":[0.33,0.33,0.33,0.34,0.33,0.33,0.29,0.28,0.26,0.26,0.22,0.21,0.18,0.17,0.17,0.18,0.17,0.17,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.13,0.11,0.12,0.12,0.12,0.12,0.12,0.12,0.1,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.1,0.1,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.08,0.07,0.04,0.04,0.04,0.05,0.05,0.05,0.05,0.05,0.05,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,null],"dep_1y_GR":[2.8,2.8,2.81,2.71,2.51,2.36,2.27,2.12,2.07,1.91,1.85,1.82,1.8,1.81,1.82,1.82,1.8,1.8,1.29,1.18,1.17,1.06,1.0,1.01,1.01,0.91,0.88,0.87,0.85,0.86,0.86,0.87,0.78,0.76,0.7,0.7,0.69,0.67,0.66,0.68,0.64,0.61,0.63,0.62,0.62,0.63,0.6,0.6,0.61,0.59,0.62,0.62,0.58,0.6,0.62,0.59,0.6,0.58,0.57,0.58,0.61,0.58,0.58,0.6,0.55,0.56,0.57,0.54,0.45,0.39,0.36,0.35,0.33,0.31,0.29,0.28,0.28,0.26,0.25,0.26,0.24,0.24,0.21,0.19,0.19,0.18,0.16,0.16,0.15,0.14,0.14,0.16,0.14,0.14,0.14,0.14,0.14,0.14,0.13,0.13,0.12,0.12,0.13,0.11,0.14,0.2,0.2,0.33,0.47,1.04,1.16,1.22,1.31,1.42,1.5,1.56,1.73,1.77,1.79,1.83,1.83,1.8,1.77,1.83,1.83,1.86,1.87,1.88,1.86,1.84,1.74,1.65,1.64,1.5,1.4,1.33,1.27,1.2,1.16,1.12,1.17,1.14,1.14,1.09,1.14,1.11,1.09,1.13,1.14,1.2,1.24,1.17,1.28,null],"dep_on_U2":[0.26,0.26,0.26,0.26,0.26,0.25,0.23,0.22,0.21,0.2,0.2,0.2,0.19,0.18,0.17,0.16,0.16,0.15,0.15,0.14,0.14,0.14,0.14,0.13,0.12,0.12,0.11,0.11,0.1,0.09,0.09,0.08,0.08,0.08,0.08,0.07,0.07,0.06,0.06,0.06,0.05,0.05,0.05,0.05,0.05,0.05,0.04,0.05,0.04,0.04,0.04,0.04,0.04,0.03,0.03,0.03,0.03,0.03,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.0,0.0,0.01,0.01,0.02,0.03,0.04,0.07,0.09,0.11,0.14,0.17,0.21,0.23,0.27,0.31,0.33,0.35,0.36,0.37,0.39,0.38,0.39,0.39,0.39,0.38,0.38,0.38,0.37,0.36,0.35,0.35,0.34,0.32,0.31,0.29,0.29,0.27,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.26,0.26,0.27,0.27,0.28,0.28,0.29,0.3,null],"dep_1y_U2":[1.64,1.59,1.55,1.55,1.41,1.33,1.3,1.22,1.19,1.11,1.04,0.97,1.03,1.0,0.9,0.89,0.87,0.79,0.68,0.68,0.68,0.65,0.65,0.65,0.64,0.62,0.61,0.6,0.55,0.57,0.5,0.52,0.52,0.45,0.44,0.45,0.43,0.42,0.42,0.41,0.39,0.39,0.39,0.36,0.36,0.36,0.34,0.34,0.36,0.36,0.36,0.37,0.36,0.34,0.32,0.29,0.31,0.3,0.29,0.31,0.34,0.32,0.29,0.32,0.29,0.3,0.3,0.28,0.26,0.23,0.22,0.21,0.27,0.34,0.32,0.22,0.21,0.21,0.2,0.17,0.18,0.2,0.19,0.16,0.2,0.2,0.18,0.19,0.16,0.14,0.16,0.15,0.15,0.18,0.18,0.15,0.18,0.17,0.18,0.2,0.19,0.23,0.3,0.39,0.6,0.87,1.16,1.39,1.57,1.9,2.13,2.32,2.51,2.75,2.86,3.06,3.1,3.29,3.33,3.29,3.21,3.2,3.19,3.14,3.11,3.04,3.02,2.98,2.97,2.74,2.61,2.45,2.33,2.2,2.09,1.95,1.84,1.77,1.72,1.71,1.74,1.77,1.75,1.77,1.78,1.79,1.83,1.87,1.92,2.03,2.1,2.13,2.33,null],"inf_EL":[-1.4,-0.9,-1.5,-1.6,-2.1,-1.5,-0.8,-0.2,-1.1,-1.8,-1.2,-2.5,-2.8,-1.9,-1.9,-1.8,-1.4,-1.1,-1.3,-0.4,-0.8,-0.1,-0.1,0.4,-0.1,0.1,-0.7,-0.4,-0.2,0.2,0.2,0.4,-0.1,0.6,-0.2,0.3,1.5,1.4,1.7,1.6,1.5,0.9,0.9,0.6,1.0,0.5,1.0,1.0,0.2,0.4,0.2,0.5,0.8,1.0,0.8,0.9,1.1,1.8,1.1,0.6,0.5,0.8,1.1,1.1,0.6,0.2,0.4,0.1,0.2,-0.3,0.5,1.1,1.1,0.4,0.2,-0.9,-0.7,-1.9,-2.1,-2.2,-2.3,-2.0,-2.1,-2.4,-2.4,-1.9,-2.0,-1.1,-1.2,0.6,0.7,1.2,1.9,2.8,4.0,4.4,5.5,6.3,8.0,9.1,10.5,11.6,11.3,11.2,12.1,9.5,8.8,7.6,7.3,6.5,5.4,4.5,4.1,2.8,3.5,3.5,2.4,3.8,2.9,3.7,3.2,3.1,3.4,3.2,2.4,2.5,3.0,3.2,3.1,3.1,3.0,2.9,3.1,3.0,3.1,2.6,3.3,3.6,3.7,3.1,1.8,1.6,2.8,2.9,2.9,3.1,3.4,4.6,4.9,3.9,2.7,3.7,5.1,5.7],"inf_EA":[0.8,0.7,0.5,0.7,0.5,0.5,0.4,0.4,0.3,0.4,0.3,-0.2,-0.6,-0.3,-0.1,0.2,0.6,0.5,0.5,0.4,0.2,0.4,0.1,0.2,0.3,-0.1,-0.1,-0.3,-0.1,0.0,0.2,0.2,0.4,0.5,0.6,1.1,1.7,2.0,1.5,1.9,1.4,1.3,1.3,1.5,1.6,1.4,1.5,1.3,1.3,1.1,1.4,1.2,1.9,2.0,2.2,2.1,2.1,2.3,1.9,1.5,1.4,1.5,1.4,1.7,1.2,1.3,1.0,1.0,0.8,0.7,1.0,1.3,1.4,1.2,0.7,0.3,0.1,0.3,0.4,-0.2,-0.3,-0.3,-0.3,-0.3,0.9,0.9,1.3,1.6,2.0,1.9,2.2,3.0,3.4,4.0,4.9,5.0,5.1,5.9,7.4,7.5,8.1,8.7,8.9,9.2,9.9,10.6,10.1,9.2,8.7,8.5,6.9,7.0,6.1,5.5,5.3,5.2,4.3,2.9,2.4,2.9,2.8,2.6,2.4,2.4,2.6,2.5,2.6,2.2,1.7,2.0,2.2,2.4,2.5,2.3,2.2,2.2,1.9,2.0,2.0,2.0,2.2,2.1,2.1,2.0,1.7,1.9,2.6,3.0,3.2,2.7,2.9,3.2,3.8,4.0]};
+const ECB="https://data-api.ecb.europa.eu/service/data/MIR/M.GR+U2.B.L21+L22.A+F.R.A.2250.EUR.N?format=csvdata&detail=dataonly&startPeriod=2014-01";
+const EST="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&geo=EL&geo=EA20&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2014-01";
+const TAX=0.15;
+const MONTHS=["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιουν","Ιουλ","Αύγ","Σεπ","Οκτ","Νοε","Δεκ"];
+const mLabel=m=>MONTHS[+m.slice(5)-1]+" "+m.slice(0,4);
+const KEY={on:"dep_on",tm:"dep_1y"};
+let lastSummary="",pts=[],rateTouched=false,inflTouched=false;
+
+function latest(arr){for(let k=arr.length-1;k>=0;k--)if(arr[k]!=null)return{v:arr[k],m:FB.months[k],k};return null}
+function avg12(arr){const l=latest(arr);if(!l)return null;const v=arr.slice(Math.max(0,l.k-11),l.k+1).filter(x=>x!=null);return{v:v.reduce((a,b)=>a+b,0)/v.length,m:l.m,last:l.v}}
+function fillRate(){const t=$("type").value,l=latest(FB[KEY[t]+"_GR"]);if(l){$("rate").value=l.v;$("rateHint").textContent=`Μέσο επιτόκιο Ελλάδας, ${mLabel(l.m)} (ΕΚΤ). Βάλε το δικό σου αν το ξέρεις.`}rateTouched=false}
+function fillInfl(){const a=avg12(FB.inf_EL);if(a){$("infl").value=+a.v.toFixed(1);$("inflHint").textContent=`Μέσος όρος 12 μηνών έως ${mLabel(a.m)}. Ο τελευταίος ετήσιος πληθωρισμός είναι ${pct(a.last,1)}.`}inflTouched=false}
+function setQuick(){$("quick").innerHTML=[5000,10000,30000,100000].map(v=>`<button type="button" class="amt-btn" data-amt="${v}">${num(v)} €</button>`).join("");$("quick").querySelectorAll(".amt-btn").forEach(b=>b.addEventListener("click",()=>{$("amount").value=b.dataset.amt;calculate()}))}
+
+function readQuery(){
+  const p=new URLSearchParams(location.search);
+  if(KEY[p.get("type")])$("type").value=p.get("type");
+  const a=parseFloat(p.get("amount")),y=parseFloat(p.get("years")),r=parseFloat(p.get("rate")),i=parseFloat(p.get("infl"));
+  if(a>=0)$("amount").value=a;if(y>0)$("years").value=y;if(p.get("tax")==="0")$("tax").checked=false;
+  fillRate();fillInfl();
+  if(Number.isFinite(r)&&r>=0){$("rate").value=r;rateTouched=true;$("rateHint").textContent="Δικό σου επιτόκιο."}
+  if(Number.isFinite(i)){$("infl").value=i;inflTouched=true;$("inflHint").textContent="Δική σου υπόθεση για τον πληθωρισμό."}
+}
+
+function drawChart(t){
+  const dep=FB[KEY[t]+"_GR"],inf=FB.inf_EL,M=FB.months;
+  const x0=48,x1=620,yTop=18,yBot=180;
+  const vals=[...dep,...inf].filter(v=>v!=null);const body=$("chartBody");
+  if(!vals.length){body.innerHTML="";pts=[];return}
+  let lo=Math.min(0,...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.08||0.5;lo-=pad;hi+=pad;
+  const X=i=>x0+i*(x1-x0)/(M.length-1),Y=v=>yBot-(v-lo)/(hi-lo)*(yBot-yTop);
+  const path=s=>{let d="",on=false;s.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);on=true});return d};
+  let g="";const step=(hi-lo)>8?2:1;for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const y=Y(v);g+=`<line class="${v===0?"chart-base":"chart-grid"}" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/><text class="chart-lbl" x="${x0-6}" y="${y+4}" text-anchor="end">${num(v)}%</text>`}
+  M.forEach((m,i)=>{if(m.endsWith("-01")&&(+m.slice(0,4))%2===0)g+=`<text class="chart-lbl" x="${X(i)}" y="${yBot+16}" text-anchor="middle">${m.slice(0,4)}</text>`});
+  body.innerHTML=`${g}<path class="chart-line alt" d="${path(inf)}"/><path class="chart-line" d="${path(dep)}"/><line id="hl" x1="-9" x2="-9" y1="${yTop}" y2="${yBot}" stroke="#94a3b8" style="display:none"/>`;
+  pts=M.map((m,i)=>({x:X(i),m,d:dep[i],f:inf[i]}));
+  $("chartH").textContent=`Επιτόκιο (${t==="on"?"ταμιευτήριο/όψεως":"προθεσμιακή έως 1 έτος"}) και πληθωρισμός στην Ελλάδα`;
+  const ld=latest(dep),lf=latest(inf);$("chartHover").textContent=`Επιτόκιο ${ld?pct(ld.v,2)+" ("+mLabel(ld.m)+")":"—"} · πληθωρισμός ${lf?pct(lf.v,1)+" ("+mLabel(lf.m)+")":"—"}`;
+}
+
+function calculate(){
+  const t=$("type").value,A=parseFloat($("amount").value),N=parseFloat($("years").value),R=parseFloat($("rate").value),I=parseFloat($("infl").value),tax=$("tax").checked;
+  drawChart(t);
+  const res=$("result");res.classList.remove("warn");
+  if(!(A>0)||!(N>=1&&N<=30)||!(R>=0&&R<=20)||!(I>-5&&I<=30)){res.classList.add("warn");res.innerHTML="<strong>—</strong>Συμπλήρωσε ποσό μεγαλύτερο από 0, 1 έως 30 χρόνια, επιτόκιο 0 έως 20% και πληθωρισμό από −5% έως 30%.";$("kpiRow").hidden=true;lastSummary="";return}
+  const n=Math.round(N),rn=R/100*(tax?1-TAX:1),fin=A*Math.pow(1+rn,n),interest=fin-A,real=fin/Math.pow(1+I/100,n),lossVsToday=A-real;
+  const rr=((1+rn)/(1+I/100)-1)*100;
+  const ea=latest(FB[KEY[t]+"_U2"]);
+  const url=syncQuery({type:t,amount:A,years:n,rate:rateTouched?R:null,infl:inflTouched?I:null,tax:tax?null:0});
+  res.innerHTML=`<strong>${money(real,0)} σε σημερινές τιμές</strong>Σε ${num(n)} ${n===1?"χρόνο":"χρόνια"} τα ${money(A,0)} θα γίνουν <b>${money(fin)}</b> στον λογαριασμό${tax?" μετά τον φόρο":""}, αλλά θα αγοράζουν όσα αγοράζουν σήμερα ${money(real,0)}, αν ο πληθωρισμός μείνει στο ${pct(I,1)} τον χρόνο.<span>${ea?`Το αντίστοιχο μέσο επιτόκιο στην ευρωζώνη είναι ${pct(ea.v,2)} (${mLabel(ea.m)}). `:""}Τα επιτόκια και ο πληθωρισμός αλλάζουν. Ο υπολογισμός δείχνει τι θα γίνει αν μείνουν σταθερά.</span>`;
+  $("kpiRow").hidden=false;
+  $("kpi1").textContent=money(interest);$("kpi1s").textContent=tax?`μετά τον φόρο 15% (${money(interest/(1-TAX)*TAX)})`:"χωρίς παρακράτηση φόρου";
+  $("kpi2").textContent=pct(rr,2,true);$("kpi2s").textContent=`καθαρό επιτόκιο ${pct(rn*100,2)} − πληθωρισμός ${pct(I,1)}`;
+  $("kpi3").textContent=lossVsToday>0?money(lossVsToday,0):"καμία";$("kpi3s").textContent=lossVsToday>0?`${pct(lossVsToday/A*100,1)} του αρχικού ποσού`:`κέρδος ${money(-lossVsToday,0)} σε πραγματικούς όρους`;
+  lastSummary=`${money(A,0)} σε κατάθεση με ${pct(R,2)} για ${num(n)} ${n===1?"χρόνο":"χρόνια"}: ${money(fin)} στον λογαριασμό, ${money(real,0)} σε σημερινές τιμές με πληθωρισμό ${pct(I,1)} (πραγματική απόδοση ${pct(rr,2,true)}/χρόνο). ΕΚΤ & Eurostat · ${url}`;
+}
+
+setQuick();readQuery();calculate();
+$("type").addEventListener("change",()=>{fillRate();calculate()});
+["amount","years"].forEach(id=>$(id).addEventListener("input",calculate));
+$("tax").addEventListener("change",calculate);
+$("rate").addEventListener("input",()=>{rateTouched=true;$("rateHint").textContent="Δικό σου επιτόκιο.";calculate()});
+$("infl").addEventListener("input",()=>{inflTouched=true;$("inflHint").textContent="Δική σου υπόθεση για τον πληθωρισμό.";calculate()});
+document.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{const [t,a,y]=b.dataset.preset.split(",");$("type").value=t;$("amount").value=a;$("years").value=y;fillRate();if(!inflTouched)fillInfl();calculate()}));
+copyBind(()=>lastSummary);
+hoverChart("chart",()=>pts,p=>{const hl=$("hl");if(!hl)return;if(!p){hl.style.display="none";return}hl.setAttribute("x1",p.x);hl.setAttribute("x2",p.x);hl.style.display="block";
+  $("chartHover").textContent=`${mLabel(p.m)}: επιτόκιο ${p.d!=null?pct(p.d,2):"—"} · πληθωρισμός ${p.f!=null?pct(p.f,1):"—"}${p.d!=null&&p.f!=null?` · πραγματικό ${pct(((1+p.d/100)/(1+p.f/100)-1)*100,1,true)}`:""}`});
+
+Promise.allSettled([
+  fetch(ECB).then(r=>{if(!r.ok)throw 0;return r.text()}),
+  fetch(EST).then(r=>{if(!r.ok)throw 0;return r.json()})
+]).then(([e,s])=>{
+  let ok=[];const ser={};
+  if(e.status==="fulfilled"){const L=e.value.trim().split(/\r?\n/),h=L[0].split(","),iA=h.indexOf("REF_AREA"),iB=h.indexOf("BS_ITEM"),iM=h.indexOf("MATURITY_NOT_IRATE"),iT=h.indexOf("TIME_PERIOD"),iV=h.indexOf("OBS_VALUE");
+    for(const l of L.slice(1)){const c=l.split(",");if(!c[iV])continue;const im=c[iB]+"."+c[iM];const pre=im==="L21.A"?"dep_on_":im==="L22.F"?"dep_1y_":null;if(!pre)continue;(ser[pre+c[iA]]??={})[c[iT]]=+c[iV]}
+    if(ser.dep_on_GR&&ser.dep_1y_GR)ok.push("ΕΚΤ")}
+  if(s.status==="fulfilled"){const d=s.value,ids=d.id,size=d.size,cat={};ids.forEach(k=>{cat[k]=Object.entries(d.dimension[k].category.index).sort((a,b)=>a[1]-b[1]).map(x=>x[0])});
+    for(const [i,v] of Object.entries(d.value)){let n=+i;const pos={};for(let j=ids.length-1;j>=0;j--){pos[ids[j]]=cat[ids[j]][n%size[j]];n=Math.floor(n/size[j])}(ser[pos.geo==="EL"?"inf_EL":"inf_EA"]??={})[pos.time]=v}
+    if(ser.inf_EL)ok.push("Eurostat")}
+  if(!ok.length)throw 0;
+  const months=[...new Set([...FB.months,...Object.values(ser).flatMap(o=>Object.keys(o))])].filter(m=>m>="2014-01").sort();
+  const nf={months};for(const k of ["dep_on_GR","dep_1y_GR","dep_on_U2","dep_1y_U2","inf_EL","inf_EA"]){const src=ser[k];nf[k]=months.map(m=>src&&src[m]!=null?src[m]:(FB[k][FB.months.indexOf(m)]??null))}
+  FB=nf;if(!rateTouched)fillRate();if(!inflTouched)fillInfl();calculate();
+  $("sourceStatus").textContent=`Ζωντανά στοιχεία: ${ok.join(" και ")}.`;
+}).catch(()=>{$("sourceStatus").textContent=`Χρησιμοποιείται το ενσωματωμένο επίσημο αντίγραφο (ΕΚΤ έως ${mLabel(latest(FB.dep_on_GR).m)}, Eurostat έως ${mLabel(latest(FB.inf_EL).m)}).`});
+</script>
+</body>
+</html>
