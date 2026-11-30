@@ -787,7 +787,7 @@
     }
     .panel-tabs {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       background: var(--surface-container-low);
       border-bottom: var(--hairline);
     }
@@ -1204,6 +1204,21 @@
     .badge-icon { font-size: 1.4rem; line-height: 1.2; }
     .badge-name { font-size: 0.72rem; font-weight: 700; }
     .badge-desc { font-size: 0.62rem; color: var(--on-surface-variant); line-height: 1.25; }
+    /* Κύμα 3 */
+    .sq.hill::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px rgba(232, 185, 84, .55); pointer-events: none; }
+    .check-count { margin-left: 6px; font-family: var(--font-label); font-size: 0.72rem; font-weight: 700; color: var(--error); }
+    .explorer-box { display: flex; flex-direction: column; gap: 4px; }
+    .explorer-head { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; margin-bottom: 2px; }
+    .explorer-row { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: center; text-align: left; background: var(--background); border: var(--hairline); border-radius: var(--rounded); padding: 5px 8px; cursor: pointer; color: var(--on-surface); font: inherit; font-size: 0.78rem; }
+    .explorer-row:hover { border-color: var(--primary); }
+    .explorer-move { font-family: var(--font-label); font-weight: 700; }
+    .explorer-name { color: var(--on-surface-variant); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .explorer-count { font-family: var(--font-label); font-size: 0.7rem; color: var(--on-surface-variant); }
+    .op-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+    .learn-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 8px 6px; border: var(--hairline); border-radius: var(--rounded); background: var(--background); color: var(--on-surface); font: inherit; cursor: pointer; }
+    .learn-tile:hover { border-color: var(--primary); }
+    .learn-tile.got { border-color: var(--positive); }
+    .variant-group .seg-btn { font-size: 0.74rem; }
     .rc-headrow { font-family: var(--font-label); font-size: 0.66rem; text-transform: uppercase; color: var(--on-surface-variant); }
     .rc-row { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; font-size: 0.78rem; padding: 2px 0; border-bottom: var(--hairline); }
     .rc-row .rc-num { text-align: center; font-family: var(--font-label); font-variant-numeric: tabular-nums; }
@@ -1512,6 +1527,10 @@
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
             <span>Εμφάνιση</span>
           </button>
+          <button type="button" class="tab-btn" data-tab="learn" onclick="switchTab('learn')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+            <span>Μάθηση</span>
+          </button>
           <button type="button" class="tab-btn" data-tab="stats" onclick="switchTab('stats')">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span>Προφίλ</span>
@@ -1526,6 +1545,16 @@
               <div class="seg-group">
                 <button type="button" class="seg-btn active" id="mode-ai-btn" onclick="setGameMode('ai')">Εναντίον AI</button>
                 <button type="button" class="seg-btn" id="mode-2p-btn" onclick="setGameMode('2p')">2 Παίκτες (Τοπικό)</button>
+              </div>
+              <div class="field-group" style="margin-top:10px;">
+                <span class="field-label">Παραλλαγή</span>
+                <div class="seg-group variant-group">
+                  <button type="button" class="seg-btn variant-btn active" data-v="standard" onclick="setVariant('standard')">Κλασικό</button>
+                  <button type="button" class="seg-btn variant-btn" data-v="960" onclick="setVariant('960')">960</button>
+                  <button type="button" class="seg-btn variant-btn" data-v="koth" onclick="setVariant('koth')">Λόφος</button>
+                  <button type="button" class="seg-btn variant-btn" data-v="3check" onclick="setVariant('3check')">3 Σαχ</button>
+                </div>
+                <div class="elo-tier-caption" id="variant-caption">Κανονικοί κανόνες.</div>
               </div>
 
               <div id="ai-config-block" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
@@ -1615,12 +1644,22 @@
                 <button type="button" class="btn btn-sm" onclick="loadFromPgnInput()">Εισαγωγή PGN</button>
                 <button type="button" class="btn btn-sm" onclick="copyPgn()">Αντιγραφή PGN</button>
                 <button type="button" class="btn btn-sm" onclick="downloadPgn()">Λήψη .pgn</button>
+                <button type="button" class="btn btn-sm" onclick="shareLink('position')">🔗 Σύνδεσμος θέσης</button>
+                <button type="button" class="btn btn-sm" onclick="shareLink('game')">🔗 Σύνδεσμος παρτίδας</button>
+                <button type="button" class="btn btn-sm" onclick="exportPng()">🖼️ Εικόνα PNG</button>
+                <button type="button" class="btn btn-sm" onclick="exportGif()">🎞️ GIF παρτίδας</button>
               </div>
             </div>
           </div>
 
           <!-- TAB 2: ECO OPENINGS -->
           <div class="tab-pane" id="pane-openings">
+            <div class="well-box rush-box" id="trainer-box" style="display:none;"></div>
+            <div class="well-box" style="display:flex; flex-direction:column; gap:6px;">
+              <div class="daily-head"><span class="daily-title">🧭 Εξερευνητής Ανοιγμάτων</span><button type="button" class="btn btn-sm" onclick="trainRandomDue()">🎓 Τυχαία εξάσκηση</button></div>
+              <div id="explorer-box" class="explorer-box"></div>
+            </div>
+            <div class="catalog-desc" id="openings-count" style="text-align:right;"></div>
             <div class="field-group">
               <label class="field-label" for="opening-search">Αναζήτηση Ανοίγματος (ECO / Όνομα)</label>
               <input type="text" id="opening-search" class="input-ctrl" placeholder="π.χ. Σικελική, C50, Ινδική..." oninput="renderOpeningsList()">
@@ -1781,7 +1820,26 @@
                 <label for="chk-sound">Ήχοι Web Audio</label>
                 <input type="checkbox" id="chk-sound" checked onchange="updatePreference('soundEnabled', this.checked)">
               </div>
+              <div class="toggle-row">
+                <label for="chk-voice">Εκφώνηση κινήσεων (ελληνικά)</label>
+                <input type="checkbox" id="chk-voice" onchange="updatePreference('voice', this.checked)">
+              </div>
             </div>
+          </div>
+
+          <!-- TAB 7: LEARN (μαθήματα, φινάλε) -->
+          <div class="tab-pane" id="pane-learn">
+            <div class="well-box rush-box" id="learn-active" style="display:none;"></div>
+            <div class="catalog-desc" id="learn-summary"></div>
+            <div>
+              <div class="section-label">Μαθήματα για αρχάριους</div>
+              <div class="badges-grid" id="lessons-list"></div>
+            </div>
+            <div>
+              <div class="section-label">Φινάλε εναντίον Stockfish</div>
+              <div class="badges-grid" id="endgames-list"></div>
+            </div>
+            <p class="catalog-desc">Για εξάσκηση ανοιγμάτων δείτε την καρτέλα «Ανοίγματα» (κουμπιά 🎓 σε κάθε άνοιγμα).</p>
           </div>
 
           <!-- TAB 6: PROFILE & STATS -->
@@ -1980,6 +2038,228 @@
       { eco: `E80`, fam: `E`, name: `Βασιλική Ινδική: Σύστημα Sämisch`, san: [`d4`, `Nf6`, `c4`, `g6`, `Nc3`, `Bg7`, `e4`, `d6`, `f3`], desc: `Πανίσχυρο κέντρο των Λευκών που θωρακίζει το e4.` }
     ];
 
+    // Επέκταση (Κύμα 3): ~200 ανοίγματα, βαριάντες και κλασικές παγίδες. Μορφή: [ECO, όνομα, κινήσεις SAN, περιγραφή].
+    const ECO_EXTRA = [
+      // Κόμβοι-σταυροδρόμια για τον εξερευνητή
+      ["B00", "Άνοιγμα Βασιλικού Πιονιού (1.e4)", "e4", "Η πιο δημοφιλής πρώτη κίνηση: κέντρο και ελεύθεροι αξιωματικός-βασίλισσα."],
+      ["A40", "Άνοιγμα Πιονιού Βασίλισσας (1.d4)", "d4", "Στρατηγική πρώτη κίνηση με προστατευμένο κεντρικό πιόνι."],
+      ["C40", "Ανοιχτή: 2.Nf3", "e4 e5 Nf3", "Η κλασική ανάπτυξη με επίθεση στο e5."],
+      ["C44", "Ανοιχτή: 2...Nc6", "e4 e5 Nf3 Nc6", "Η πιο φυσική υπεράσπιση του e5 — σταυροδρόμι για Ιταλική, Ισπανική, Σκωτσέζικη."],
+      ["B27", "Σικελική: 2.Nf3", "e4 c5 Nf3", "Η κύρια οδός προς την Ανοιχτή Σικελική."],
+      ["B50", "Σικελική: 2...d6", "e4 c5 Nf3 d6", "Προετοιμάζει Najdorf, Δράκοντα, Scheveningen και Κλασική."],
+      ["B54", "Ανοιχτή Σικελική: 4...Nf6", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "Πίεση στο e4 πριν τα Μαύρα διαλέξουν σύστημα."],
+      ["B54", "Ανοιχτή Σικελική: 5.Nc3", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3", "Η θέση-κλειδί: ...a6 (Najdorf), ...g6 (Δράκων), ...e6, ...Nc6."],
+      ["C00", "Γαλλική: 2.d4 d5", "e4 e6 d4 d5", "Τα Λευκά διαλέγουν: Προώθηση, Ανταλλαγή, Tarrasch ή 3.Nc3."],
+      ["B12", "Caro-Kann: 2.d4 d5", "e4 c6 d4 d5", "Σταυροδρόμι: Προώθηση, Ανταλλαγή, 3.Nc3 ή Fantasy."],
+      ["D00", "Παρτίδα Πιονιού Βασίλισσας (1.d4 d5)", "d4 d5", "Συμμετρικό κέντρο — συνήθως ακολουθεί το Γκαμπί Βασίλισσας."],
+      ["A50", "Ινδικές Άμυνες: 2.c4", "d4 Nf6 c4", "Τα Λευκά διεκδικούν το d5· τα Μαύρα διαλέγουν ...e6, ...g6 ή ...c5."],
+      ["E00", "Ινδικές Άμυνες: 2...e6", "d4 Nf6 c4 e6", "Οδηγεί σε Νιμζοϊνδική, Ινδική Βασίλισσας ή Καταλανικό."],
+      ["E61", "Βασιλική Ινδική: 3.Nc3", "d4 Nf6 c4 g6 Nc3", "Τα Μαύρα επιλέγουν Βασιλική Ινδική (...Bg7) ή Grünfeld (...d5)."],
+      ["A00", "Ματ του Ανόητου (παγίδα)", "f3 e5 g4 Qh4#", "Το συντομότερο δυνατό ματ: ποτέ μην αποδυναμώνετε τη διαγώνιο e1-h4."],
+      ["A00", "Γκαμπί Grob", "g4", "Εκκεντρικό άνοιγμα με άμεση πίεση στη μεγάλη διαγώνιο."],
+      ["A00", "Άνοιγμα Van Geet (Dunst)", "Nc3", "Ευέλικτη ανάπτυξη που μπορεί να μεταβεί σε πολλά συστήματα."],
+      ["A01", "Nimzowitsch-Larsen: Κλασική", "b3 e5 Bb2 Nc6", "Τα Μαύρα καταλαμβάνουν το κέντρο, τα Λευκά το πιέζουν από μακριά."],
+      ["A02", "Bird: Γκαμπί From", "f4 e5", "Τα Μαύρα θυσιάζουν πιόνι για ταχεία επίθεση στον βασιλιά."],
+      ["A03", "Bird: Ολλανδική Βαριάντα", "f4 d5", "Τα Μαύρα παίζουν μια «Ολλανδική με αντίστροφα χρώματα»."],
+      ["A04", "Réti: Σικελική Αντιστροφή", "Nf3 c5", "Ευέλικτη απάντηση που μπορεί να καταλήξει σε Σικελική ή Αγγλικό."],
+      ["A05", "Réti: 1...Nf6", "Nf3 Nf6", "Συμμετρικές ευέλικτες αναπτύξεις."],
+      ["A07", "Βασιλική Ινδική Επίθεση", "Nf3 d5 g3", "Σύστημα φιανκέτο με τα Λευκά: Bg2, O-O, d3, e4."],
+      ["A07", "Βασιλική Ινδική Επίθεση vs Γαλλική", "e4 e6 d3 d5 Nd2", "Τα Λευκά αποφεύγουν τη θεωρία της Γαλλικής με σχήμα KIA."],
+      ["A08", "Βασιλική Ινδική Επίθεση: Κύρια", "Nf3 d5 g3 c5 Bg2", "Τα Μαύρα καταλαμβάνουν χώρο, τα Λευκά ετοιμάζουν e4."],
+      ["A10", "Αγγλικό: Ολλανδική Αντιστροφή", "c4 f5", "Τα Μαύρα παίζουν Ολλανδικό σχήμα απέναντι στο Αγγλικό."],
+      ["A13", "Αγγλικό: 1...e6", "c4 e6", "Ευέλικτη απάντηση που οδηγεί σε δομές Γκαμπί Βασίλισσας."],
+      ["A15", "Αγγλοϊνδική Άμυνα", "c4 Nf6", "Η πιο συνηθισμένη απάντηση: ευελιξία για Ινδικά σχήματα."],
+      ["A16", "Αγγλικό: Αγγλο-Grünfeld", "c4 Nf6 Nc3 d5", "Σχήμα Grünfeld απέναντι στο Αγγλικό."],
+      ["A17", "Αγγλικό: Εξαγωνική Βαριάντα", "c4 Nf6 Nc3 e6", "Προετοιμάζει Bb4 ή d5 με δομές Νιμζοϊνδικής."],
+      ["A21", "Αγγλικό: 2.Nc3 e5", "c4 e5 Nc3", "Η κύρια μορφή της Αντίστροφης Σικελικής."],
+      ["A22", "Αγγλικό: Δύο Ίππων", "c4 e5 Nc3 Nf6", "Τα Μαύρα αναπτύσσονται γρήγορα και πιέζουν το d4."],
+      ["A25", "Αγγλικό: Κλειστή Αντίστροφη Σικελική", "c4 e5 Nc3 Nc6 g3", "Φιανκέτο g2 με μάχη για το τετράγωνο d5."],
+      ["A28", "Αγγλικό: Τεσσάρων Ίππων", "c4 e5 Nc3 Nc6 Nf3 Nf6", "Κλασική, ισορροπημένη ανάπτυξη και των δύο πλευρών."],
+      ["A30", "Αγγλικό: Συμμετρική Βαριάντα", "c4 c5", "Τα Μαύρα αντιγράφουν το πρώτο πιόνι των Λευκών."],
+      ["A34", "Συμμετρική: 2.Nc3", "c4 c5 Nc3", "Τα Λευκά ελέγχουν το d5 και ετοιμάζουν g3."],
+      ["A36", "Συμμετρική: Σχήμα Botvinnik", "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4", "Πιόνια c4-e4 που «κλειδώνουν» το d5."],
+      ["A40", "Αγγλική Άμυνα (1.d4 b6)", "d4 b6", "Φιανκέτο b7 με πίεση στο e4."],
+      ["A40", "Άμυνα Βασίλισσας: 1...e6", "d4 e6", "Ευέλικτη κίνηση που κρατά πολλές επιλογές (Γαλλική, Ολλανδική, QGD)."],
+      ["A41", "Μοντέρνα Άμυνα vs 1.d4", "d4 d6", "Υπερμοντέρνα προσέγγιση με ...e5 ή ...g6."],
+      ["A43", "Παλιά Μπενόνι", "d4 c5", "Άμεση πρόκληση στο κέντρο με πιόνι c."],
+      ["A45", "Πιόνι Βασίλισσας: 1...Nf6", "d4 Nf6", "Η πιο ευέλικτη απάντηση στο 1.d4."],
+      ["A45", "Σύστημα Λονδίνου vs 1...Nf6", "d4 Nf6 Bf4", "Το Λονδίνο χωρίς Nf3: γρήγορο Bf4 και e3."],
+      ["A46", "Επίθεση Torre", "d4 Nf6 Nf3 e6 Bg5", "Κάρφωμα του Nf6 με σταθερό σχήμα e3-c3."],
+      ["A48", "Λονδίνο vs Βασιλική Ινδική", "d4 Nf6 Nf3 g6 Bf4", "Ήσυχο αλλά αιχμηρό σύστημα απέναντι στο φιανκέτο."],
+      ["A51", "Γκαμπί Βουδαπέστης", "d4 Nf6 c4 e5", "Τα Μαύρα θυσιάζουν πιόνι για γρήγορο παιχνίδι κομματιών."],
+      ["A52", "Βουδαπέστη: 3...Ng4", "d4 Nf6 c4 e5 dxe5 Ng4", "Ο ίππος επιστρέφει το πιόνι πιέζοντας το e5."],
+      ["A53", "Παλιά Ινδική Άμυνα", "d4 Nf6 c4 d6", "Στέρεη δομή με ...e5 χωρίς φιανκέτο."],
+      ["A56", "Άμυνα Μπενόνι", "d4 Nf6 c4 c5", "Τα Μαύρα προκαλούν d5 για ανισόρροπες δομές."],
+      ["A57", "Γκαμπί Benko (Βόλγα)", "d4 Nf6 c4 c5 d5 b5", "Θυσία πιονιού για μακροχρόνια πίεση στις στήλες a και b."],
+      ["A60", "Μοντέρνα Μπενόνι", "d4 Nf6 c4 c5 d5 e6", "Οξύ παιχνίδι με πλειοψηφία πιονιών στις αντίθετες πτέρυγες."],
+      ["A70", "Μοντέρνα Μπενόνι: Κλασική", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3", "Η κύρια γραμμή: κέντρο λευκών vs πλευρά c μαύρων."],
+      ["A81", "Ολλανδική: Φιανκέτο", "d4 f5 g3", "Τα Λευκά παίζουν g3/Bg2 κατά του αδύνατου e6."],
+      ["A83", "Ολλανδική: Γκαμπί Staunton", "d4 f5 e4", "Αιχμηρή θυσία πιονιού για ανάπτυξη και επίθεση."],
+      ["A84", "Ολλανδική: 2.c4", "d4 f5 c4", "Η κύρια οδός με έλεγχο του e4 από τα Λευκά."],
+      ["A87", "Ολλανδική: Λένινγκραντ", "d4 f5 c4 Nf6 g3 g6 Bg2 Bg7 Nf3", "Συνδυασμός Ολλανδικής και Βασιλικής Ινδικής."],
+      ["A90", "Ολλανδική: Stonewall", "d4 f5 c4 Nf6 g3 e6 Bg2 d5", "Πέτρινος τοίχος πιονιών c6-d5-e6-f5 και έλεγχος του e4."],
+
+      ["B00", "Άμυνα Owen", "e4 b6", "Φιανκέτο b7 που πιέζει το e4 από νωρίς."],
+      ["B00", "Άμυνα St. George", "e4 a6", "Εκκεντρική προετοιμασία για ...b5 και Bb7."],
+      ["B01", "Σκανδιναβική: 3...Qd6", "e4 d5 exd5 Qxd5 Nc3 Qd6", "Μοντέρνα μορφή: η βασίλισσα είναι ασφαλής και ευέλικτη."],
+      ["B01", "Σκανδιναβική: 3...Qa5", "e4 d5 exd5 Qxd5 Nc3 Qa5", "Κλασική μορφή με κάρφωμα του Nc3."],
+      ["B01", "Σκανδιναβική: 2...Nf6", "e4 d5 exd5 Nf6", "Τα Μαύρα επανακτούν το πιόνι με τον ίππο."],
+      ["B03", "Alekhine: Τεσσάρων Πιονιών", "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4", "Τα Λευκά καταλαμβάνουν όλο το κέντρο — ή υπερεκτείνονται;"],
+      ["B04", "Alekhine: Μοντέρνα", "e4 Nf6 e5 Nd5 d4 d6 Nf3", "Η πιο ήρεμη και δημοφιλής αντιμετώπιση."],
+      ["B07", "Pirc: Επίθεση 150", "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2", "Be3-Qd2 και επίθεση με h4 ή αλλαγή του Bg7."],
+      ["B08", "Pirc: Κλασική", "e4 d6 d4 Nf6 Nc3 g6 Nf3", "Ήρεμη ανάπτυξη και κράτηση κέντρου."],
+      ["B09", "Pirc: Αυστριακή Επίθεση", "e4 d6 d4 Nf6 Nc3 g6 f4", "Τρία κεντρικά πιόνια για άμεση επίθεση."],
+      ["B10", "Caro-Kann: Δύο Ίππων", "e4 c6 Nc3 d5 Nf3", "Ευέλικτη ανάπτυξη χωρίς άμεσο d4."],
+      ["B12", "Caro-Kann Προώθηση: Short", "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2", "Σύγχρονη ήρεμη προσέγγιση με c3/O-O."],
+      ["B12", "Caro-Kann: Fantasy", "e4 c6 d4 d5 f3", "Τα Λευκά στηρίζουν το e4 με πιόνι — αιχμηρό και σπάνιο."],
+      ["B13", "Caro-Kann: Ανταλλαγής", "e4 c6 d4 d5 exd5 cxd5", "Συμμετρική δομή με ήπιο πλεονέκτημα για τα Λευκά."],
+      ["B14", "Caro-Kann: Επίθεση Panov", "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3", "Απομονωμένο πιόνι βασίλισσας και ενεργό παιχνίδι."],
+      ["B15", "Caro-Kann: 3.Nc3", "e4 c6 d4 d5 Nc3", "Η κύρια οδός της Caro-Kann."],
+      ["B17", "Caro-Kann: Steinitz (Karpov)", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7", "Προετοιμάζει ...Ngf6 χωρίς διπλά πιόνια."],
+      ["B18", "Caro-Kann: Κλασική", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5", "Ο αξιωματικός βγαίνει πριν το ...e6."],
+      ["B21", "Σικελική: Γκαμπί Smith-Morra", "e4 c5 d4 cxd4 c3", "Θυσία πιονιού για ανάπτυξη και ανοιχτές στήλες."],
+      ["B21", "Σικελική: Επίθεση Grand Prix", "e4 c5 Nc3 Nc6 f4", "Επιθετικό σχήμα με f4 και Bc4/Bb5."],
+      ["B22", "Alapin: 2...d5", "e4 c5 c3 d5", "Άμεση κεντρική αντίδραση απέναντι στο c3."],
+      ["B23", "Σικελική: Κλειστή", "e4 c5 Nc3 Nc6 g3", "Αργή ανάπτυξη και επίθεση στην πτέρυγα του βασιλιά."],
+      ["B27", "Σικελική: 2...g6 (Hyper-Accelerated)", "e4 c5 Nf3 g6", "Άμεσο φιανκέτο πριν το Nc6."],
+      ["B30", "Σικελική: 2...Nc6", "e4 c5 Nf3 Nc6", "Κλασική ανάπτυξη που πιέζει το d4."],
+      ["B31", "Σικελική: Rossolimo", "e4 c5 Nf3 Nc6 Bb5", "Αποφυγή της Ανοιχτής Σικελικής με ήρεμη πίεση."],
+      ["B32", "Σικελική: Kalashnikov", "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5", "Άμεσο ...e5 που διώχνει τον ίππο."],
+      ["B33", "Σικελική: Sveshnikov", "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5", "Δυναμική: τρύπα στο d5 έναντι ενεργών κομματιών."],
+      ["B35", "Σικελική: Επιταχυνόμενος Δράκων", "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6", "Ο Δράκων χωρίς ...d6, για γρήγορο ...d5."],
+      ["B40", "Σικελική: 2...e6", "e4 c5 Nf3 e6", "Ευέλικτη Γαλλική δομή μέσα στη Σικελική."],
+      ["B41", "Σικελική: Kan (Paulsen)", "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6", "Ευέλικτο σχήμα με ...Qc7 και ...b5."],
+      ["B44", "Σικελική: Taimanov", "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6", "Ανάπτυξη με πίεση στον Nd4."],
+      ["B45", "Σικελική: Τεσσάρων Ίππων", "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6", "Ενεργό παιχνίδι με ...Bb4."],
+      ["B51", "Σικελική: Μόσχας (3.Bb5+)", "e4 c5 Nf3 d6 Bb5+", "Ασφαλής ανάπτυξη με ανταλλαγή αξιωματικών."],
+      ["B56", "Σικελική: Κλασική", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6", "Ο ίππος c6 πιέζει το κέντρο."],
+      ["B60", "Σικελική: Richter-Rauzer", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5", "Bg5 και Qd2 με μεγάλο ροκέ."],
+      ["B70", "Σικελική: Δράκων", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6", "Φιανκέτο g7 που «φτύνει φωτιά» στη μεγάλη διαγώνιο."],
+      ["B76", "Δράκων: Γιουγκοσλαβική Επίθεση", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2", "Αντίθετα ροκέ και αγώνας ταχύτητας επιθέσεων."],
+      ["B80", "Σικελική: Scheveningen", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6", "Μικρό αλλά σταθερό κέντρο d6-e6."],
+      ["B81", "Scheveningen: Επίθεση Keres", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4", "Άμεσο g4-g5 για να διώξει τον Nf6."],
+      ["B90", "Najdorf: Αγγλική Επίθεση", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3", "Be3, f3, Qd2 και g4: το σύγχρονο τέρας."],
+      ["B92", "Najdorf: 6.Be2", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2", "Κλασική, θετική προσέγγιση με μικρό ροκέ."],
+      ["B96", "Najdorf: 6.Bg5", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5", "Η πιο αιχμηρή κύρια γραμμή."],
+      ["B97", "Najdorf: Δηλητηριασμένο Πιόνι", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6", "Η βασίλισσα αρπάζει το b2 — θρυλική θεωρία."],
+
+      ["C01", "Γαλλική: Ανταλλαγής", "e4 e6 d4 d5 exd5 exd5", "Συμμετρική δομή με ανοιχτή στήλη e."],
+      ["C02", "Γαλλική Προώθηση: 5...Qb6", "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6", "Τα Μαύρα συγκεντρώνουν πίεση στο d4."],
+      ["C03", "Γαλλική: Tarrasch", "e4 e6 d4 d5 Nd2", "Αποφεύγει το κάρφωμα ...Bb4."],
+      ["C07", "Tarrasch: 3...c5", "e4 e6 d4 d5 Nd2 c5", "Άμεσο χτύπημα στο κέντρο, συχνά με απομονωμένο πιόνι."],
+      ["C10", "Γαλλική: Rubinstein", "e4 e6 d4 d5 Nc3 dxe4", "Στέρεη ανταλλαγή στο κέντρο."],
+      ["C11", "Γαλλική: Steinitz", "e4 e6 d4 d5 Nc3 Nf6 e5", "Ο ίππος διώχνεται, τα Λευκά κερδίζουν χώρο."],
+      ["C12", "Γαλλική: McCutcheon", "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4", "Αντικάρφωμα με ...Bb4 — αιχμηρές επιπλοκές."],
+      ["C13", "Γαλλική: Κλασική 4.Bg5 Be7", "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7", "Ξεκαρφώνει τον ίππο με στέρεο παιχνίδι."],
+      ["C15", "Γαλλική: Winawer", "e4 e6 d4 d5 Nc3 Bb4", "Κάρφωμα του Nc3 και πίεση στο e4."],
+      ["C18", "Winawer: Κύρια Γραμμή", "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3", "Ζεύγος αξιωματικών έναντι χαλασμένης δομής."],
+      ["C20", "Ματ του Σχολιάρη (παγίδα)", "e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#", "Η κλασική παγίδα για αρχάριους: προστατέψτε το f7!"],
+      ["C21", "Κεντρική Παρτίδα", "e4 e5 d4 exd4 Qxd4", "Η βασίλισσα βγαίνει νωρίς στο κέντρο."],
+      ["C21", "Γκαμπί Δανίας", "e4 e5 d4 exd4 c3", "Θυσία έως και δύο πιονιών για καταιγιστική ανάπτυξη."],
+      ["C24", "Αξιωματικού: Βερολινέζικη", "e4 e5 Bc4 Nf6", "Άμεση αντεπίθεση στο e4."],
+      ["C25", "Γκαμπί της Βιέννης", "e4 e5 Nc3 Nf6 f4", "Γκαμπί Βασιλιά με προετοιμασία Nc3."],
+      ["C25", "Βιέννη: 2...Nc6", "e4 e5 Nc3 Nc6", "Συμμετρική ανάπτυξη απέναντι στη Βιέννη."],
+      ["C30", "Μη Αποδεκτό Γκαμπί Βασιλιά", "e4 e5 f4 Bc5", "Ο αξιωματικός εμποδίζει το ροκέ των Λευκών."],
+      ["C31", "Αντιγκαμπί Falkbeer", "e4 e5 f4 d5", "Αντεπίθεση στο κέντρο αντί για αποδοχή."],
+      ["C33", "Αποδεκτό Γκαμπί Βασιλιά", "e4 e5 f4 exf4", "Ρομαντικό σκάκι: τα Μαύρα κρατούν το πιόνι."],
+      ["C34", "Γκαμπί Ίππου Βασιλιά", "e4 e5 f4 exf4 Nf3", "Η κύρια συνέχεια: ανάπτυξη και πίεση στο f4."],
+      ["C39", "Γκαμπί Βασιλιά: Kieseritzky", "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5", "Υψηλή τακτική ένταση γύρω από τα πιόνια της πτέρυγας."],
+      ["C40", "Λετονικό Γκαμπί", "e4 e5 Nf3 f5", "Ριψοκίνδυνη αντεπίθεση στην πτέρυγα του βασιλιά."],
+      ["C40", "Γκαμπί Ελεφάντων", "e4 e5 Nf3 d5", "Άμεση θυσία στο κέντρο από τα Μαύρα."],
+      ["C41", "Άμυνα Philidor", "e4 e5 Nf3 d6", "Στέρεη αλλά παθητική υπεράσπιση του e5."],
+      ["C41", "Philidor: Hanham", "e4 e5 Nf3 d6 d4 Nd7", "Κρατά το σημείο e5 με ελαστική δομή."],
+      ["C41", "Παγίδα Légal", "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#", "Θυσία βασίλισσας και ματ με τρία ελαφρά κομμάτια."],
+      ["C42", "Petrov: Κλασική", "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4", "Συμμετρική, εξαιρετικά στέρεη ισορροπία."],
+      ["C43", "Petrov: Steinitz (3.d4)", "e4 e5 Nf3 Nf6 d4", "Άνοιγμα του κέντρου αντί για αρπαγή του e5."],
+      ["C44", "Γκαμπί Ponziani", "e4 e5 Nf3 Nc6 c3", "Προετοιμάζει d4 για ιδανικό κέντρο."],
+      ["C44", "Σκωτσέζικο Γκαμπί", "e4 e5 Nf3 Nc6 d4 exd4 Bc4", "Ανάπτυξη αντί για άμεση επανάκτηση."],
+      ["C45", "Σκωτσέζικη: Κύρια", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4", "Ανοιχτό κέντρο και ελεύθερα κομμάτια."],
+      ["C45", "Σκωτσέζικη: Mieses", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5", "Χώρος για τα Λευκά έναντι ζεύγους αξιωματικών."],
+      ["C46", "Παρτίδα Τριών Ίππων", "e4 e5 Nf3 Nc6 Nc3", "Απλή, υγιής ανάπτυξη."],
+      ["C47", "Παρτίδα Τεσσάρων Ίππων", "e4 e5 Nf3 Nc6 Nc3 Nf6", "Κλασική συμμετρία και γρήγορη ανάπτυξη."],
+      ["C47", "Τεσσάρων Ίππων: Σκωτσέζικη", "e4 e5 Nf3 Nc6 Nc3 Nf6 d4", "Ανοίγει το κέντρο με 4.d4."],
+      ["C48", "Τεσσάρων Ίππων: Ισπανική", "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5", "Πίεση στον υπερασπιστή του e5."],
+      ["C50", "Ιταλική: Ουγγρική Άμυνα", "e4 e5 Nf3 Nc6 Bc4 Be7", "Ήσυχη, αμυντική ανάπτυξη."],
+      ["C50", "Giuoco Piano", "e4 e5 Nf3 Nc6 Bc4 Bc5", "Το «ήρεμο παιχνίδι»: αξιωματικοί προς f7 και f2."],
+      ["C51", "Γκαμπί Evans", "e4 e5 Nf3 Nc6 Bc4 Bc5 b4", "Θυσία πιονιού για γρήγορο c3-d4."],
+      ["C53", "Giuoco Piano: 4.c3", "e4 e5 Nf3 Nc6 Bc4 Bc5 c3", "Προετοιμάζει το d4 για ιδανικό κέντρο."],
+      ["C54", "Giuoco Pianissimo", "e4 e5 Nf3 Nc6 Bc4 Bc5 d3", "Αργό στρατηγικό παιχνίδι — δημοφιλές στην ελίτ."],
+      ["C55", "Δύο Ίππων: 4.d3", "e4 e5 Nf3 Nc6 Bc4 Nf6 d3", "Στέρεη προστασία του e4 χωρίς επιπλοκές."],
+      ["C57", "Δύο Ίππων: Traxler", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5", "Αντεπίθεση με θυσία στο f2."],
+      ["C57", "Δύο Ίππων: Fried Liver", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7", "Θυσία ίππου για επίθεση στον εκτεθειμένο βασιλιά."],
+      ["C58", "Δύο Ίππων: 5...Na5", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5", "Η σωστή απάντηση: πιόνι για ανάπτυξη."],
+      ["C50", "Παγίδα Blackburne Shilling", "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#", "Η άπληστη αρπαγή του e5 οδηγεί σε ματ."],
+      ["C62", "Ισπανική: Άμυνα Steinitz", "e4 e5 Nf3 Nc6 Bb5 d6", "Παλιά, στέρεη υπεράσπιση του e5."],
+      ["C63", "Ισπανική: Γκαμπί Schliemann", "e4 e5 Nf3 Nc6 Bb5 f5", "Αιχμηρή αντεπίθεση στην πτέρυγα του βασιλιά."],
+      ["C64", "Ισπανική: Κλασική Άμυνα", "e4 e5 Nf3 Nc6 Bb5 Bc5", "Ενεργός αξιωματικός στο c5."],
+      ["C67", "Βερολίνου: Φινάλε", "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8", "Το διάσημο «τείχος του Βερολίνου»."],
+      ["C68", "Ισπανική: Ανταλλαγής", "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6", "Χαλασμένη δομή μαύρων έναντι ζεύγους αξιωματικών."],
+      ["C70", "Ισπανική: 3...a6 (Morphy)", "e4 e5 Nf3 Nc6 Bb5 a6", "Η κύρια απάντηση: ρωτάει τον αξιωματικό τι θέλει."],
+      ["C78", "Ισπανική: Αρχάγγελσκ", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7", "Ενεργό φιανκέτο b7 με πίεση στο e4."],
+      ["C80", "Ανοιχτή Ισπανική", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4", "Τα Μαύρα παίρνουν το e4 για ελεύθερο παιχνίδι."],
+      ["C84", "Κλειστή Ισπανική", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7", "Η μεγάλη στρατηγική κύρια γραμμή."],
+      ["C88", "Κλειστή Ισπανική: 7...O-O", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O", "Ετοιμάζει την Επίθεση Marshall."],
+      ["C89", "Ισπανική: Επίθεση Marshall", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5", "Θρυλική θυσία πιονιού για επίθεση στον βασιλιά."],
+      ["C92", "Ισπανική: Zaitsev", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7", "Πίεση στο e4 με τον αξιωματικό b7."],
+      ["C95", "Ισπανική: Breyer", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8", "Ο ίππος γυρίζει στο d7 για ευέλικτη δομή."],
+      ["C96", "Ισπανική: Chigorin", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5", "Χώρος στην πτέρυγα της βασίλισσας."],
+
+      ["D00", "Λονδίνο: 2.Bf4", "d4 d5 Bf4", "Το Λονδίνο σε καθαρή μορφή."],
+      ["D00", "Jobava London", "d4 d5 Nc3 Nf6 Bf4", "Επιθετικό Λονδίνο με Nc3 και Nb5."],
+      ["D01", "Επίθεση Veresov", "d4 d5 Nc3 Nf6 Bg5", "Γρήγορη ανάπτυξη και πίεση στον Nf6."],
+      ["D04", "Σύστημα Colle", "d4 d5 Nf3 Nf6 e3", "Ήσυχη πυραμίδα και αργότερα e4."],
+      ["D05", "Colle-Zukertort", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3", "Φιανκέτο b2 στοχεύει τον βασιλιά."],
+      ["D06", "Γκαμπί Βασίλισσας: Marshall Άμυνα", "d4 d5 c4 Nf6", "Πρόωρη ανάπτυξη ίππου — αμφίβολη θεωρητικά."],
+      ["D07", "Άμυνα Chigorin", "d4 d5 c4 Nc6", "Κομμάτια πρώτα, πιόνια μετά."],
+      ["D08", "Αντιγκαμπί Albin", "d4 d5 c4 e5", "Αντιθυσία που σφηνώνει πιόνι στο d4."],
+      ["D08", "Παγίδα Lasker (Albin)", "d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+", "Υποπροαγωγή σε ίππο με σαχ!"],
+      ["D11", "Σλαβική: 3.Nf3", "d4 d5 c4 c6 Nf3", "Ευέλικτη ανάπτυξη των Λευκών."],
+      ["D13", "Σλαβική: Ανταλλαγής", "d4 d5 c4 c6 cxd5 cxd5", "Συμμετρική δομή — συχνά ήσυχη."],
+      ["D15", "Σλαβική: Chebanenko", "d4 d5 c4 c6 Nf3 Nf6 Nc3 a6", "Ευέλικτο ...a6 με ιδέα ...b5."],
+      ["D17", "Σλαβική: Τσεχική", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5", "Ο αξιωματικός βγαίνει πριν το ...e6."],
+      ["D20", "Αποδεκτό Γκαμπί: 3.e4", "d4 d5 c4 dxc4 e4", "Το πιο φιλόδοξο: πλήρες κέντρο."],
+      ["D21", "Αποδεκτό Γκαμπί: 3.Nf3", "d4 d5 c4 dxc4 Nf3", "Η κλασική, ήρεμη επανάκτηση."],
+      ["D27", "Αποδεκτό Γκαμπί: Κλασική", "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5", "Συμμετρικές δομές με ενεργά κομμάτια."],
+      ["D31", "Γκαμπί Βασίλισσας: 3.Nc3", "d4 d5 c4 e6 Nc3", "Η κύρια συνέχεια απέναντι στο ...e6."],
+      ["D32", "Άμυνα Tarrasch", "d4 d5 c4 e6 Nc3 c5", "Ενεργά κομμάτια έναντι απομονωμένου πιονιού."],
+      ["D37", "QGD: 5.Bf4", "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4", "Σύγχρονη, πιεστική προσέγγιση."],
+      ["D38", "Άμυνα Ragozin", "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4", "Συνδυασμός QGD και Νιμζοϊνδικής."],
+      ["D41", "Ημι-Tarrasch", "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5", "Άμεση κεντρική αντίδραση με ...c5."],
+      ["D43", "Ημισλαβική", "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6", "Το «τρίγωνο» c6-d5-e6 με πολλές βαριάντες."],
+      ["D44", "Ημισλαβική: Botvinnik", "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4", "Μία από τις πιο πολύπλοκες γραμμές του σκακιού."],
+      ["D45", "Ημισλαβική: 5.e3", "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3", "Ήσυχη, θετική κύρια γραμμή."],
+      ["D47", "Ημισλαβική: Meran", "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5", "Χώρος στην πτέρυγα της βασίλισσας με ...b5."],
+      ["D53", "QGD: 4.Bg5", "d4 d5 c4 e6 Nc3 Nf6 Bg5", "Κάρφωμα του ίππου — η κλασική μάχη."],
+      ["D58", "QGD: Tartakower", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6", "Φιανκέτο b7 — αγαπημένη άμυνα των παγκόσμιων πρωταθλητών."],
+      ["D78", "Grünfeld: Φιανκέτο", "d4 Nf6 c4 g6 g3 d5", "Τα Λευκά αντιμετωπίζουν τη Grünfeld με Bg2."],
+      ["D85", "Grünfeld: Ανταλλαγής", "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3", "Μεγάλο κέντρο λευκών υπό συνεχή πίεση."],
+      ["D96", "Grünfeld: Ρωσικό Σύστημα", "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3", "Η βασίλισσα πιέζει το d5."],
+
+      ["E01", "Καταλανικό: Κλειστό", "d4 Nf6 c4 e6 g3 d5 Bg2 Be7", "Τα Μαύρα κρατούν το πιόνι d5."],
+      ["E11", "Άμυνα Bogo-Indian", "d4 Nf6 c4 e6 Nf3 Bb4+", "Ήσυχο σαχ και απλή ανάπτυξη."],
+      ["E12", "Ινδική Βασίλισσας: Petrosian", "d4 Nf6 c4 e6 Nf3 b6 a3", "Αποτρέπει το ...Bb4 για να κρατήσει το κέντρο."],
+      ["E21", "Νιμζοϊνδική: Τριών Ίππων", "d4 Nf6 c4 e6 Nc3 Bb4 Nf3", "Ευέλικτη ανάπτυξη χωρίς δέσμευση."],
+      ["E24", "Νιμζοϊνδική: Sämisch", "d4 Nf6 c4 e6 Nc3 Bb4 a3", "Τα Λευκά κερδίζουν ζεύγος αξιωματικών με κόστος δομής."],
+      ["E30", "Νιμζοϊνδική: Λένινγκραντ", "d4 Nf6 c4 e6 Nc3 Bb4 Bg5", "Αντικάρφωμα του Nf6."],
+      ["E32", "Νιμζοϊνδική: Κλασική (4.Qc2)", "d4 Nf6 c4 e6 Nc3 Bb4 Qc2", "Αποφεύγει τα διπλά πιόνια."],
+      ["E40", "Νιμζοϊνδική: Rubinstein (4.e3)", "d4 Nf6 c4 e6 Nc3 Bb4 e3", "Στέρεη ανάπτυξη και Bd3."],
+      ["E62", "Βασιλική Ινδική: Φιανκέτο", "d4 Nf6 c4 g6 Nc3 Bg7 Nf3 d6 g3", "Ήσυχη, θετική αντιμετώπιση."],
+      ["E73", "Βασιλική Ινδική: Averbakh", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5", "Ο αξιωματικός εμποδίζει το ...e5."],
+      ["E76", "Βασιλική Ινδική: Τεσσάρων Πιονιών", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4", "Τεράστιο κέντρο — τα Μαύρα πρέπει να το υπονομεύσουν."],
+      ["E90", "Βασιλική Ινδική: Κλασική Κύρια", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5", "Η κεντρική μάχη της Βασιλικής Ινδικής."],
+      ["E94", "Βασιλική Ινδική: Petrosian", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5", "Κλειδώνει το κέντρο για παιχνίδι στην πτέρυγα."],
+      ["E97", "Βασιλική Ινδική: Mar del Plata", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7", "Επιθέσεις σε αντίθετες πτέρυγες — ποιος φτάνει πρώτος;"]
+    ];
+    (function mergeEcoExtra() {
+      const seen = new Set(ECO_OPENINGS.map(o => o.san.join(` `)));
+      for (const [eco, name, moves, desc] of ECO_EXTRA) {
+        if (seen.has(moves)) continue;
+        seen.add(moves);
+        ECO_OPENINGS.push({ eco, fam: eco[0], name, san: moves.split(` `), desc, trap: name.includes(`παγίδα`) || name.startsWith(`Παγίδα`) });
+      }
+      ECO_OPENINGS.sort((a, b) => a.eco.localeCompare(b.eco) || a.san.length - b.san.length);
+    })();
+
     const PUZZLES = [
       { id: 1, tier: 1, rating: 750, title: `Ματ του Σχολιάρη`, theme: `Ματ σε 1`, fen: `r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4`, moves: [`h5f7`], prompt: `Χτυπήστε το αδύναμο τετράγωνο f7 για άμεσο ματ.` },
       { id: 2, tier: 1, rating: 780, title: `Ματ Τελευταίας Γραμμής`, theme: `Ματ σε 1`, fen: `6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1`, moves: [`d1d8`], prompt: `Ο μαύρος βασιλιάς είναι παγιδευμένος πίσω από τα πιόνια του.` },
@@ -2056,7 +2336,7 @@
       return r * 8 + c;
     }
 
-    function parseFen(fen) {
+    function parseFen(fen, variant = gameVariant) {
       const parts = fen.trim().split(/\s+/);
       if (parts.length < 4) throw new Error(`Μη έγκυρη μορφή FEN`);
       const board = new Array(64).fill(null);
@@ -2088,8 +2368,25 @@
         },
         ep: parts[3] === `-` ? -1 : nameToSq(parts[3]),
         halfmove: parseInt(parts[4] || `0`, 10) || 0,
-        fullmove: parseInt(parts[5] || `1`, 10) || 1
+        fullmove: parseInt(parts[5] || `1`, 10) || 1,
+        chess960: variant === `960`,
+        castleFiles: variant === `960` ? castleFilesFromBoard(board) : STD_CASTLE_FILES
       };
+    }
+
+    // Chess960 (X-FEN): το K/Q αφορά τον εξωτερικό πύργο ανατολικά/δυτικά του βασιλιά στην αρχική γραμμή.
+    const STD_CASTLE_FILES = { w: { K: 7, Q: 0 }, b: { K: 7, Q: 0 } };
+    let gameVariant = `standard`;
+    function castleFilesFromBoard(board) {
+      const out = { w: { K: 7, Q: 0 }, b: { K: 7, Q: 0 } };
+      for (const [color, rank] of [[`w`, 7], [`b`, 0]]) {
+        let kf = -1;
+        for (let f = 0; f < 8; f++) { const p = board[rank * 8 + f]; if (p && p.color === color && p.type === `k`) kf = f; }
+        if (kf < 0) continue;
+        for (let f = 7; f > kf; f--) { const p = board[rank * 8 + f]; if (p && p.color === color && p.type === `r`) { out[color].K = f; break; } }
+        for (let f = 0; f < kf; f++) { const p = board[rank * 8 + f]; if (p && p.color === color && p.type === `r`) { out[color].Q = f; break; } }
+      }
+      return out;
     }
 
     function stateToFen(st) {
@@ -2123,7 +2420,9 @@
         castling: { ...st.castling },
         ep: st.ep,
         halfmove: st.halfmove,
-        fullmove: st.fullmove
+        fullmove: st.fullmove,
+        chess960: st.chess960,
+        castleFiles: st.castleFiles
       };
     }
 
@@ -2236,17 +2535,23 @@
               }
             }
           }
-          if (!isSquareAttacked(st.board, sq, them)) {
-            if (us === `w` && sq === 60) {
-              if (st.castling.wK && !st.board[61] && !st.board[62] && st.board[63]?.type === `r` && st.board[63]?.color === `w` && !isSquareAttacked(st.board, 61, them) && !isSquareAttacked(st.board, 62, them))
-                moves.push({ from: 60, to: 62, piece: `k`, castle: `K` });
-              if (st.castling.wQ && !st.board[59] && !st.board[58] && !st.board[57] && st.board[56]?.type === `r` && st.board[56]?.color === `w` && !isSquareAttacked(st.board, 59, them) && !isSquareAttacked(st.board, 58, them))
-                moves.push({ from: 60, to: 58, piece: `k`, castle: `Q` });
-            } else if (us === `b` && sq === 4) {
-              if (st.castling.bK && !st.board[5] && !st.board[6] && st.board[7]?.type === `r` && st.board[7]?.color === `b` && !isSquareAttacked(st.board, 5, them) && !isSquareAttacked(st.board, 6, them))
-                moves.push({ from: 4, to: 6, piece: `k`, castle: `k` });
-              if (st.castling.bQ && !st.board[3] && !st.board[2] && !st.board[1] && st.board[0]?.type === `r` && st.board[0]?.color === `b` && !isSquareAttacked(st.board, 3, them) && !isSquareAttacked(st.board, 2, them))
-                moves.push({ from: 4, to: 2, piece: `k`, castle: `q` });
+          const homeRank = us === `w` ? 7 : 0, cf = st.castleFiles || STD_CASTLE_FILES;
+          if (r === homeRank && (st.chess960 || c === 4) && !isSquareAttacked(st.board, sq, them)) {
+            for (const side of [`K`, `Q`]) {
+              const right = us === `w` ? st.castling[`w${side}`] : st.castling[`b${side}`];
+              if (!right) continue;
+              const rookFrom = homeRank * 8 + cf[us][side], rook = st.board[rookFrom];
+              if (!rook || rook.type !== `r` || rook.color !== us) continue;
+              const kTo = homeRank * 8 + (side === `K` ? 6 : 2), rTo = homeRank * 8 + (side === `K` ? 5 : 3);
+              const lo = Math.min(sq, kTo, rookFrom, rTo), hi = Math.max(sq, kTo, rookFrom, rTo);
+              let ok = true;
+              for (let s2 = lo; s2 <= hi && ok; s2++) if (s2 !== sq && s2 !== rookFrom && st.board[s2]) ok = false;
+              if (!ok) continue;
+              const tmp = st.board.slice(); tmp[sq] = null; tmp[rookFrom] = null;
+              const step = kTo > sq ? 1 : -1;
+              for (let s2 = sq; kTo !== sq && ok; s2 += step) { if (s2 !== sq && isSquareAttacked(tmp, s2, them)) ok = false; if (s2 === kTo) break; }
+              if (!ok) continue;
+              moves.push({ from: sq, to: kTo, piece: `k`, castle: us === `w` ? side : side.toLowerCase(), rookFrom, c960: Boolean(st.chess960) });
             }
           }
         } else {
@@ -2267,21 +2572,27 @@
 
     function applyMove(st, mv) {
       const next = cloneState(st), us = st.turn, moving = next.board[mv.from];
-      next.board[mv.from] = null;
-      if (mv.ep) next.board[us === `w` ? mv.to + 8 : mv.to - 8] = null;
-      next.board[mv.to] = { color: us, type: mv.promo || moving.type };
-      if (mv.castle === `K`) { next.board[61] = next.board[63]; next.board[63] = null; }
-      else if (mv.castle === `Q`) { next.board[59] = next.board[56]; next.board[56] = null; }
-      else if (mv.castle === `k`) { next.board[5] = next.board[7]; next.board[7] = null; }
-      else if (mv.castle === `q`) { next.board[3] = next.board[0]; next.board[0] = null; }
+      const cf = st.castleFiles || STD_CASTLE_FILES;
+      if (mv.castle) {
+        const homeRank = us === `w` ? 7 : 0, kingSide = mv.castle === `K` || mv.castle === `k`;
+        const rookFrom = mv.rookFrom ?? homeRank * 8 + (kingSide ? cf[us].K : cf[us].Q);
+        next.board[mv.from] = null; next.board[rookFrom] = null;
+        next.board[homeRank * 8 + (kingSide ? 6 : 2)] = { color: us, type: `k` };
+        next.board[homeRank * 8 + (kingSide ? 5 : 3)] = { color: us, type: `r` };
+      } else {
+        next.board[mv.from] = null;
+        if (mv.ep) next.board[us === `w` ? mv.to + 8 : mv.to - 8] = null;
+        next.board[mv.to] = { color: us, type: mv.promo || moving.type };
+      }
       if (moving.type === `k`) {
         if (us === `w`) { next.castling.wK = false; next.castling.wQ = false; }
         else { next.castling.bK = false; next.castling.bQ = false; }
       }
-      if (mv.from === 63 || mv.to === 63) next.castling.wK = false;
-      if (mv.from === 56 || mv.to === 56) next.castling.wQ = false;
-      if (mv.from === 7 || mv.to === 7) next.castling.bK = false;
-      if (mv.from === 0 || mv.to === 0) next.castling.bQ = false;
+      const wKs = 56 + cf.w.K, wQs = 56 + cf.w.Q, bKs = cf.b.K, bQs = cf.b.Q;
+      if (mv.from === wKs || mv.to === wKs) next.castling.wK = false;
+      if (mv.from === wQs || mv.to === wQs) next.castling.wQ = false;
+      if (mv.from === bKs || mv.to === bKs) next.castling.bK = false;
+      if (mv.from === bQs || mv.to === bQs) next.castling.bQ = false;
       next.ep = mv.doublePush ? (mv.from + mv.to) / 2 : -1;
       next.halfmove = (moving.type === `p` || mv.captured) ? 0 : st.halfmove + 1;
       if (us === `b`) next.fullmove = st.fullmove + 1;
@@ -2295,6 +2606,7 @@
     }
 
     function moveToUci(mv) {
+      if (mv.castle && mv.c960) return sqToName(mv.from) + sqToName(mv.rookFrom);
       return sqToName(mv.from) + sqToName(mv.to) + (mv.promo || ``);
     }
 
@@ -2431,6 +2743,7 @@
       const currentSans = gameHistory.map(h => h.san);
       const candidates = [];
       for (const op of ECO_OPENINGS) {
+        if (op.trap) continue;
         if (op.san.length > currentSans.length && currentSans.every((s, i) => op.san[i] === s)) {
           const mv = parseSanMove(st, op.san[currentSans.length]);
           if (mv) candidates.push(mv);
@@ -2591,6 +2904,7 @@
       const j = Engine.cur = Engine.jobs.shift();
       j.lines = [];
       const w = Engine.worker;
+      w.postMessage(`setoption name UCI_Chess960 value ${j.c960 ? `true` : `false`}`);
       w.postMessage(`setoption name MultiPV value ${j.multipv}`);
       w.postMessage(`setoption name Skill Level value ${j.skill}`);
       w.postMessage(`position fen ${j.fen}`);
@@ -2598,14 +2912,14 @@
     }
 
     function engineAnalyse(st, { movetime = 500, depth = 0, multipv = 1, skill = 20, kind = `misc`, onInfo = null, useCache = true } = {}) {
-      const fen = stateToFen(st), cacheKey = skill === 20 && !depth ? `${fen}|${multipv}` : null;
+      const fen = stateToFen(st), cacheKey = skill === 20 && !depth ? `${fen}|${multipv}|${st.chess960 ? 960 : 0}` : null;
       return new Promise((resolve) => {
         if (!engineReady()) { resolve(null); return; }
         if (cacheKey && useCache) {
           const hit = Engine.cache.get(cacheKey);
           if (hit && hit.movetime >= movetime) { if (onInfo) onInfo({ lines: hit.lines, depth: hit.depth }); resolve(hit); return; }
         }
-        const job = { fen, turn: st.turn, movetime, depth, multipv, skill, kind, onInfo, resolve, cacheKey };
+        const job = { fen, turn: st.turn, c960: Boolean(st.chess960), movetime, depth, multipv, skill, kind, onInfo, resolve, cacheKey };
         if (kind === `ai`) Engine.jobs.unshift(job); else Engine.jobs.push(job);
         enginePump();
       });
@@ -2623,7 +2937,8 @@
 
     function cachedEval(st) {
       const fen = stateToFen(st);
-      return Engine.cache.get(`${fen}|3`) || Engine.cache.get(`${fen}|2`) || Engine.cache.get(`${fen}|1`) || null;
+      const v = st.chess960 ? 960 : 0;
+      return Engine.cache.get(`${fen}|3|${v}`) || Engine.cache.get(`${fen}|2|${v}`) || Engine.cache.get(`${fen}|1|${v}`) || null;
     }
 
     function uciToMove(st, uci) { return uci ? generateLegalMoves(st).find(m => moveToUci(m) === uci) || null : null; }
@@ -2810,14 +3125,16 @@
       ratingHistory: [], puzzleHistory: [],
       daily: { last: ``, streak: 0, best: 0, solvedDates: [] },
       rush: { best3: 0, bestSurvival: 0, runs: 0 },
-      stats: { games: 0, wins: 0, draws: 0, losses: 0, puzzles: 0, puzzleFails: 0, reviews: 0, brilliants: 0, quickMates: 0, bestWinElo: 0, acc90: 0 },
-      beatenBots: [], badges: {}, migratedV2: false
+      stats: { games: 0, wins: 0, draws: 0, losses: 0, puzzles: 0, puzzleFails: 0, reviews: 0, brilliants: 0, quickMates: 0, bestWinElo: 0, acc90: 0, variantWins: 0 },
+      beatenBots: [], badges: {}, migratedV2: false,
+      openingsTrained: {}, endgames: {}, lessons: {}
     };
     const freshProfile = () => JSON.parse(JSON.stringify(DEFAULT_PROFILE));
     const appState = {
       theme: `dark`, boardTheme: `glauka`, pieceStyle: `staunton`, gameMode: `ai`, aiElo: 1400,
       humanColorPref: `w`, humanColor: `w`, flipped: false, timeControl: { min: 5, inc: 0 },
-      prefs: { autoQueen: false, premove: true, showEvalBar: true, showCoords: true, showLegal: true, soundEnabled: true },
+      prefs: { autoQueen: false, premove: true, showEvalBar: true, showCoords: true, showLegal: true, soundEnabled: true, voice: false },
+      variant: `standard`,
       profile: freshProfile(), botId: `custom`
     };
 
@@ -2833,7 +3150,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: appState.theme, boardTheme: appState.boardTheme, pieceStyle: appState.pieceStyle,
           gameMode: appState.gameMode, aiElo: appState.aiElo, humanColorPref: appState.humanColorPref,
-          timeControl: appState.timeControl, prefs: appState.prefs, profile: appState.profile, botId: appState.botId
+          timeControl: appState.timeControl, prefs: appState.prefs, profile: appState.profile, botId: appState.botId, variant: appState.variant
         }));
       } catch (err) {}
     }
@@ -2853,9 +3170,10 @@
           if (saved.timeControl) appState.timeControl = saved.timeControl;
           if (saved.prefs) appState.prefs = { ...appState.prefs, ...saved.prefs };
           if (saved.botId) appState.botId = saved.botId;
+          if (saved.variant) appState.variant = saved.variant;
           if (saved.profile) {
             const base = freshProfile(), p = { ...base, ...saved.profile };
-            for (const k of [`daily`, `rush`, `stats`]) p[k] = { ...base[k], ...(saved.profile[k] || {}) };
+            for (const k of [`daily`, `rush`, `stats`, `openingsTrained`, `endgames`, `lessons`]) p[k] = { ...base[k], ...(saved.profile[k] || {}) };
             // Μετάβαση στο Glicko-2: το παλιό απλό Elo γίνεται σημείο εκκίνησης με μικρότερη αβεβαιότητα αν υπάρχουν παρτίδες.
             if (!p.migratedV2) {
               const played = Object.values(p.byElo || {}).reduce((a, b) => a + (b.played || 0), 0);
@@ -2900,7 +3218,7 @@
       if (appState.timeControl.min === 0 && appState.timeControl.inc === 0) return;
       lastTickTime = performance.now();
       clockInterval = setInterval(() => {
-        if (gameEnded || puzzleMode || analysisMode || retryMode || viewPly !== gameHistory.length || (gameHistory.length === 0 && currentState.turn === `w`)) {
+        if (gameEnded || puzzleMode || analysisMode || retryMode || trainerMode || lessonMode || endgameMode || viewPly !== gameHistory.length || (gameHistory.length === 0 && currentState.turn === `w`)) {
           lastTickTime = performance.now(); return;
         }
         const now = performance.now(), delta = now - lastTickTime;
@@ -2964,6 +3282,7 @@
           if (premoveQueue && (sq === premoveQueue.from || sq === premoveQueue.to)) sqEl.classList.add(`premove`);
           if (sq === checkedKingSq) sqEl.classList.add(`in-check`);
           if (userHighlights.has(sq)) sqEl.classList.add(`user-highlight`);
+          if (gameVariant === `koth` && HILL.has(sq)) sqEl.classList.add(`hill`);
           if (appState.prefs.showLegal && legalTargets.has(sq) && (viewPly === gameHistory.length || freeBoard())) {
             sqEl.classList.add(st.board[sq] ? `legal-capture` : `legal-dot`);
           }
@@ -2996,6 +3315,7 @@
       updateFenPgnInputs(st);
       updateCoachBox();
       updateAnalysisUi();
+      renderExplorer();
     }
 
     function freeBoard() { return Boolean(analysisMode || retryMode); }
@@ -3052,6 +3372,8 @@
     function isHumanTurn(st) {
       if (freeBoard()) return true;
       if (gameEnded) return false;
+      if (trainerMode) return !trainerMode.done && st.turn === trainerMode.color;
+      if (lessonMode) return !lessonMode.solved;
       if (puzzleMode || appState.gameMode === `2p`) return true;
       return st.turn === appState.humanColor;
     }
@@ -3085,7 +3407,7 @@
       }
 
       if (selectedSq >= 0) {
-        const matchingMoves = legalForSelected.filter(m => m.to === sq);
+        const matchingMoves = matchTargets(sq);
         if (matchingMoves.length > 0) { executeHumanCandidates(matchingMoves); return; }
       }
 
@@ -3136,13 +3458,21 @@
         if (sqEl) {
           const targetSq = parseInt(sqEl.dataset.sq, 10);
           if (!isNaN(targetSq) && targetSq !== dragInfo.fromSq) {
-            const matching = legalForSelected.filter(m => m.to === targetSq);
+            const matching = matchTargets(targetSq);
             if (matching.length > 0) executeHumanCandidates(matching);
           }
         }
       }
       dragInfo = null;
     });
+
+    // Στο Chess960 το ροκέ γίνεται και με κλικ στον δικό σας πύργο· αν ο ίδιος προορισμός έχει και απλή κίνηση βασιλιά, προτιμάται η απλή.
+    function matchTargets(sq) {
+      const byTo = legalForSelected.filter(m => m.to === sq), byRook = legalForSelected.filter(m => m.castle && m.rookFrom === sq);
+      if (byRook.length) return byRook.slice(0, 1);
+      const plain = byTo.filter(m => !m.castle);
+      return plain.length && byTo.length > plain.length ? plain : byTo;
+    }
 
     function executeHumanCandidates(candidates) {
       if (candidates.length === 1) { performMove(candidates[0], true); return; }
@@ -3168,6 +3498,8 @@
     function performMove(mv, fromHuman) {
       if (puzzleMode && fromHuman) { handlePuzzleMoveAttempt(mv); return; }
       if (retryMode && fromHuman) { handleRetryAttempt(mv); return; }
+      if (trainerMode && fromHuman) { handleTrainerMove(mv); return; }
+      if (lessonMode && fromHuman) { handleLessonMove(mv); return; }
       if (analysisMode) {
         // Η πρώτη κίνηση στην ανάλυση κρατά αντίγραφο της παρτίδας, ώστε η «Επαναφορά» να τη φέρνει πίσω ακέραιη.
         if (!analysisBackup) analysisBackup = { history: gameHistory.slice(), current: cloneState(currentState), viewPly, ended: gameEnded, result: gameResultText, review: reviewData, clocks: { ...clocks } };
@@ -3193,22 +3525,26 @@
       else if (mv.captured) playSound(`capture`);
       else playSound(`move`);
 
+      speakMove(san);
       if (!puzzleMode && !analysisMode && nextLegal.length > 0 && currentBot()) {
         if (!fromHuman && gaveCheck && Math.random() < 0.6) botSay(`check`);
         else if (!fromHuman && mv.captured && (mv.captured === `q` || mv.captured === `r`)) botSay(`bigCapture`);
         else if (fromHuman && mv.captured && (mv.captured === `q` || mv.captured === `r`)) botSay(`ouch`);
       }
 
-      if (nextLegal.length === 0) {
+      const vWin = gameVariant !== `standard` ? variantWinText(mv, movingSide, gaveCheck) : null;
+      if (vWin) finishGame(movingSide === `w` ? `1-0` : `0-1`, vWin);
+      else if (nextLegal.length === 0) {
         if (gaveCheck) finishGame(movingSide === `w` ? `1-0` : `0-1`, `Ματ! Νίκη για ${movingSide === `w` ? `τα Λευκά` : `τα Μαύρα`}`);
         else finishGame(`1/2-1/2`, `Ισοπαλία λόγω Πατ`);
       } else if (currentState.halfmove >= 100) finishGame(`1/2-1/2`, `Ισοπαλία (κανόνας 50 κινήσεων)`);
       else if (hasInsufficientMaterial(currentState)) finishGame(`1/2-1/2`, `Ισοπαλία λόγω ανεπαρκούς υλικού`);
       else if (isThreefoldRepetition()) finishGame(`1/2-1/2`, `Ισοπαλία λόγω τριπλής επανάληψης`);
 
+      if (endgameMode) endgameAfterMove(mv, movingSide);
       renderMoveList();
       renderBoard();
-      if (!gameEnded && !puzzleMode && !analysisMode && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+      if (!gameEnded && !puzzleMode && !analysisMode && !trainerMode && !lessonMode && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
     }
 
     function isThreefoldRepetition() {
@@ -3222,28 +3558,29 @@
 
     function scheduleAiMove() {
       if (aiTimeoutId) clearTimeout(aiTimeoutId);
-      if (analysisMode || retryMode) return;
+      if (analysisMode || retryMode || trainerMode || lessonMode) return;
       aiThinking = true;
       updateStatusBanner(currentState);
       const token = gameToken, fenAtStart = stateToFen(currentState);
       const delay = appState.aiElo <= 800 ? 220 : appState.aiElo <= 1500 ? 320 : 420;
       aiTimeoutId = setTimeout(async () => {
         if (gameEnded || puzzleMode || analysisMode || currentState.turn === appState.humanColor) { aiThinking = false; return; }
-        const elo = appState.aiElo;
-        let move = null;
+        const elo = endgameMode ? 2800 : appState.aiElo;
+        let move = variantInstantWin(currentState);
         // 1200+ Elo: Stockfish με Skill Level/βάθος ανά Elo. Κάτω από 1200 μένει η Γλαύκα, που κάνει «ανθρώπινα» λάθη αρχαρίου.
-        const bot = currentBot();
-        if (engineReady() && elo >= 1200) {
-          move = bookMove(currentState, elo);
+        const bot = endgameMode ? null : currentBot();
+        if (!move && engineReady() && elo >= 1200) {
+          move = gameVariant === `standard` ? bookMove(currentState, elo) : null;
           if (!move) {
-            const multipv = bot && bot.style !== `balanced` ? 3 : 1;
+            const multipv = (bot && bot.style !== `balanced`) || gameVariant === `koth` || gameVariant === `3check` ? 3 : 1;
             const r = await engineAnalyse(currentState, { ...sfParamsForElo(elo), multipv, kind: `ai`, useCache: false });
             if (token !== gameToken) return;
             if (analysisMode || gameEnded || stateToFen(currentState) !== fenAtStart) { aiThinking = false; updateStatusBanner(currentState); return; }
             if (r && r.best) move = botPickFromLines(currentState, r, bot);
           }
         }
-        if (!move) move = botStyleGlauka(currentState, findBestMove(currentState, Math.min(elo, 2200)).move, bot);
+        if (!move) move = botStyleGlauka(currentState, findBestMove(currentState, Math.min(elo, 2200), gameVariant === `standard`).move, bot);
+        move = variantSafeMove(currentState, move);
         aiThinking = false;
         if (move) {
           performMove(move, false);
@@ -3305,7 +3642,9 @@
         const isActive = !gameEnded && currentState.turn === side && viewPly === gameHistory.length;
         bar.classList.toggle(`active-turn`, isActive);
         const caps = side === `w` ? mat.capByW : mat.capByB, adv = side === `w` ? mat.diff : -mat.diff;
-        capEl.innerHTML = caps.map(p => `<span class="cap-piece">${getPieceSvg(p.color, p.type, appState.pieceStyle)}</span>`).join(``) + (adv > 0 ? `<span class="mat-adv">+${adv}</span>` : ``);
+        capEl.innerHTML = caps.map(p => `<span class="cap-piece">${getPieceSvg(p.color, p.type, appState.pieceStyle)}</span>`).join(``) + (adv > 0 ? `<span class="mat-adv">+${adv}</span>` : ``)
+          + (gameVariant === `3check` ? `<span class="check-count" title="Σαχ που έχουν δοθεί">✚ ${variantChecks()[side]}/3</span>` : ``);
+        if (endgameMode && isAiSide) { nameEl.textContent = `Stockfish`; eloEl.textContent = `(πλήρης δύναμη)`; }
         clkEl.textContent = puzzleMode ? `Γρίφος` : formatClock(clocks[side]);
         clkEl.classList.toggle(`active`, isActive && !puzzleMode);
         clkEl.classList.toggle(`low-time`, !puzzleMode && clocks[side] > 0 && clocks[side] < 15000);
@@ -3428,8 +3767,15 @@
     // 10. GAME LIFECYCLE, HINTS, UNDO, RESIGN, PGN/FEN
     // =========================================================================
 
-    function startNewGame(customFen = START_FEN, preserveMode = false) {
+    function startNewGame(customFen = START_FEN, preserveMode = false, opts = {}) {
       if (!preserveMode) { puzzleMode = null; if (rush) { endRushTimer(); rush = null; renderRushBox(); } }
+      if (!opts.keepModes) {
+        if (endgameMode) { appState.gameMode = endgameMode.prevMode; endgameMode = null; }
+        trainerMode = null; lessonMode = null;
+      }
+      // Παραλλαγή: μόνο για νέα «κανονική» παρτίδα από την αρχική θέση (όχι γρίφοι/FEN/PGN/μαθήματα).
+      gameVariant = opts.variantOverride || (!preserveMode && !opts.standard && customFen === START_FEN && VARIANTS[appState.variant] ? appState.variant : `standard`);
+      if (gameVariant === `960` && customFen === START_FEN) customFen = random960Fen();
       const apb = document.getElementById(`active-puzzle-box`);
       if (apb && !puzzleMode) apb.style.display = `none`;
       if (aiTimeoutId) clearTimeout(aiTimeoutId);
@@ -3439,8 +3785,8 @@
       gameHistory = []; viewPly = 0; selectedSq = -1; legalForSelected = []; premoveQueue = null;
       hintArrow = null; userArrows = []; userHighlights.clear(); reviewData = null; gameEnded = false; gameResultText = ``;
 
-      appState.humanColor = appState.humanColorPref === `random` ? (Math.random() < 0.5 ? `w` : `b`) : appState.humanColorPref;
-      appState.flipped = (appState.gameMode === `ai` && appState.humanColor === `b` && !puzzleMode);
+      appState.humanColor = opts.humanColor || (appState.humanColorPref === `random` ? (Math.random() < 0.5 ? `w` : `b`) : appState.humanColorPref);
+      appState.flipped = ((appState.gameMode === `ai` || opts.humanColor) && appState.humanColor === `b` && !puzzleMode);
 
       const ms = appState.timeControl.min * 60000;
       clocks = { w: ms, b: ms }; lowTimeAlerted = { w: false, b: false };
@@ -3455,17 +3801,29 @@
       if (chartSvg) chartSvg.innerHTML = ``;
 
       updateTopbarSubtitle(); renderMoveList(); renderBoard();
-      if (!puzzleMode && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
-      if (!puzzleMode && currentBot()) setTimeout(() => botSay(`hello`), 350);
+      if (typeof renderTrainerBox === `function`) { renderTrainerBox(); renderLearnActive(); }
+      if (!puzzleMode && !opts.keepModes && appState.gameMode === `ai` && currentState.turn !== appState.humanColor) scheduleAiMove();
+      if (endgameMode && opts.keepModes && currentState.turn !== appState.humanColor) scheduleAiMove();
+      if (!puzzleMode && !opts.keepModes && currentBot()) setTimeout(() => botSay(`hello`), 350);
     }
 
     function finishGame(resultCode, reasonText) {
       if (gameEnded) return;
       if (analysisMode) { gameEnded = true; gameResultText = `${reasonText} (${resultCode}) — γραμμή ανάλυσης`; return; }
+      if (endgameMode) {
+        const u = endgameMode.eg.user, won = (resultCode === `1-0` && u === `w`) || (resultCode === `0-1` && u === `b`), draw = resultCode === `1/2-1/2`;
+        const ok = endgameMode.eg.goal === `draw` ? (won || draw) : won;
+        finishEndgame(ok, `${reasonText}${ok ? `` : ` — ο στόχος δεν επιτεύχθηκε, δοκιμάστε ξανά!`}`);
+        return;
+      }
       gameEnded = true; gameResultText = `${reasonText} (${resultCode})`;
       stopClockTimer(); playSound(`gameover`); showToast(gameResultText);
 
-      if (!puzzleMode && appState.gameMode === `ai` && gameHistory.length >= 2) {
+      if (gameVariant !== `standard` && !puzzleMode && appState.gameMode === `ai`) {
+        const humanWon = (resultCode === `1-0` && appState.humanColor === `w`) || (resultCode === `0-1` && appState.humanColor === `b`);
+        if (humanWon) { appState.profile.stats.variantWins = (appState.profile.stats.variantWins || 0) + 1; savePersistedState(); checkBadges(); }
+      }
+      if (!puzzleMode && appState.gameMode === `ai` && gameHistory.length >= 2 && gameVariant === `standard` && !trainerMode && !lessonMode) {
         const eloKey = String(appState.aiElo);
         if (!appState.profile.byElo[eloKey]) appState.profile.byElo[eloKey] = { played: 0, wins: 0, draws: 0, losses: 0 };
         const bucket = appState.profile.byElo[eloKey];
@@ -3602,7 +3960,7 @@
       const raw = document.getElementById(`pgn-textarea`)?.value || ``;
       const tokens = raw.replace(/\[[^\]]*\]/g, ``).replace(/\{[^}]*\}/g, ``).replace(/\d+\.+/g, ` `).trim().split(/\s+/).filter(t => t && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t));
       if (tokens.length === 0) { showToast(`Δεν βρέθηκαν έγκυρες κινήσεις PGN.`); return; }
-      startNewGame(START_FEN);
+      startNewGame(START_FEN, false, { standard: true });
       for (const tok of tokens) {
         const mv = parseSanMove(currentState, tok);
         if (!mv) { showToast(`Μη αναγνωρίσιμη κίνηση PGN: ${tok}`); break; }
@@ -3635,6 +3993,7 @@
       document.querySelectorAll(`.tab-btn`).forEach(b => b.classList.toggle(`active`, b.dataset.tab === tabId));
       document.querySelectorAll(`.tab-pane`).forEach(p => p.classList.toggle(`active`, p.id === `pane-${tabId}`));
       if (tabId === `stats`) renderProfileStats();
+      if (tabId === `learn`) renderLearnLists();
     }
 
     function toggleSidePanel() { document.getElementById(`main-workspace`)?.classList.toggle(`panel-collapsed`); }
@@ -3643,10 +4002,13 @@
       const sub = document.getElementById(`topbar-subtitle`);
       if (!sub) return;
       const bot = currentBot();
-      if (rush) sub.textContent = `⚡ Puzzle Rush • ${rush.mode === `3min` ? `3 λεπτά` : `Επιβίωση`}`;
+      if (trainerMode) sub.textContent = `🎓 Εξάσκηση: ${trainerMode.op.name}`;
+      else if (lessonMode) sub.textContent = `🧑‍🏫 Μάθημα: ${lessonMode.lesson.title}`;
+      else if (endgameMode) sub.textContent = `🏁 Φινάλε: ${endgameMode.eg.title}`;
+      else if (rush) sub.textContent = `⚡ Puzzle Rush • ${rush.mode === `3min` ? `3 λεπτά` : `Επιβίωση`}`;
       else if (puzzleMode) sub.textContent = `${puzzleMode.daily ? `Γρίφος της Ημέρας` : `Λειτουργία Γρίφων`} • ${puzzleMode.puzzle.rating} Elo`;
       else if (appState.gameMode === `2p`) sub.textContent = `Τοπικό 2 Παικτών • ${appState.timeControl.min}+${appState.timeControl.inc}`;
-      else sub.textContent = bot ? `Κλασικό Σκάκι • vs ${bot.emoji} ${bot.name} (${bot.elo} Elo)` : `Κλασικό Σκάκι • vs AI (${appState.aiElo} Elo)`;
+      else sub.textContent = `${gameVariant === `standard` ? `Κλασικό Σκάκι` : VARIANTS[gameVariant]} • ` + (bot ? `vs ${bot.emoji} ${bot.name} (${bot.elo} Elo)` : `vs AI (${appState.aiElo} Elo)`);
     }
 
     function setGameMode(mode) {
@@ -3706,17 +4068,23 @@
       const filtered = ECO_OPENINGS.filter(op => (ecoFilter === `ALL` || op.fam === ecoFilter) && (!q || op.name.toLowerCase().includes(q) || op.eco.toLowerCase().includes(q) || op.san.join(` `).toLowerCase().includes(q)));
       if (filtered.length === 0) { list.innerHTML = `<div class="well-box" style="text-align:center; color:var(--on-surface-variant);">Δεν βρέθηκαν ανοίγματα για «${q}».</div>`; return; }
       list.innerHTML = ``;
+      const allPill = document.querySelector(`#eco-family-pills .filter-pill`);
+      if (allPill) allPill.textContent = `Όλα (${ECO_OPENINGS.length})`;
+      const cnt = document.getElementById(`openings-count`);
+      if (cnt) cnt.textContent = `${filtered.length} ανοίγματα & βαριάντες`;
       for (const op of filtered) {
+        const i = ECO_OPENINGS.indexOf(op), rec = appState.profile.openingsTrained[opKey(op)];
         const card = document.createElement(`div`); card.className = `catalog-card`;
-        card.innerHTML = `<div class="catalog-head"><span class="catalog-title">${op.name}</span><span class="eco-pill">${op.eco}</span></div>
-          <div class="catalog-moves">${op.san.map((s, idx) => idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}.${s}` : s).join(` `)}</div><div class="catalog-desc">${op.desc}</div>`;
-        card.onclick = () => startFromOpening(op);
+        card.innerHTML = `<div class="catalog-head"><span class="catalog-title">${op.trap ? `⚠️ ` : ``}${rec ? `✓ ` : ``}${op.name}</span><span class="eco-pill">${op.eco}</span></div>
+          <div class="catalog-moves">${op.san.map((s, idx) => idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}.${s}` : s).join(` `)}</div><div class="catalog-desc">${op.desc}</div>
+          <div class="op-actions"><button type="button" class="btn btn-sm" data-act="w">🎓 Εξάσκηση με Λευκά</button><button type="button" class="btn btn-sm" data-act="b">🎓 με Μαύρα</button>${rec ? `<span class="catalog-desc">${rec.n}× • ${rec.clean} τέλειες</span>` : ``}</div>`;
+        card.onclick = (e) => { const b = e.target.closest(`[data-act]`); if (b) { trainOpening(i, b.dataset.act); return; } startFromOpening(op); };
         list.appendChild(card);
       }
     }
 
     function startFromOpening(op) {
-      startNewGame(START_FEN);
+      startNewGame(START_FEN, false, { standard: true });
       for (const sanStr of op.san) {
         const mv = parseSanMove(currentState, sanStr);
         if (!mv) break;
@@ -3879,6 +4247,7 @@
       if (initialFen !== START_FEN) return { plies: 0, name: `` };
       let best = 0, name = ``;
       for (const op of ECO_OPENINGS) {
+        if (op.trap) continue;
         let k = 0;
         while (k < op.san.length && k < hist.length && hist[k].san === op.san[k]) k++;
         if (k === op.san.length && k > best) { best = k; name = op.name; }
@@ -4319,7 +4688,12 @@
       { id: `rush-25`, icon: `🚀`, name: `Πύραυλος`, desc: `25+ πόντοι στο Puzzle Rush.`, test: p => Math.max(p.rush.best3, p.rush.bestSurvival) >= 25 },
       { id: `brilliant`, icon: `💎`, name: `Πανέξυπνος`, desc: `Παίξε Πανέξυπνη (!!) κίνηση (στην ανασκόπηση).`, test: p => p.stats.brilliants >= 1 },
       { id: `accuracy-90`, icon: `🎯`, name: `Ελεύθερος Σκοπευτής`, desc: `Ακρίβεια ≥ 90% σε παρτίδα 20+ κινήσεων.`, test: p => p.stats.acc90 >= 1 },
-      { id: `reviewer`, icon: `🔍`, name: `Αναλυτής`, desc: `Κάνε ανασκόπηση σε 5 παρτίδες.`, test: p => p.stats.reviews >= 5 }
+      { id: `reviewer`, icon: `🔍`, name: `Αναλυτής`, desc: `Κάνε ανασκόπηση σε 5 παρτίδες.`, test: p => p.stats.reviews >= 5 },
+      { id: `theory-5`, icon: `📚`, name: `Θεωρητικός`, desc: `Ολοκλήρωσε 5 διαφορετικά ανοίγματα στον εκπαιδευτή.`, test: p => Object.keys(p.openingsTrained || {}).length >= 5 },
+      { id: `theory-25`, icon: `🎓`, name: `Ρεπερτόριο`, desc: `Ολοκλήρωσε 25 διαφορετικά ανοίγματα στον εκπαιδευτή.`, test: p => Object.keys(p.openingsTrained || {}).length >= 25 },
+      { id: `endgames-all`, icon: `🏁`, name: `Μάστορας Φινάλε`, desc: `Πέτυχε τον στόχο σε όλα τα φινάλε.`, test: p => ENDGAMES.every(e => (p.endgames || {})[e.id]) },
+      { id: `lessons-all`, icon: `🧑‍🏫`, name: `Καλός Μαθητής`, desc: `Ολοκλήρωσε όλα τα μαθήματα.`, test: p => LESSONS.every(l => (p.lessons || {})[l.id]) },
+      { id: `variant-win`, icon: `🎲`, name: `Παραλλαγιστής`, desc: `Κέρδισε παρτίδα σε παραλλαγή (960, Λόφος, Τρία Σαχ).`, test: p => (p.stats.variantWins || 0) >= 1 }
     ];
 
     function checkBadges() {
@@ -4367,7 +4741,7 @@
         lines: { hello: [`Ο χρόνος σου μετράει αντίστροφα.`], check: [`Αναπόφευκτο.`], bigCapture: [`Όλα τα καταπίνει ο Χρόνος.`], ouch: [`Ενδιαφέρον…`], win: [`Όπως ήταν γραμμένο.`], lose: [`Αδύνατον. …Συγχαρητήρια, θνητέ.`], draw: [`Ο χρόνος σταμάτησε.`] } }
     ];
 
-    function currentBot() { return appState.gameMode === `ai` ? BOTS.find(b => b.id === appState.botId) || null : null; }
+    function currentBot() { return appState.gameMode === `ai` && !endgameMode ? BOTS.find(b => b.id === appState.botId) || null : null; }
 
     function renderBotPicker() {
       const box = document.getElementById(`bot-picker`), bio = document.getElementById(`bot-bio`);
@@ -4512,7 +4886,7 @@
     function lichessToPuzzle(item) {
       const pz = item.puzzle, tokens = (item.game?.pgn || ``).split(/\s+/).filter(Boolean);
       if (!pz || !Array.isArray(pz.solution) || pz.solution.length === 0 || tokens.length < pz.initialPly + 1) return null;
-      let st = parseFen(START_FEN);
+      let st = parseFen(START_FEN, `standard`);
       for (let i = 0; i < pz.initialPly; i++) { const mv = fastSanToMove(st, tokens[i]); if (!mv) return null; st = applyMove(st, mv); }
       const preFen = stateToFen(st), pre = fastSanToMove(st, tokens[pz.initialPly]);
       if (!pre) return null;
@@ -4523,7 +4897,7 @@
 
     function decoratePuzzle(pz) {
       if (pz.source !== `lichess`) return pz;
-      const st = parseFen(pz.fen), side = st.turn === `w` ? `τα Λευκά` : `τα Μαύρα`;
+      const st = parseFen(pz.fen, `standard`), side = st.turn === `w` ? `τα Λευκά` : `τα Μαύρα`;
       const mate = (pz.themes || []).find(t => /^mateIn\d$/.test(t));
       return { ...pz, title: themesToGreek(pz.themes).split(` • `)[0], theme: themesToGreek(pz.themes),
         prompt: mate ? `Παίζετε με ${side}: ${THEME_GR[mate]}!` : `Παίζετε με ${side}: βρείτε τη συνέχεια που κερδίζει.` };
@@ -4802,6 +5176,583 @@
     }
 
     // =========================================================================
+    // 11γ. ΚΥΜΑ 3 — ΕΞΕΡΕΥΝΗΤΗΣ & ΕΚΠΑΙΔΕΥΤΗΣ ΑΝΟΙΓΜΑΤΩΝ, ΦΙΝΑΛΕ, ΜΑΘΗΜΑΤΑ, ΠΑΡΑΛΛΑΓΕΣ, ΚΟΙΝΟΠΟΙΗΣΗ, ΦΩΝΗ
+    // =========================================================================
+
+    let trainerMode = null, endgameMode = null, lessonMode = null;
+    const opKey = (op) => `${op.eco}|${op.san.join(` `)}`;
+
+    // ---- Εξερευνητής ανοιγμάτων: ποιες συνέχειες «θεωρίας» υπάρχουν από την τρέχουσα θέση ----
+    function renderExplorer() {
+      const box = document.getElementById(`explorer-box`);
+      if (!box) return;
+      if (initialFen !== START_FEN || gameVariant !== `standard` || puzzleMode || lessonMode || endgameMode) {
+        box.innerHTML = `<div class="catalog-desc">Ο εξερευνητής δουλεύει σε παρτίδες κλασικού σκακιού από την αρχική θέση.</div>`;
+        return;
+      }
+      const cur = gameHistory.slice(0, viewPly).map(h => h.san), groups = new Map();
+      let here = null;
+      for (const op of ECO_OPENINGS) {
+        if (op.san.length < cur.length || !cur.every((s, i) => op.san[i] === s)) continue;
+        if (op.san.length === cur.length) { here = op; continue; }
+        const nx = op.san[cur.length], g = groups.get(nx) || { san: nx, count: 0, exact: null, bases: new Map(), traps: 0 };
+        g.count++;
+        if (op.trap) { g.traps++; g.trapName = g.trapName || op.name; }
+        if (op.san.length === cur.length + 1 && !op.trap) g.exact = op;
+        const base = op.name.split(/[:(]/)[0].trim();
+        if (!op.trap) g.bases.set(base, (g.bases.get(base) || 0) + 1);
+        groups.set(nx, g);
+      }
+      // Ετικέτα: το ακριβές άνοιγμα αν υπάρχει, αλλιώς η πιο συχνή «οικογένεια» των γραμμών που ακολουθούν.
+      for (const g of groups.values()) {
+        const top = [...g.bases.entries()].sort((a, b) => b[1] - a[1])[0];
+        g.label = g.exact ? g.exact.name : top ? `${top[0]}${g.count > 1 ? ` — βαριάντες` : ``}` : g.trapName || `Παγίδα`;
+        g.best = { trap: !g.exact && !top && g.traps > 0 };
+      }
+      const rows = [...groups.values()].sort((a, b) => b.count - a.count);
+      const moveNo = Math.floor(cur.length / 2) + 1, dots = cur.length % 2 === 0 ? `.` : `…`;
+      box.innerHTML = `<div class="explorer-head"><span class="eco-pill">${here ? here.eco : rows.length ? `…` : `—`}</span><strong>${here ? here.name : cur.length === 0 ? `Αρχική θέση` : rows.length ? `Μέσα στη θεωρία` : `Εκτός βάσης ανοιγμάτων`}</strong></div>`
+        + (rows.length ? rows.slice(0, 12).map(g => `<button type="button" class="explorer-row" onclick="exploreMove('${g.san}')"><span class="explorer-move">${moveNo}${dots} ${g.san}</span><span class="explorer-name">${g.best.trap ? `⚠️ ` : ``}${g.label}</span><span class="explorer-count" title="Γραμμές στη βάση">${g.count}</span></button>`).join(``)
+          : `<div class="catalog-desc">${cur.length ? `Καμία γνωστή συνέχεια — πλέον παίζει η κατανόηση!` : ``}</div>`);
+    }
+
+    function exploreMove(san) {
+      if (puzzleMode || trainerMode || lessonMode) return;
+      if (!analysisMode && (viewPly !== gameHistory.length || gameEnded || !isHumanTurn(currentState))) toggleAnalysisMode(true);
+      const mv = parseSanMove(getDisplayState(), san);
+      if (mv) performMove(mv, true);
+    }
+
+    // ---- Εκπαιδευτής ανοιγμάτων ----
+    function trainOpening(idx, color) {
+      const op = ECO_OPENINGS[idx];
+      if (!op) return;
+      if (analysisMode) toggleAnalysisMode(false);
+      let st = parseFen(START_FEN, `standard`);
+      const ucis = [];
+      for (const s of op.san) { const mv = parseSanMove(st, s); if (!mv) break; ucis.push(moveToUci(mv)); st = applyMove(st, mv); }
+      startNewGame(START_FEN, false, { standard: true, keepModes: true, humanColor: color });
+      trainerMode = { op, color, ucis, idx: 0, mistakes: 0 };
+      switchTab(`openings`);
+      showToast(`Εξάσκηση: ${op.name} με τα ${color === `w` ? `Λευκά` : `Μαύρα`}. Παίξτε τις κινήσεις της θεωρίας!`);
+      updateTopbarSubtitle(); renderTrainerBox(); renderBoard();
+      trainerAdvance();
+    }
+
+    function trainerAdvance() {
+      const t = trainerMode;
+      if (!t) return;
+      if (t.idx >= t.ucis.length) { trainerComplete(); return; }
+      const mover = t.idx % 2 === 0 ? `w` : `b`;
+      if (mover === t.color) { renderTrainerBox(); return; }
+      setTimeout(() => {
+        if (trainerMode !== t) return;
+        const mv = uciToMove(currentState, t.ucis[t.idx]);
+        if (!mv) { trainerComplete(); return; }
+        t.auto = true; performMove(mv, false); t.auto = false;
+        t.idx++; trainerAdvance();
+      }, 380);
+    }
+
+    function handleTrainerMove(mv) {
+      const t = trainerMode, expected = t.ucis[t.idx];
+      selectedSq = -1; legalForSelected = [];
+      if (moveToUci(mv) === expected) {
+        t.auto = true; performMove(mv, false); t.auto = false;
+        t.idx++; hintArrow = null; trainerAdvance();
+      } else {
+        t.mistakes++;
+        const sol = uciToMove(currentState, expected);
+        if (sol) hintArrow = { from: sol.from, to: sol.to, kind: `green` };
+        renderBoard();
+        showToast(`Όχι — η θεωρία παίζει ${sol ? moveToSan(currentState, sol) : expected}. Δοκιμάστε ξανά.`);
+      }
+    }
+
+    function trainerComplete() {
+      const t = trainerMode;
+      if (!t || t.done) return;
+      t.done = true;
+      const p = appState.profile, key = opKey(t.op), rec = p.openingsTrained[key] || { n: 0, clean: 0, last: `` };
+      rec.n++; if (t.mistakes === 0) rec.clean++; rec.last = dateKey();
+      p.openingsTrained[key] = rec;
+      savePersistedState(); checkBadges(); renderOpeningsList();
+      playSound(`gameover`);
+      showToast(t.mistakes === 0 ? `✅ Τέλεια! ${t.op.name} χωρίς λάθος.` : `Ολοκληρώθηκε με ${t.mistakes} ${t.mistakes === 1 ? `λάθος` : `λάθη`}. Ξαναδοκιμάστε για τέλειο σκορ!`);
+      renderTrainerBox();
+    }
+
+    function exitTrainer(continueVsAi) {
+      const t = trainerMode;
+      trainerMode = null;
+      renderTrainerBox(); updateTopbarSubtitle(); renderBoard();
+      if (continueVsAi && t) {
+        appState.gameMode = `ai`; appState.humanColor = t.color; appState.flipped = t.color === `b`;
+        startClockTimer(); renderBoard();
+        showToast(`Συνεχίζετε την παρτίδα εναντίον του υπολογιστή!`);
+        if (currentState.turn !== appState.humanColor) scheduleAiMove();
+      }
+    }
+
+    function renderTrainerBox() {
+      const box = document.getElementById(`trainer-box`);
+      if (!box) return;
+      const t = trainerMode;
+      if (!t) { box.style.display = `none`; return; }
+      box.style.display = `flex`;
+      const done = t.idx, total = t.ucis.length;
+      box.innerHTML = `<div class="daily-head"><span class="daily-title">🎓 ${t.op.name}</span><span class="eco-pill">${t.op.eco}</span></div>
+        <div class="review-progress" style="display:block"><div class="review-progress-fill" style="width:${Math.round(100 * done / Math.max(1, total))}%"></div></div>
+        <div class="catalog-desc">${t.done ? `Ολοκληρώθηκε! Λάθη: ${t.mistakes}.` : `Παίζετε με τα ${t.color === `w` ? `Λευκά` : `Μαύρα`} • κίνηση ${Math.min(done + 1, total)}/${total} • λάθη: ${t.mistakes}`}</div>
+        <div class="catalog-desc">${t.op.desc}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${t.done ? `<button type="button" class="btn btn-primary btn-sm" onclick="trainOpening(${ECO_OPENINGS.indexOf(t.op)}, '${t.color}')">Ξανά</button><button type="button" class="btn btn-accent-sky btn-sm" onclick="exitTrainer(true)">Συνέχισε με τον υπολογιστή</button>` : ``}
+          <button type="button" class="btn btn-sm" onclick="exitTrainer(false)">Έξοδος</button>
+        </div>`;
+    }
+
+    function trainRandomDue() {
+      const p = appState.profile, today = dateKey();
+      const trained = ECO_OPENINGS.map((op, i) => ({ op, i, rec: p.openingsTrained[opKey(op)] })).filter(x => x.rec && x.rec.last !== today);
+      const pool = trained.length ? trained : ECO_OPENINGS.map((op, i) => ({ op, i })).filter(x => !x.op.trap && x.op.san.length >= 6);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const isDefence = /Άμυνα|Αντιγκαμπί|Αποδεκτό|Μη Αποδεκτό/.test(pick.op.name) || pick.op.fam === `B`;
+      trainOpening(pick.i, isDefence ? `b` : `w`);
+    }
+
+    // ---- Φινάλε εναντίον Stockfish ----
+    const ENDGAMES = [
+      { id: `kq`, icon: `👑`, title: `Ματ με Βασίλισσα`, fen: `8/8/8/4k3/8/8/8/4K2Q w - - 0 1`, user: `w`, goal: `mate`, tip: `Περιορίστε τον βασιλιά σε όλο και μικρότερο κουτί — προσοχή στο πατ!` },
+      { id: `kr`, icon: `🏰`, title: `Ματ με Πύργο`, fen: `8/8/8/4k3/8/8/8/R3K3 w - - 0 1`, user: `w`, goal: `mate`, tip: `Ο πύργος κόβει γραμμές, ο βασιλιάς σας παίρνει την αντίθεση.` },
+      { id: `kbb`, icon: `⛪`, title: `Ματ με Δύο Αξιωματικούς`, fen: `8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1`, user: `w`, goal: `mate`, tip: `Οι αξιωματικοί δίπλα-δίπλα σχηματίζουν τείχος· σπρώξτε τον βασιλιά σε γωνία.` },
+      { id: `kbn`, icon: `🐎`, title: `Ματ με Αξιωματικό & Ίππο`, fen: `8/8/8/4k3/8/8/8/1N2KB2 w - - 0 1`, user: `w`, goal: `mate`, tip: `Το πιο δύσκολο βασικό ματ: μόνο στη γωνία του χρώματος του αξιωματικού (W-μανούβρα).` },
+      { id: `kp-win`, icon: `♙`, title: `Πιόνι & Βασιλιάς: Νίκη`, fen: `4k3/8/4K3/4P3/8/8/8/8 w - - 0 1`, user: `w`, goal: `promote`, tip: `Βασιλιάς μπροστά από το πιόνι στην 6η γραμμή = νίκη. Χρησιμοποιήστε την αντίθεση.` },
+      { id: `kp-draw`, icon: `🛡️`, title: `Πιόνι & Βασιλιάς: Άμυνα`, fen: `8/8/8/4k3/8/4K3/4P3/8 w - - 0 1`, user: `b`, goal: `draw`, moves: 25, tip: `Κρατήστε την αντίθεση μπροστά από το πιόνι — μην υποχωρείτε στο πλάι.` },
+      { id: `lucena`, icon: `🌉`, title: `Θέση Lucena (γέφυρα)`, fen: `1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1`, user: `w`, goal: `promote`, tip: `Rd1+ και «χτίστε τη γέφυρα» με τον πύργο στην 4η γραμμή.` },
+      { id: `philidor`, icon: `🧱`, title: `Θέση Philidor (ισοπαλία)`, fen: `4k3/R7/1r6/3KP3/8/8/8/8 w - - 0 1`, user: `b`, goal: `draw`, moves: 30, tip: `Πύργος στην 6η γραμμή· όταν το πιόνι προχωρήσει, σαχ από πίσω.` },
+      { id: `qp`, icon: `⚔️`, title: `Βασίλισσα εναντίον Πιονιού`, fen: `8/8/8/8/8/8/3pk3/K6Q w - - 0 1`, user: `w`, goal: `reduce`, tip: `Σαχ και καρφώματα ώστε ο βασιλιάς να μπει μπροστά στο πιόνι, μετά φέρτε τον δικό σας.` },
+      { id: `breakthrough`, icon: `💥`, title: `Διάσπαση με Πιόνια`, fen: `8/ppp5/8/PPP5/8/8/8/k6K w - - 0 1`, user: `w`, goal: `promote`, tip: `Μια θυσία στο κέντρο της αλυσίδας ανοίγει δρόμο για προαγωγή.` }
+    ];
+    const ENDGAME_GOALS = { mate: `Κάντε ματ`, promote: `Προάγετε πιόνι`, reduce: `Αφήστε τον αντίπαλο μόνο με τον βασιλιά`, draw: `Κρατήστε την ισοπαλία` };
+
+    function startEndgame(id) {
+      const eg = ENDGAMES.find(e => e.id === id);
+      if (!eg) return;
+      if (analysisMode) toggleAnalysisMode(false);
+      endgameMode = { eg, prevMode: appState.gameMode, userMoves: 0 };
+      appState.gameMode = `ai`;
+      startNewGame(eg.fen, false, { standard: true, keepModes: true, humanColor: eg.user });
+      showToast(`${eg.icon} ${eg.title}: ${ENDGAME_GOALS[eg.goal]}${eg.goal === `draw` ? ` για ${eg.moves} κινήσεις` : ``}.`);
+      renderLearnActive(); updateTopbarSubtitle(); renderBoard();
+    }
+
+    function endgameAfterMove(mv, movingSide) {
+      const em = endgameMode;
+      if (!em || gameEnded || movingSide !== em.eg.user) return;
+      em.userMoves++;
+      const opp = em.eg.user === `w` ? `b` : `w`;
+      if (em.eg.goal === `promote` && mv.promo) { finishEndgame(true, `Προαγωγή! Το φινάλε κερδήθηκε.`); return; }
+      if (em.eg.goal === `reduce` && !currentState.board.some(p => p && p.color === opp && p.type !== `k`)) { finishEndgame(true, `Ο αντίπαλος έμεινε μόνο με τον βασιλιά — η νίκη είναι πλέον τεχνική.`); return; }
+      if (em.eg.goal === `draw` && em.userMoves >= em.eg.moves) { finishEndgame(true, `Άντεξες ${em.eg.moves} κινήσεις — η ισοπαλία κρατήθηκε!`); return; }
+      renderLearnActive();
+    }
+
+    function finishEndgame(success, text) {
+      const em = endgameMode;
+      if (!em) return;
+      gameEnded = true; stopClockTimer();
+      gameResultText = `${success ? `✅` : `❌`} ${text}`;
+      em.done = true; em.success = success;
+      if (success) { appState.profile.endgames[em.eg.id] = dateKey(); savePersistedState(); checkBadges(); }
+      playSound(`gameover`); showToast(gameResultText);
+      renderLearnActive(); renderLearnLists(); renderBoard();
+    }
+
+    function exitEndgame() {
+      const em = endgameMode;
+      endgameMode = null;
+      if (em) appState.gameMode = em.prevMode;
+      startNewGame();
+      renderLearnActive();
+    }
+
+    // ---- Μαθήματα για αρχάριους (διαδραστικά βήματα) ----
+    const LESSONS = [
+      { id: `fork`, icon: `🍴`, title: `Το Πιρούνι`, steps: [
+        { fen: `r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1`, text: `Ο ίππος μπορεί να επιτεθεί σε δύο κομμάτια ταυτόχρονα. Βρείτε το τετράγωνο που απειλεί βασιλιά ΚΑΙ πύργο.`, answers: [`b5c7`], explain: `Nc7+! Ο βασιλιάς πρέπει να φύγει και ο πύργος χάνεται.` },
+        { fen: `7k/8/8/r7/8/8/3Q4/6K1 w - - 0 1`, text: `Και η βασίλισσα κάνει πιρούνια. Δώστε σαχ απειλώντας ταυτόχρονα τον πύργο a5.`, answers: [`d2c3`, `d2d8`], explain: `Σαχ και απειλή στον πύργο: μετά τη μετακίνηση του βασιλιά, Qxa5.` }
+      ] },
+      { id: `pin`, icon: `📌`, title: `Το Κάρφωμα`, steps: [
+        { fen: `4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1`, text: `Κάρφωμα: ένα κομμάτι δεν μπορεί να κινηθεί γιατί πίσω του είναι ο βασιλιάς. Καρφώστε τον ίππο c6.`, answers: [`f1b5`], explain: `Bb5! Ο ίππος c6 είναι καρφωμένος στον βασιλιά e8.` },
+        { fen: `4k3/4q3/8/8/8/8/3K4/7R w - - 0 1`, text: `Καρφώστε τη βασίλισσα στον βασιλιά της — ο πύργος σας είναι προστατευμένος από τον βασιλιά.`, answers: [`h1e1`], explain: `Re1! Η βασίλισσα δεν μπορεί να ξεφύγει και θα χαθεί για πύργο.` }
+      ] },
+      { id: `skewer`, icon: `🍢`, title: `Η Σούβλα`, steps: [
+        { fen: `8/8/8/8/2k4q/8/8/R5K1 w - - 0 1`, text: `Σούβλα: σαχ στον βασιλιά ώστε να αποκαλυφθεί το κομμάτι πίσω του. Δείτε τη γραμμή c4–h4.`, answers: [`a1a4`], explain: `Ra4+! Ο βασιλιάς φεύγει και η βασίλισσα h4 πέφτει.` }
+      ] },
+      { id: `discovered`, icon: `🎭`, title: `Ανακαλυπτόμενη Επίθεση`, steps: [
+        { fen: `4k3/7q/8/8/4B3/8/8/4R1K1 w - - 0 1`, text: `Ο αξιωματικός κρύβει τον πύργο από τον βασιλιά. Αν κινηθεί, αποκαλύπτεται σαχ! Πού να πάει;`, answers: [`e4h7`], explain: `Bxh7+! Αποκαλυπτόμενο σαχ από τον πύργο — και η βασίλισσα κερδήθηκε.` }
+      ] },
+      { id: `backrank`, icon: `🧱`, title: `Ματ Τελευταίας Γραμμής`, steps: [
+        { fen: `6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1`, text: `Ο βασιλιάς είναι φυλακισμένος πίσω από τα πιόνια του. Βρείτε το ματ.`, mate: true, answers: [`a1a8`], explain: `Ra8#! Γι' αυτό οι δυνατοί παίκτες ανοίγουν «παράθυρο» με h3/h6.` }
+      ] },
+      { id: `smothered`, icon: `🫥`, title: `Πνιγμένο Ματ`, steps: [
+        { fen: `6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1`, text: `Ο βασιλιάς είναι περικυκλωμένος από τα δικά του κομμάτια. Ποιο κομμάτι μπορεί να του δώσει ματ;`, mate: true, answers: [`g5f7`], explain: `Nf7#! Το πνιγμένο ματ — ο ίππος πηδάει πάνω από όλους.` }
+      ] },
+      { id: `castling`, icon: `🏯`, title: `Το Ροκέ`, steps: [
+        { fen: `r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1`, text: `Ροκέ: ο βασιλιάς κάνει δύο βήματα προς τον πύργο και ο πύργος πηδάει από πάνω του. Κάντε ροκέ (μικρό ή μεγάλο).`, answers: [`e1g1`, `e1c1`], explain: `Μπράβο! Το ροκέ προστατεύει τον βασιλιά και ενεργοποιεί τον πύργο.` }
+      ] },
+      { id: `enpassant`, icon: `↗️`, title: `Αν Πασάν (en passant)`, steps: [
+        { fen: `4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2`, text: `Το μαύρο πιόνι μόλις πήγε δύο τετράγωνα (d7–d5) δίπλα στο δικό σας. Μπορείτε να το πάρετε «εν παρόδω»!`, answers: [`e5d6`], explain: `exd6 e.p.! Ισχύει μόνο αμέσως μετά τη διπλή κίνηση του πιονιού.` }
+      ] },
+      { id: `promotion`, icon: `⭐`, title: `Η Προαγωγή`, steps: [
+        { fen: `8/P6k/8/8/8/8/8/K7 w - - 0 1`, text: `Ένα πιόνι που φτάνει στην τελευταία γραμμή γίνεται ό,τι θέλετε. Προάγετε σε βασίλισσα!`, answers: [`a7a8q`], explain: `a8=Q! Συνήθως διαλέγουμε βασίλισσα — εκτός αν ένας ίππος δίνει ματ ή αποφεύγει πατ.` }
+      ] }
+    ];
+
+    function startLesson(id, stepIdx = 0) {
+      const lesson = LESSONS.find(l => l.id === id);
+      if (!lesson) return;
+      if (analysisMode) toggleAnalysisMode(false);
+      const step = lesson.steps[stepIdx];
+      const turn = parseFen(step.fen, `standard`).turn;
+      startNewGame(step.fen, false, { standard: true, keepModes: true, humanColor: turn });
+      appState.flipped = turn === `b`;
+      lessonMode = { lesson, idx: stepIdx, wrong: 0, solved: false };
+      renderLearnActive(); updateTopbarSubtitle(); renderBoard();
+    }
+
+    function handleLessonMove(mv) {
+      const lm = lessonMode, step = lm.lesson.steps[lm.idx];
+      if (lm.solved) return;
+      const uci = moveToUci(mv), after = applyMove(currentState, mv);
+      const mates = inCheck(after, after.turn) && generateLegalMoves(after).length === 0;
+      selectedSq = -1; legalForSelected = [];
+      if (step.answers.includes(uci) || (step.mate && mates)) {
+        lm.solved = true; hintArrow = null;
+        lm.auto = true; performMove(mv, false); lm.auto = false;
+        lm.message = `✅ ${step.explain}`;
+        if (lm.idx === lm.lesson.steps.length - 1) { appState.profile.lessons[lm.lesson.id] = dateKey(); savePersistedState(); checkBadges(); renderLearnLists(); }
+      } else {
+        lm.wrong++;
+        lm.message = lm.wrong >= 2 ? `Σκεφτείτε ξανά — δείτε το πράσινο βέλος.` : `Όχι ακριβώς. Δοκιμάστε ξανά!`;
+        if (lm.wrong >= 2) { const sol = uciToMove(currentState, step.answers[0]); if (sol) hintArrow = { from: sol.from, to: sol.to, kind: `green` }; }
+        renderBoard();
+      }
+      renderLearnActive();
+    }
+
+    function lessonNext() {
+      const lm = lessonMode;
+      if (!lm) return;
+      if (lm.idx + 1 < lm.lesson.steps.length) startLesson(lm.lesson.id, lm.idx + 1);
+      else { const i = LESSONS.indexOf(lm.lesson); lessonMode = null; if (LESSONS[i + 1]) startLesson(LESSONS[i + 1].id); else { startNewGame(); renderLearnActive(); showToast(`🎉 Ολοκληρώσατε όλα τα μαθήματα!`); } }
+    }
+
+    function exitLesson() { lessonMode = null; startNewGame(); renderLearnActive(); }
+
+    function renderLearnActive() {
+      const box = document.getElementById(`learn-active`);
+      if (!box) return;
+      if (lessonMode) {
+        const lm = lessonMode, step = lm.lesson.steps[lm.idx];
+        box.style.display = `flex`;
+        box.innerHTML = `<div class="daily-head"><span class="daily-title">${lm.lesson.icon} ${lm.lesson.title}</span><span class="eco-pill">Βήμα ${lm.idx + 1}/${lm.lesson.steps.length}</span></div>
+          <p class="coach-text">${step.text}</p>${lm.message ? `<p class="coach-text"><strong>${lm.message}</strong></p>` : ``}
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">${lm.solved ? `<button type="button" class="btn btn-primary btn-sm" onclick="lessonNext()">Επόμενο ▶</button>` : ``}<button type="button" class="btn btn-sm" onclick="exitLesson()">Έξοδος</button></div>`;
+        return;
+      }
+      if (endgameMode) {
+        const em = endgameMode, eg = em.eg;
+        box.style.display = `flex`;
+        box.innerHTML = `<div class="daily-head"><span class="daily-title">${eg.icon} ${eg.title}</span><span class="eco-pill">${eg.user === `w` ? `Λευκά` : `Μαύρα`}</span></div>
+          <p class="coach-text"><strong>Στόχος:</strong> ${ENDGAME_GOALS[eg.goal]}${eg.goal === `draw` ? ` (${em.userMoves}/${eg.moves} κινήσεις)` : ``}. Αντίπαλος: Stockfish σε πλήρη δύναμη.</p>
+          <p class="catalog-desc">💡 ${eg.tip}</p>${em.done ? `<p class="coach-text"><strong>${gameResultText}</strong></p>` : ``}
+          <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="startEndgame('${eg.id}')">${em.done ? `Ξανά` : `Από την αρχή`}</button><button type="button" class="btn btn-sm" onclick="exitEndgame()">Έξοδος</button></div>`;
+        return;
+      }
+      box.style.display = `none`;
+    }
+
+    function renderLearnLists() {
+      const p = appState.profile, eg = document.getElementById(`endgames-list`), ls = document.getElementById(`lessons-list`), sum = document.getElementById(`learn-summary`);
+      if (eg) eg.innerHTML = ENDGAMES.map(e => `<button type="button" class="learn-tile ${p.endgames[e.id] ? `got` : ``}" onclick="startEndgame('${e.id}')"><span class="badge-icon">${e.icon}</span><span class="badge-name">${e.title}</span><span class="badge-desc">${ENDGAME_GOALS[e.goal]}${p.endgames[e.id] ? ` • ✓` : ``}</span></button>`).join(``);
+      if (ls) ls.innerHTML = LESSONS.map(l => `<button type="button" class="learn-tile ${p.lessons[l.id] ? `got` : ``}" onclick="startLesson('${l.id}')"><span class="badge-icon">${l.icon}</span><span class="badge-name">${l.title}</span><span class="badge-desc">${l.steps.length} ${l.steps.length === 1 ? `βήμα` : `βήματα`}${p.lessons[l.id] ? ` • ✓` : ``}</span></button>`).join(``);
+      if (sum) sum.textContent = `Μαθήματα ${Object.keys(p.lessons).length}/${LESSONS.length} • Φινάλε ${Object.keys(p.endgames).length}/${ENDGAMES.length} • Ανοίγματα σε εξάσκηση ${Object.keys(p.openingsTrained).length}`;
+    }
+
+    // ---- Παραλλαγές: Chess960, Βασιλιάς του Λόφου, Τρία Σαχ ----
+    const VARIANTS = { standard: `Κλασικό`, '960': `Chess960`, koth: `Βασιλιάς του Λόφου`, '3check': `Τρία Σαχ` };
+    const HILL = new Set([27, 28, 35, 36]);
+
+    function random960Fen() {
+      const files = Array(8).fill(null), rnd = (a) => a[Math.floor(Math.random() * a.length)];
+      const free = () => files.map((v, i) => (v ? -1 : i)).filter(i => i >= 0);
+      files[rnd([0, 2, 4, 6])] = `b`; files[rnd([1, 3, 5, 7])] = `b`;
+      files[rnd(free())] = `q`; files[rnd(free())] = `n`; files[rnd(free())] = `n`;
+      const [a, b, c] = free(); files[a] = `r`; files[b] = `k`; files[c] = `r`;
+      const back = files.join(``);
+      return `${back}/pppppppp/8/8/8/8/PPPPPPPP/${back.toUpperCase()} w KQkq - 0 1`;
+    }
+
+    function setVariant(v) {
+      appState.variant = v;
+      document.querySelectorAll(`.variant-btn`).forEach(b => b.classList.toggle(`active`, b.dataset.v === v));
+      const cap = document.getElementById(`variant-caption`);
+      if (cap) cap.textContent = { standard: `Κανονικοί κανόνες.`, '960': `Τυχαία διάταξη πίσω γραμμής (960 θέσεις). Ροκέ: κλικ στον βασιλιά και μετά στον πύργο.`, koth: `Κερδίζετε αν ο βασιλιάς σας φτάσει στο κέντρο (d4, e4, d5, e5).`, '3check': `Κερδίζετε με το τρίτο σαχ που δίνετε.` }[v];
+      savePersistedState();
+      startNewGame();
+    }
+
+    function variantChecks() {
+      const c = { w: 0, b: 0 };
+      for (const h of gameHistory) if (inCheck(h.stateAfter, h.stateAfter.turn)) c[h.stateBefore.turn]++;
+      return c;
+    }
+
+    function variantWinText(mv, mover, gaveCheck) {
+      if (gameVariant === `koth` && mv.piece === `k` && !mv.castle && HILL.has(mv.to)) return `Ο βασιλιάς ${mover === `w` ? `των Λευκών` : `των Μαύρων`} κατέκτησε τον λόφο!`;
+      if (gameVariant === `3check` && gaveCheck && variantChecks()[mover] >= 3) return `Τρίτο σαχ — νίκη για ${mover === `w` ? `τα Λευκά` : `τα Μαύρα`}!`;
+      return null;
+    }
+
+    // Για τα Λευκά/Μαύρα της μηχανής: άμεση νίκη αν υπάρχει, αλλιώς απόφυγε κινήσεις που δίνουν άμεση νίκη στον αντίπαλο.
+    function variantInstantWin(st) {
+      if (gameVariant !== `koth` && gameVariant !== `3check`) return null;
+      const checks = variantChecks();
+      for (const mv of generateLegalMoves(st)) {
+        if (gameVariant === `koth` && mv.piece === `k` && !mv.castle && HILL.has(mv.to)) return mv;
+        if (gameVariant === `3check` && checks[st.turn] >= 2) { const a = applyMove(st, mv); if (inCheck(a, a.turn)) return mv; }
+      }
+      return null;
+    }
+
+    function variantUnsafe(st, mv) {
+      if (gameVariant !== `koth` && gameVariant !== `3check`) return false;
+      const after = applyMove(st, mv), checks = variantChecks(), opp = after.turn;
+      for (const r of generateLegalMoves(after)) {
+        if (gameVariant === `koth` && r.piece === `k` && !r.castle && HILL.has(r.to)) return true;
+        if (gameVariant === `3check` && checks[opp] >= 2) { const a2 = applyMove(after, r); if (inCheck(a2, a2.turn)) return true; }
+      }
+      return false;
+    }
+
+    function variantSafeMove(st, preferred) {
+      if (!preferred || !variantUnsafe(st, preferred)) return preferred;
+      const sign = st.turn === `w` ? 1 : -1;
+      let best = null, bestSc = -Infinity;
+      for (const mv of generateLegalMoves(st)) {
+        if (variantUnsafe(st, mv)) continue;
+        const sc = sign * quiescence(applyMove(st, mv), -Infinity, Infinity, st.turn !== `w`, { count: 250 });
+        if (sc > bestSc) { bestSc = sc; best = mv; }
+      }
+      return best || preferred;
+    }
+
+    // ---- Κοινοποίηση: σύνδεσμος θέσης/παρτίδας, εικόνα PNG, κινούμενο GIF ----
+    function shareUrl(kind) {
+      const base = location.origin + location.pathname;
+      if (kind === `position`) return `${base}#fen=${encodeURIComponent(stateToFen(getDisplayState()))}`;
+      return `${base}#g=${encodeURIComponent(initialFen)}~${gameHistory.map(h => h.uci).join(`.`)}~${gameVariant}`;
+    }
+
+    async function shareLink(kind) {
+      const url = shareUrl(kind), title = kind === `position` ? `Θέση σκακιού — Γλαύκα` : `Παρτίδα σκακιού — Γλαύκα`;
+      try {
+        if (navigator.share) { await navigator.share({ title, url }); return; }
+      } catch (err) { if (err && err.name === `AbortError`) return; }
+      try { await navigator.clipboard.writeText(url); showToast(`🔗 Ο σύνδεσμος αντιγράφηκε!`); }
+      catch (err) { prompt(`Αντιγράψτε τον σύνδεσμο:`, url); }
+    }
+
+    function loadFromHash() {
+      const h = location.hash;
+      if (!h || h.length < 4) return false;
+      try {
+        if (h.startsWith(`#fen=`)) {
+          const fen = decodeURIComponent(h.slice(5));
+          parseFen(fen, `standard`);
+          startNewGame(fen, false, { standard: true });
+          toggleAnalysisMode(true);
+          showToast(`Φορτώθηκε κοινοποιημένη θέση (λειτουργία ανάλυσης).`);
+        } else if (h.startsWith(`#g=`)) {
+          const [fenEnc, movesStr = ``, variant = `standard`] = h.slice(3).split(`~`);
+          const fen = decodeURIComponent(fenEnc);
+          startNewGame(fen, false, { standard: true, variantOverride: VARIANTS[variant] ? variant : `standard` });
+          for (const u of movesStr.split(`.`).filter(Boolean)) {
+            const mv = uciToMove(currentState, u);
+            if (!mv) break;
+            const legal = generateLegalMoves(currentState), san = moveToSan(currentState, mv, legal), before = cloneState(currentState);
+            currentState = applyMove(currentState, mv);
+            gameHistory.push({ stateBefore: before, stateAfter: cloneState(currentState), move: mv, san, uci: u, evalCp: evaluateBoard(currentState) });
+          }
+          viewPly = gameHistory.length;
+          toggleAnalysisMode(true);
+          showToast(`Φορτώθηκε κοινοποιημένη παρτίδα (${gameHistory.length} ημικινήσεις).`);
+        } else return false;
+        history.replaceState(null, ``, location.pathname + location.search);
+        return true;
+      } catch (err) { showToast(`Ο σύνδεσμος δεν είναι έγκυρος.`); return false; }
+    }
+
+    const pieceImgCache = new Map();
+    function resolveCssVars(svg) {
+      const cs = getComputedStyle(document.documentElement);
+      return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || `#888`);
+    }
+    function pieceImage(color, type) {
+      const key = `${appState.pieceStyle}|${document.documentElement.dataset.theme}|${color}${type}`;
+      if (pieceImgCache.has(key)) return pieceImgCache.get(key);
+      let svg = resolveCssVars(getPieceSvg(color, type, appState.pieceStyle));
+      if (!svg.includes(`xmlns=`)) svg = svg.replace(`<svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90"`);
+      const p = new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`; });
+      pieceImgCache.set(key, p);
+      return p;
+    }
+
+    async function drawBoardCanvas(st, size, lastMove, flipped = appState.flipped, ctxIn = null) {
+      const canvas = ctxIn ? ctxIn.canvas : Object.assign(document.createElement(`canvas`), { width: size, height: size });
+      const ctx = ctxIn || canvas.getContext(`2d`), sq = size / 8, cs = getComputedStyle(document.documentElement);
+      const light = cs.getPropertyValue(`--sq-light`).trim() || `#e9dcc0`, dark = cs.getPropertyValue(`--sq-dark`).trim() || `#3c5a80`;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        const vr = flipped ? 7 - r : r, vc = flipped ? 7 - c : c, idx = r * 8 + c;
+        ctx.fillStyle = (r + c) % 2 === 0 ? light : dark;
+        ctx.fillRect(vc * sq, vr * sq, sq, sq);
+        if (lastMove && (idx === lastMove.from || idx === lastMove.to)) { ctx.fillStyle = `rgba(232, 185, 84, 0.42)`; ctx.fillRect(vc * sq, vr * sq, sq, sq); }
+      }
+      ctx.font = `600 ${Math.round(sq * 0.18)}px sans-serif`;
+      for (let i = 0; i < 8; i++) {
+        const f = flipped ? FILES[7 - i] : FILES[i], rk = flipped ? i + 1 : 8 - i;
+        ctx.fillStyle = i % 2 === 0 ? dark : light; ctx.fillText(String(rk), 3, i * sq + sq * 0.22);
+        ctx.fillStyle = i % 2 === 1 ? dark : light; ctx.fillText(f, i * sq + sq - sq * 0.2, size - 4);
+      }
+      const jobs = [];
+      for (let idx = 0; idx < 64; idx++) {
+        const p = st.board[idx];
+        if (!p) continue;
+        const r = Math.floor(idx / 8), c = idx % 8, vr = flipped ? 7 - r : r, vc = flipped ? 7 - c : c;
+        jobs.push(pieceImage(p.color, p.type).then(img => ctx.drawImage(img, vc * sq + sq * 0.04, vr * sq + sq * 0.04, sq * 0.92, sq * 0.92)));
+      }
+      await Promise.all(jobs);
+      return canvas;
+    }
+
+    async function deliverBlob(blob, filename, title) {
+      const file = new File([blob], filename, { type: blob.type });
+      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; } } catch (err) { if (err && err.name === `AbortError`) return; }
+      const url = URL.createObjectURL(blob), a = document.createElement(`a`);
+      a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`Έγινε λήψη: ${filename}`);
+    }
+
+    async function exportPng() {
+      const st = getDisplayState(), lm = getLastMoveSquares();
+      const canvas = await drawBoardCanvas(st, 800, lm);
+      canvas.toBlob(b => b && deliverBlob(b, `glauka-thesi.png`, `Θέση σκακιού`), `image/png`);
+    }
+
+    // Ελάχιστος κωδικοποιητής GIF89a (παλέτα 256 χρωμάτων + LZW), χωρίς εξωτερικές βιβλιοθήκες.
+    function gifLzw(indices, minCode) {
+      const clear = 1 << minCode, eoi = clear + 1, out = [];
+      let codeSize = minCode + 1, next = eoi + 1, dict = new Map(), cur = 0, bits = 0;
+      const emit = (code) => { cur |= code << bits; bits += codeSize; while (bits >= 8) { out.push(cur & 255); cur >>>= 8; bits -= 8; } };
+      emit(clear);
+      let prefix = indices[0];
+      for (let i = 1; i < indices.length; i++) {
+        const k = indices[i], key = (prefix << 8) | k;
+        const hit = dict.get(key);
+        if (hit !== undefined) { prefix = hit; continue; }
+        emit(prefix);
+        if (next < 4096) { dict.set(key, next++); if (next > (1 << codeSize) && codeSize < 12) codeSize++; }
+        else { emit(clear); dict = new Map(); next = eoi + 1; codeSize = minCode + 1; }
+        prefix = k;
+      }
+      emit(prefix); emit(eoi);
+      if (bits > 0) out.push(cur & 255);
+      return out;
+    }
+
+    function encodeGif(frames, w, h, delays) {
+      const counts = new Map();
+      for (const f of frames) for (let i = 0; i < f.length; i += 16) { const k = ((f[i] >> 3) << 10) | ((f[i + 1] >> 3) << 5) | (f[i + 2] >> 3); counts.set(k, (counts.get(k) || 0) + 1); }
+      const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 256).map(e => e[0]);
+      const pal = top.map(k => [((k >> 10) & 31) * 8 + 4, ((k >> 5) & 31) * 8 + 4, (k & 31) * 8 + 4]);
+      while (pal.length < 256) pal.push([0, 0, 0]);
+      const near = new Map();
+      const nearest = (k) => {
+        let v = near.get(k);
+        if (v !== undefined) return v;
+        const r = ((k >> 10) & 31) * 8 + 4, g = ((k >> 5) & 31) * 8 + 4, b = (k & 31) * 8 + 4;
+        let bd = Infinity; v = 0;
+        for (let i = 0; i < top.length; i++) { const p = pal[i], d = (p[0] - r) ** 2 + (p[1] - g) ** 2 + (p[2] - b) ** 2; if (d < bd) { bd = d; v = i; } }
+        near.set(k, v); return v;
+      };
+      const bytes = [];
+      const str = (s) => { for (const ch of s) bytes.push(ch.charCodeAt(0)); };
+      const u16 = (n) => bytes.push(n & 255, (n >> 8) & 255);
+      str(`GIF89a`); u16(w); u16(h); bytes.push(0xF7, 0, 0);
+      for (const p of pal) bytes.push(p[0], p[1], p[2]);
+      bytes.push(0x21, 0xFF, 0x0B); str(`NETSCAPE2.0`); bytes.push(0x03, 0x01, 0, 0, 0);
+      frames.forEach((f, fi) => {
+        bytes.push(0x21, 0xF9, 0x04, 0x00); u16(delays[fi]); bytes.push(0, 0);
+        bytes.push(0x2C); u16(0); u16(0); u16(w); u16(h); bytes.push(0);
+        const idx = new Uint8Array(w * h);
+        for (let p = 0, i = 0; p < idx.length; p++, i += 4) idx[p] = nearest(((f[i] >> 3) << 10) | ((f[i + 1] >> 3) << 5) | (f[i + 2] >> 3));
+        bytes.push(8);
+        const data = gifLzw(idx, 8);
+        for (let i = 0; i < data.length; i += 255) { const chunk = data.slice(i, i + 255); bytes.push(chunk.length, ...chunk); }
+        bytes.push(0);
+      });
+      bytes.push(0x3B);
+      return new Blob([new Uint8Array(bytes)], { type: `image/gif` });
+    }
+
+    async function exportGif() {
+      if (gameHistory.length === 0) { showToast(`Δεν υπάρχουν κινήσεις για κινούμενη εικόνα.`); return; }
+      const size = 320, maxPlies = 160, hist = gameHistory.slice(0, maxPlies);
+      showToast(`Δημιουργία GIF (${hist.length + 1} καρέ)…`);
+      const canvas = Object.assign(document.createElement(`canvas`), { width: size, height: size }), ctx = canvas.getContext(`2d`, { willReadFrequently: true });
+      const frames = [], delays = [];
+      const states = [parseFen(initialFen), ...hist.map(h => h.stateAfter)];
+      for (let i = 0; i < states.length; i++) {
+        await drawBoardCanvas(states[i], size, i > 0 ? { from: hist[i - 1].move.from, to: hist[i - 1].move.to } : null, appState.flipped, ctx);
+        frames.push(ctx.getImageData(0, 0, size, size).data);
+        delays.push(i === 0 ? 120 : i === states.length - 1 ? 400 : 75);
+        if (i % 10 === 0) await new Promise(r => setTimeout(r, 0));
+      }
+      const blob = encodeGif(frames, size, size, delays);
+      deliverBlob(blob, `glauka-partida.gif`, `Παρτίδα σκακιού`);
+    }
+
+    // ---- Εκφώνηση κινήσεων στα ελληνικά (Web Speech API) ----
+    const SPEAK_PIECE = { N: `Ίππος`, B: `Αξιωματικός`, R: `Πύργος`, Q: `Βασίλισσα`, K: `Βασιλιάς` };
+    const SPEAK_FILE = { a: `α`, b: `μπι`, c: `σι`, d: `ντι`, e: `ι`, f: `εφ`, g: `τζι`, h: `έιτς` };
+    function sanToSpeech(san) {
+      if (san.startsWith(`O-O-O`)) return `Μεγάλο ροκέ` + (san.includes(`#`) ? `, ματ!` : san.includes(`+`) ? `, σαχ` : ``);
+      if (san.startsWith(`O-O`)) return `Μικρό ροκέ` + (san.includes(`#`) ? `, ματ!` : san.includes(`+`) ? `, σαχ` : ``);
+      let s = san, out = [];
+      if (SPEAK_PIECE[s[0]]) { out.push(SPEAK_PIECE[s[0]]); s = s.slice(1); }
+      const m = s.match(/^([a-h]?[1-8]?)(x?)([a-h])([1-8])(=([NBRQ]))?([+#]?)$/);
+      if (!m) return san;
+      if (m[1]) out.push(m[1].split(``).map(ch => SPEAK_FILE[ch] || ch).join(` `));
+      if (m[2]) out.push(`παίρνει`);
+      out.push(`${SPEAK_FILE[m[3]]} ${m[4]}`);
+      const extra = [];
+      if (m[6]) extra.push(`προαγωγή σε ${SPEAK_PIECE[m[6]].toLowerCase()}`);
+      if (m[7] === `+`) extra.push(`σαχ`); else if (m[7] === `#`) extra.push(`ματ!`);
+      return [out.join(` `), ...extra].join(`, `);
+    }
+    function speakMove(san) {
+      if (!appState.prefs.voice || !(`speechSynthesis` in window) || rush) return;
+      try {
+        const u = new SpeechSynthesisUtterance(sanToSpeech(san));
+        u.lang = `el-GR`; u.rate = 1.05;
+        const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(`el`));
+        if (v) u.voice = v;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      } catch (err) {}
+    }
+
+    // =========================================================================
     // 12. APPEARANCE, STATS & PWA INSTALL
     // =========================================================================
 
@@ -4942,7 +5893,7 @@
       const cm = document.getElementById(`custom-min`), ci = document.getElementById(`custom-inc`);
       if (cm) cm.value = appState.timeControl.min; if (ci) ci.value = appState.timeControl.inc;
 
-      const chkMap = { 'chk-autoqueen': `autoQueen`, 'chk-premove': `premove`, 'chk-evalbar': `showEvalBar`, 'chk-coords': `showCoords`, 'chk-legal': `showLegal`, 'chk-sound': `soundEnabled` };
+      const chkMap = { 'chk-autoqueen': `autoQueen`, 'chk-premove': `premove`, 'chk-evalbar': `showEvalBar`, 'chk-coords': `showCoords`, 'chk-legal': `showLegal`, 'chk-sound': `soundEnabled`, 'chk-voice': `voice` };
       for (const [id, key] of Object.entries(chkMap)) {
         const el = document.getElementById(id); if (el) el.checked = Boolean(appState.prefs[key]);
       }
@@ -4955,7 +5906,11 @@
       renderDailyCard();
       renderProfileStats();
       registerServiceWorker();
+      document.querySelectorAll(`.variant-btn`).forEach(b => b.classList.toggle(`active`, b.dataset.v === appState.variant));
       startNewGame(START_FEN);
+      renderLearnLists();
+      loadFromHash();
+      window.addEventListener(`hashchange`, loadFromHash);
       updateEngineBadge();
       setTimeout(engineInit, 600);
     }
