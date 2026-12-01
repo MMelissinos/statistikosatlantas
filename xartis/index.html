@@ -36,6 +36,16 @@
 <script>
 (function(){
   // Link σε άλλη θεματική (π.χ. #economy): κρύβουμε τον στατικό τίτλο «Γεννήσεις» μέχρι να γραφτεί ο σωστός.
+  // 02/12/2026 · Λειτουργία εφαρμογής: μέσα στη Γλαύκα (?app=1) ή εγκατεστημένος (standalone).
+  // Δική του μπάρα αντί για το μενού του blog, χρώματα της Γλαύκας. Μένει για όλη τη συνεδρία της καρτέλας,
+  // ώστε και οι σελίδες περιοχών να ανοίγουν ως μέρος της εφαρμογής.
+  var app = /[?&]app=1(&|$)/.test(location.search) || matchMedia("(display-mode: standalone)").matches;
+  try { if (sessionStorage.getItem("xartis_app") === "1") app = true; } catch (e) {}
+  if (app) {
+    document.documentElement.classList.add("app");
+    try { sessionStorage.setItem("xartis_app", "1"); } catch (e) {}
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = "#0B1628";
+  }
   // ?embed=1: ο χάρτης μέσα σε iframe άλλου site, χωρίς header, θεματικές και σημειώσεις.
   if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
   var s = decodeURIComponent(location.hash.slice(1)).split("/")[0];
@@ -473,6 +483,47 @@ select {
   .layout > .controls { padding-top: 6px; }
 }
 
+/* Λειτουργία εφαρμογής (Γλαύκα / εγκατεστημένος χάρτης) */
+.app-bar { display: none; }
+:root.app {
+  --bg: #0B1628; --surface: #0F1F38; --land: #13243F; --region: #22385A; --coast: #4A6286;
+  --ink: #E8EEF7; --ink-2: #B9C6D8; --muted: #8FA3BF; --rule: #1E3150;
+  --hairline: rgba(232, 238, 247, 0.10); --bubble: #5D9DE8; --bubble-edge: #F2B450; --mid: #2B3A52;
+  --neg-1: #4b2b26; --neg-2: #7d3329; --neg-3: #b23f2f; --neg-4: #e0614b; --neg-5: #f59b86;
+  --pos-1: #1f3049; --pos-2: #1c4f8f; --pos-3: #2f77cf; --pos-4: #5d9de8; --pos-5: #a3c8f3;
+  --seq-1: #1b2c44; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #6da7ec; --seq-6: #b7d3f6;
+  --hdr: calc(57px + env(safe-area-inset-top, 0px));
+  color-scheme: dark;
+}
+.app .atlas-site-header { display: none; }
+.app .app-bar {
+  display: block; position: sticky; top: 0; z-index: 100;
+  background: #0D1B31; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.app-bar-in {
+  max-width: 1440px; margin: 0 auto; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.app-brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); text-decoration: none; }
+.app-brand img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+.app-brand span { display: grid; min-width: 0; line-height: 1.15; }
+.app-brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; white-space: nowrap; }
+.app-brand small { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.app-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; min-width: 38px; padding: 0 12px;
+  border: 1px solid rgba(242, 180, 80, 0.45); border-radius: 999px; background: rgba(242, 180, 80, 0.12);
+  color: #F2B450; font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.app-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#appSearch { padding: 0; width: 38px; }
+.app .segmented button[aria-pressed="true"], .app .play { background: #F2B450; color: #0B1628; border-color: #F2B450; }
+.app .stories button[aria-current="true"] { box-shadow: inset 3px 0 0 #F2B450; }
+@media (max-width: 1099px) { .app .rail .search-btn { display: none; } .app .rail { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .app-btn span { display: none; } .app-btn { padding: 0; width: 38px; } }
+.app .pwa-install-btn { display: none !important; }
+
 /* Κοινοποίηση & λήψη */
 .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
 .share-row button {
@@ -568,6 +619,19 @@ select {
         <a href="https://statistikosatlantas.com/about/">Σχετικά</a>
       </nav>
     </details>
+  </div>
+</header>
+
+<header class="app-bar" aria-label="Στατιστικός Χάρτης">
+  <div class="app-bar-in">
+    <a class="app-brand" href="./" aria-label="Στατιστικός Χάρτης, αρχή">
+      <img src="icon-192.png?v=root1" alt="" width="34" height="34">
+      <span><b>Στατιστικός Χάρτης</b><small id="appSub">Ελλάδα · ΕΛΣΤΑΤ και Eurostat</small></span>
+    </a>
+    <nav class="app-actions" aria-label="Εφαρμογή">
+      <a class="app-btn" href="perioxes/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Περιοχές</span></a>
+      <button class="app-btn" type="button" id="appSearch" aria-label="Αναζήτηση περιοχής ή δείκτη"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </nav>
   </div>
 </header>
 
@@ -2068,6 +2132,19 @@ function syncShare() {
   if (!$("embedBox").hidden) $("embedCode").value = embedCode();
 }
 
+function bindApp() {
+  const app = document.documentElement.classList.contains("app");
+  if (!app) return;
+  $("appSearch").addEventListener("click", openPalette);
+  const n = stories().reduce((sum, s) => sum + s.indicators.length, 0);
+  $("appSub").textContent = `${n} δείκτες · ${Object.keys(R.nuts2).length + Object.keys(R.nuts3).length} περιοχές`;
+  // Μέσα στην εφαρμογή, σύνδεσμοι προς άλλα sites (πηγές, blog) ανοίγουν σε νέα καρτέλα.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (a && a.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; }
+  }, true);
+}
+
 function bindShare() {
   $("shareLink").addEventListener("click", shareLink);
   $("shareCsv").addEventListener("click", () => { if (ind) makeCsv(); });
@@ -2226,6 +2303,7 @@ async function start(saved = {}) {
     renderStoryNav();
     bindPalette();
     bindShare();
+    bindApp();
     const link = linkTarget();
     if (link.indicator || link.selected || link.year || link.compare) saved = { ...saved, ...link };
     Object.assign(state, {

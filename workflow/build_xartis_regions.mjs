@@ -192,6 +192,14 @@ td.name a{color:var(--ink);text-decoration:none;font-weight:600}td.name a:hover{
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);align-items:center}
 .key i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--me);margin-right:5px;vertical-align:-1px}
 .key i.o{background:var(--dot)}.key i.l{width:12px;height:0;border-top:1px dashed var(--ink-2);border-radius:0}
+:root.app{--bg:#0B1628;--surface:#0F1F38;--ink:#E8EEF7;--ink-2:#B9C6D8;--muted:#8FA3BF;--rule:#1E3150;--hair:rgba(232,238,247,.10);--accent:#F2B450;--dot:#4A6286;--me:#F2B450;color-scheme:dark}
+.app-back{display:none}
+.app .hdr{background:#0D1B31;border-color:rgba(255,255,255,.08);position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.app .hdr nav,.app .brand{display:none}
+.app .app-back{display:inline-flex;align-items:center;gap:8px;color:#F2B450;text-decoration:none;font-weight:600;min-height:38px;padding:0 14px;border:1px solid rgba(242,180,80,.45);border-radius:999px;background:rgba(242,180,80,.12)}
+.app .app-title{display:block}
+.app-title{display:none;font-family:var(--font-display);font-size:1.15rem;color:var(--ink)}
+.app .cta{background:#F2B450;color:#0B1628}
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .group{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
 .group h2{font-size:1.25rem}.group h2 a{color:var(--ink);text-decoration:none}.group h2 a:hover{color:var(--accent)}
@@ -199,6 +207,7 @@ td.name a{color:var(--ink);text-decoration:none;font-weight:600}td.name a:hover{
 `;
 
 const header = (depth) => `<header class="hdr"><div class="hdr-in">
+<a class="app-back" href="${depth}">← Χάρτης</a><span class="app-title">Στατιστικός Χάρτης</span>
 <a class="brand" href="https://statistikosatlantas.com/"><img src="${depth}icon-art-68.webp" alt="" width="34" height="34">Στατιστικός <span>Άτλαντας</span></a>
 <nav aria-label="Κύριο μενού"><a class="keep" href="${SITE}/xartis/" aria-current="page">Χάρτης</a><a href="${SITE}/">Εργαλεία</a><a href="https://statistikosatlantas.com/category/arthra/">Άρθρα</a><a href="https://statistikosatlantas.com/category/evrimata/">Ευρήματα</a><a href="https://statistikosatlantas.com/about/">Σχετικά</a></nav>
 </div></header>`;
@@ -223,6 +232,7 @@ function head({ title, desc, url, depth, jsonld }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${depth}icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="${depth}fonts/GFSDidot-GrLat.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var a=/[?&]app=1(&|$)/.test(location.search)||matchMedia("(display-mode: standalone)").matches;try{if(sessionStorage.getItem("xartis_app")==="1")a=true}catch(e){}if(!a)return;document.documentElement.classList.add("app");try{sessionStorage.setItem("xartis_app","1")}catch(e){}document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href]");if(l&&l.origin!==location.origin){l.target="_blank";l.rel="noopener"}},true)})();</script>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>
 <style>${CSS.trim()}</style>
 </head>
