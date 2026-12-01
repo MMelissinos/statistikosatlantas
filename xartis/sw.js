@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xartis-atlanta-v8';
+const CACHE_NAME = 'xartis-atlanta-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -51,7 +51,9 @@ self.addEventListener('fetch', (event) => {
         .then((resp) => {
           if (resp.ok) {
             const copy = resp.clone();
-            const key = event.request.mode === 'navigate' ? './index.html' : event.request;
+            // Μόνο ο ίδιος ο χάρτης αποθηκεύεται ως index.html· οι σελίδες περιοχών (perioxes/…) με τη δική τους διεύθυνση.
+            const isMap = url.pathname.endsWith('/xartis/') || url.pathname.endsWith('/xartis/index.html');
+            const key = event.request.mode === 'navigate' && isMap ? './index.html' : event.request;
             caches.open(CACHE_NAME).then((c) => c.put(key, copy));
           }
           return resp;

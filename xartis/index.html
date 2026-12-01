@@ -339,6 +339,8 @@ select {
 #spark .dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #spark text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .hint { color: var(--muted); font-size: var(--step--1); }
+.region-link { justify-self: start; margin-top: 4px; font-size: var(--step--1); font-weight: 600; color: var(--bubble-edge); text-decoration: none; }
+.region-link:hover { text-decoration: underline; }
 
 /* Κατάταξη */
 .ranking { grid-area: ranking; display: grid; gap: 10px; align-content: start; }
@@ -616,6 +618,7 @@ select {
       <p class="detail-sub" id="detailSub"></p>
       <svg id="spark" viewBox="0 0 360 96" aria-hidden="true"></svg>
       <p class="hint" id="detailHint">Πάτησε μια περιοχή στον χάρτη ή στη λίστα.</p>
+      <a class="region-link" id="regionLink" href="perioxes/" hidden></a>
     </aside>
 
     <section class="ranking" aria-labelledby="rankTitle">
@@ -632,6 +635,7 @@ select {
     <ul id="noteList"></ul>
     <p id="sourceLine"></p>
     <p class="checked" id="checkedLine"></p>
+    <p><a href="perioxes/">Όλες οι περιοχές σε αριθμούς</a>: μία σελίδα για κάθε περιφέρεια και περιφερειακή ενότητα, με όλους τους δείκτες.</p>
     <p>Χάρτης: όρια NUTS 2021 της Eurostat (GISCO, μέσω Nuts2json). Προβολή: εγκάρσια Μερκατορική με κεντρικό μεσημβρινό 24° Α, όπως το ΕΓΣΑ87.</p>
   </footer>
 </div>
@@ -1170,6 +1174,20 @@ function render() {
   $("yearPeriod").textContent = ind.window ? `${ind.window.name[0].toUpperCase()}${ind.window.name.slice(1)} ${period(state.year)}` : "";
   $("year").value = metricYears().indexOf(state.year);
   syncHash();
+  syncRegionLink();
+}
+
+// 02/12/2026: σύνδεσμος από την κάρτα στη στατική σελίδα της περιοχής (xartis/perioxes/<slug>/).
+let regionPages = null;
+fetch("data/region-pages.json").then((r) => (r.ok ? r.json() : null)).then((j) => { regionPages = j; if (ind) syncRegionLink(); }).catch(() => {});
+function syncRegionLink() {
+  const a = $("regionLink");
+  const code = state.selected && (state.level === "nuts2" ? state.selected.slice(0, 4) : state.selected);
+  const slug = code && regionPages?.[code];
+  a.hidden = !slug;
+  if (!slug) return;
+  a.href = `perioxes/${slug}/`;
+  a.textContent = `Όλα τα στοιχεία για ${R.nuts3[code] ?? R.nuts2[code]} →`;
 }
 
 function showTooltip(event, block) {
