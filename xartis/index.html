@@ -36,6 +36,8 @@
 <script>
 (function(){
   // Link σε άλλη θεματική (π.χ. #economy): κρύβουμε τον στατικό τίτλο «Γεννήσεις» μέχρι να γραφτεί ο σωστός.
+  // ?embed=1: ο χάρτης μέσα σε iframe άλλου site, χωρίς header, θεματικές και σημειώσεις.
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
   var s = decodeURIComponent(location.hash.slice(1)).split("/")[0];
   if (s && s !== "births-deaths") document.documentElement.classList.add("deep-link");
   // Χωρίς hash ανοίγει η πρώτη θεματική: γεννήσεις + πληθυσμός (για τα «ανά 1.000»).
@@ -281,6 +283,7 @@ select {
 #map .bubble.pos { fill: var(--pos-4); stroke: var(--pos-5); }
 .swatch { display: inline-flex; align-items: center; gap: 6px; }
 .swatch::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); opacity: 0.75; }
+#map .compared { fill: none; stroke: var(--neg-4); stroke-width: 2.4; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 #map .selected { fill: none; stroke: var(--ink); stroke-width: 2.4; vector-effect: non-scaling-stroke; pointer-events: none; }
 .map-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--step--1); text-align: center; padding: 16px; }
 [hidden] { display: none !important; }  /* η κλάση με display (π.χ. .map-status) δεν πρέπει να νικά το hidden */
@@ -339,6 +342,15 @@ select {
 #spark .dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #spark text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .hint { color: var(--muted); font-size: var(--step--1); }
+#spark .cmp { fill: none; stroke: var(--neg-4); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#spark .nat { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.spark-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: var(--step--1); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.spark-key .k { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--ink); margin-left: 6px; }
+.spark-key .k:first-child { margin-left: 0; }
+.spark-key .k.cmp { border-color: var(--neg-4); }
+.spark-key .k.nat { border-top: 1.5px dashed var(--muted); }
+.compare-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--step--1); color: var(--muted); margin-top: 2px; }
+.compare-row select { max-width: 100%; min-height: 36px; }
 .region-link { justify-self: start; margin-top: 4px; font-size: var(--step--1); font-weight: 600; color: var(--bubble-edge); text-decoration: none; }
 .region-link:hover { text-decoration: underline; }
 
@@ -461,6 +473,33 @@ select {
   .layout > .controls { padding-top: 6px; }
 }
 
+/* Κοινοποίηση & λήψη */
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.share-row button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink-2);
+  font-size: var(--step--1); cursor: pointer;
+}
+.share-row button:hover, .share-row button[aria-expanded="true"] { border-color: var(--ink-2); color: var(--ink); }
+.share-row svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-msg { font-size: var(--step--1); color: var(--ink-2); }
+.embed-box { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; max-width: 46rem; }
+.embed-box label { font-size: var(--step--1); color: var(--ink-2); }
+.embed-box textarea { width: 100%; font: 0.8rem/1.4 ui-monospace, Consolas, monospace; border: 1px solid var(--rule); border-radius: 8px; padding: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
+.embed-box button { justify-self: start; border: 0; border-radius: 999px; background: var(--ink); color: var(--surface); padding: 7px 14px; font-size: var(--step--1); cursor: pointer; }
+@media (max-width: 639px) { .share-row button { min-height: 40px; padding: 0 11px; } #shareEmbed, .embed-box { display: none !important; } }
+
+/* Ενσωμάτωση σε άλλο site (?embed=1) */
+.embed-credit { display: none; }
+.embed { --hdr: 0px; }
+.embed .atlas-site-header, .embed .rail, .embed .notes, .embed .share-row, .embed .embed-box, .embed .region-link { display: none !important; }
+.embed .page { padding-top: 12px; max-width: none; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; }
+.embed body { padding-bottom: 44px; }
+.embed .embed-credit {
+  display: inline-flex; position: fixed; right: 10px; bottom: 10px; z-index: 50; padding: 6px 12px; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.8rem; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.2);
+}
+
 /* Αναζήτηση */
 .palette {
   position: fixed; inset: 0; z-index: 300; background: rgba(8, 14, 13, 0.42);
@@ -545,6 +584,18 @@ select {
     <p class="eyebrow">Στατιστικός Άτλας Ελλάδας<span class="eyebrow-topic"> · <span id="eyebrowTopic">Δημογραφία</span></span></p>
     <h1 id="headline">Οι γεννήσεις στην Ελλάδα, περιοχή προς περιοχή</h1>
     <p class="dek" id="dek">Στοιχεία της ΕΛΣΤΑΤ από το 1980 μέχρι σήμερα.</p>
+    <div class="share-row" role="group" aria-label="Κοινοποίηση και λήψη">
+      <button type="button" id="shareLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Κοινοποίηση</button>
+      <button type="button" id="sharePng"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Εικόνα</button>
+      <button type="button" id="shareCsv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>CSV</button>
+      <button type="button" id="shareEmbed" aria-expanded="false" aria-controls="embedBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>Ενσωμάτωση</button>
+      <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
+    </div>
+    <div class="embed-box" id="embedBox" hidden>
+      <label for="embedCode">Βάλε τον χάρτη στο site σου, όπως τον βλέπεις τώρα:</label>
+      <textarea id="embedCode" rows="3" readonly></textarea>
+      <button type="button" id="embedCopy">Αντιγραφή κώδικα</button>
+    </div>
   </header>
   <script>
   // Link σε θεματική: δείξε αμέσως το όνομά της αντί για τον στατικό τίτλο των γεννήσεων (ο τελικός τίτλος γράφεται με τα δεδομένα).
@@ -617,6 +668,11 @@ select {
       <p class="detail-value" id="detailValue">–</p>
       <p class="detail-sub" id="detailSub"></p>
       <svg id="spark" viewBox="0 0 360 96" aria-hidden="true"></svg>
+      <p class="spark-key" id="sparkKey" hidden></p>
+      <div class="compare-row" id="compareRow" hidden>
+        <label for="compareSel">Σύγκρινε με</label>
+        <select id="compareSel"></select>
+      </div>
       <p class="hint" id="detailHint">Πάτησε μια περιοχή στον χάρτη ή στη λίστα.</p>
       <a class="region-link" id="regionLink" href="perioxes/" hidden></a>
     </aside>
@@ -639,6 +695,8 @@ select {
     <p>Χάρτης: όρια NUTS 2021 της Eurostat (GISCO, μέσω Nuts2json). Προβολή: εγκάρσια Μερκατορική με κεντρικό μεσημβρινό 24° Α, όπως το ΕΓΣΑ87.</p>
   </footer>
 </div>
+
+<a class="embed-credit" id="embedCredit" href="https://tools.statistikosatlantas.com/xartis/" target="_blank" rel="noopener">Στατιστικός Άτλαντας ↗</a>
 
 <div class="palette" id="palette" hidden>
   <div class="pal" role="dialog" aria-modal="true" aria-label="Αναζήτηση περιοχής ή δείκτη">
@@ -1129,12 +1187,15 @@ function setupMap() {
   svg.append("path").attr("class", "borders");
   svg.append("path").attr("class", "coast").attr("d", path(topojson.mesh(topo, topo.objects.nuts3, (a, b) => a === b)));
   svg.append("g").attr("class", "bubbles");
+  svg.append("path").attr("class", "compared");
   svg.append("path").attr("class", "selected");
   svg.select(".placeholder").raise(); // το έτοιμο SVG μένει ορατό μέχρι το πρώτο render()
 }
 
+let viewBlocks = [];
 function render() {
   const blocks = computeView();
+  viewBlocks = blocks;
   const blockOf = new Map();
   for (const block of blocks) for (const code of block.members) blockOf.set(code, block);
   const current = state.selected ? blockOf.get(state.selected) : null;
@@ -1165,6 +1226,8 @@ function render() {
     .attr("r", (b) => Math.max(1.5, radius(Math.abs(b.value))));
 
   svg.select(".selected").attr("d", current ? path(blockShape(current)) : null);
+  const compared = current && state.compare ? blockOf.get(state.compare) : null;
+  svg.select(".compared").attr("d", compared && compared !== current ? path(blockShape(compared)) : null);
 
   renderLegend();
   renderDetail(current, blocks);
@@ -1175,6 +1238,7 @@ function render() {
   $("year").value = metricYears().indexOf(state.year);
   syncHash();
   syncRegionLink();
+  syncShare();
 }
 
 // 02/12/2026: σύνδεσμος από την κάρτα στη στατική σελίδα της περιοχής (xartis/perioxes/<slug>/).
@@ -1391,7 +1455,7 @@ function renderDetail(block, blocks) {
       }
     }
     if (provisionalNote([year, base])) sub.append(document.createElement("br"), provisionalNote([year, base]));
-    renderSpark((y) => blockRatio(block, level, y), fmtRatio);
+    renderSpark((y) => blockRatio(block, level, y), fmtRatio, (b) => (y) => blockRatio(b, level, y), block);
     return;
   }
 
@@ -1401,7 +1465,8 @@ function renderDetail(block, blocks) {
     $("detailValue").querySelector("span").textContent = fmtRate(rateOf(value, population));
     $("detailValue").querySelector("small").textContent = `${ind.short.toLowerCase()} ${ind.rate.label} το ${year}`;
     sub.append(`${fmtValue(value)} ${ind.unit}, μέσος πληθυσμός ${fmt(population)}`);
-    renderSpark((y) => rateOf(valueAt(y), meanPopulation(block, level, y)), fmtRate);
+    renderSpark((y) => rateOf(valueAt(y), meanPopulation(block, level, y)), fmtRate,
+      (b) => (y) => rateOf(b ? blockValue(b, level, y) : national(y), meanPopulation(b, level, y)), block);
     return;
   }
 
@@ -1435,15 +1500,22 @@ function renderDetail(block, blocks) {
     }
   }
   if (provisionalNote([year, base])) sub.append(document.createElement("br"), provisionalNote([year, base]));
-  renderSpark(valueAt, fmtValue);
+  renderSpark(valueAt, fmtValue, (b) => (y) => (b ? blockValue(b, level, y) : national(y)), block);
 }
 
 // Μικρό γράφημα με την πορεία της περιοχής σε όλα τα χρόνια.
-function renderSpark(valueAt, format) {
+// 02/12/2026: με σύγκριση (state.compare) σχεδιάζει και τη δεύτερη περιοχή και τη χώρα (διακεκομμένη).
+function renderSpark(valueAt, format, seriesOf = null, block = null) {
   const svg = d3.select("#spark");
   svg.selectAll("*").remove();
   const data = ind.years.map((year) => ({ year, value: valueAt(year) }));
   const valid = data.filter((d) => d.value != null);
+  const other = renderCompare(block, seriesOf, format);
+  const extra = other ? [
+    { cls: "nat", data: ind.years.map((year) => ({ year, value: seriesOf(null)(year) })) },
+    { cls: "cmp", data: ind.years.map((year) => ({ year, value: seriesOf(other)(year) })) },
+  ] : [];
+  const pool = [...valid, ...extra.flatMap((e) => e.data.filter((d) => d.value != null))];
   if (valid.length < 2) {
     svg.append("text").attr("x", 0).attr("y", 50).text("Δεν υπάρχει χρονοσειρά για αυτή την περιοχή.");
     return;
@@ -1453,7 +1525,7 @@ function renderSpark(valueAt, format) {
   // Συνήθως ο άξονας ξεκινά από το 0. Δείκτες με ratio.zero = false (π.χ. προσδόκιμο ζωής, 79–84 έτη)
   // δείχνουν μόνο το εύρος των τιμών τους, αλλιώς η γραμμή θα φαινόταν επίπεδη.
   const fromZero = !(isRatio() && ind.ratio?.zero === false);
-  let [lo, hi] = d3.extent(valid, (d) => d.value);
+  let [lo, hi] = d3.extent(pool, (d) => d.value);
   if (fromZero) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
   else if (lo === hi) { lo -= 0.5; hi += 0.5; }
   const y = d3.scaleLinear().domain([lo, hi]).nice(3).range([96 - m.b, m.t]);
@@ -1465,6 +1537,7 @@ function renderSpark(valueAt, format) {
   if (lo < 0 || !fromZero) svg.append("text").attr("x", m.l + 2).attr("y", y(y.domain()[0]) - 4).text(format(y.domain()[0]));
   const defined = (d) => d.value != null;
   if (fromZero) svg.append("path").attr("class", "area").attr("d", d3.area().defined(defined).x((d) => x(d.year)).y0(y(0)).y1((d) => y(d.value))(data));
+  for (const e of extra) svg.append("path").attr("class", e.cls).attr("d", d3.line().defined(defined).x((d) => x(d.year)).y((d) => y(d.value))(e.data));
   svg.append("path").attr("class", "line").attr("d", d3.line().defined(defined).x((d) => x(d.year)).y((d) => y(d.value))(data));
   const baseValue = data.find((d) => d.year === state.base)?.value;
   if ((state.metric === "change" || state.metric === "diff") && baseValue != null) {
@@ -1474,6 +1547,29 @@ function renderSpark(valueAt, format) {
   if (now?.value != null) svg.append("circle").attr("class", "dot").attr("cx", x(now.year)).attr("cy", y(now.value)).attr("r", 4.5);
   svg.append("text").attr("x", m.l).attr("y", 96).text(period(ind.years[0]));
   svg.append("text").attr("x", 360 - m.r).attr("y", 96).attr("text-anchor", "end").text(period(ind.years[ind.years.length - 1]));
+}
+
+function renderCompare(block, seriesOf, format) {
+  const row = $("compareRow"), key = $("sparkKey"), sel = $("compareSel");
+  const can = !!(block && seriesOf);
+  row.hidden = !can;
+  if (!can) { key.hidden = true; return null; }
+  const others = viewBlocks.filter((b) => b !== block && b.value != null).sort((a, b) => a.name.localeCompare(b.name, "el"));
+  const other = state.compare ? others.find((b) => b.members.includes(state.compare)) ?? null : null;
+  sel.innerHTML = "";
+  sel.append(new Option("Καμία περιοχή", ""));
+  for (const b of others) sel.append(new Option(b.name, b.members[0]));
+  sel.value = other ? other.members[0] : "";
+  key.hidden = !other;
+  if (other) {
+    const a = format(seriesOf(block)(state.year)), b = format(seriesOf(other)(state.year)), n = format(seriesOf(null)(state.year));
+    key.innerHTML = `<span class="k me"></span><span></span><span class="k cmp"></span><span></span><span class="k nat"></span><span></span>`;
+    const t = key.querySelectorAll("span:not(.k)");
+    t[0].textContent = `${block.name} ${a}`;
+    t[1].textContent = `${other.name} ${b}`;
+    t[2].textContent = `Ελλάδα ${n}`;
+  }
+  return other;
 }
 
 function renderRanking(blocks, current) {
@@ -1716,7 +1812,8 @@ function bindControls() {
   $("baseYear").addEventListener("change", (e) => { state.base = +e.target.value; state.baseChosen = true; render(); });
   $("year").addEventListener("input", (e) => { stop(); state.year = metricYears()[+e.target.value]; render(); });
   $("play").addEventListener("click", play);
-  $("clearSel").addEventListener("click", () => { state.selected = null; render(); });
+  $("clearSel").addEventListener("click", () => { state.selected = null; state.compare = null; render(); });
+  $("compareSel").addEventListener("change", (e) => { state.compare = e.target.value || null; render(); });
   $("rankMore").addEventListener("click", () => { state.showAll = !state.showAll; render(); });
   window.addEventListener("resize", () => renderLegend());
 }
@@ -1820,6 +1917,8 @@ function linkTarget() {
   if (indicator && manifest.indicators.some((i) => i.id === indicator)) out.indicator = indicator;
   for (const part of rest) {
     if (/^\d{4}$/.test(part)) { out.year = +part; continue; }
+    const vs = part.match(/^vs-(EL[0-9A-Z]{2,3})$/);
+    if (vs) { const c = vs[1]; out.compare = c.length === 4 ? NUTS3.find((x) => x.startsWith(c)) : (NUTS3.includes(c) ? c : undefined); continue; }
     if (!/^EL[0-9A-Z]{2,3}$/.test(part)) continue;
     const level = part.length === 4 ? "nuts2" : "nuts3";
     const member = level === "nuts2" ? NUTS3.find((c) => c.startsWith(part)) : (NUTS3.includes(part) ? part : null);
@@ -1834,12 +1933,155 @@ function syncHash() {
   if (!state.story || !state.indicator) return;
   const parts = [state.story, state.indicator];
   if (state.selected) parts.push(state.level === "nuts2" ? state.selected.slice(0, 4) : state.selected);
+  if (state.selected && state.compare) parts.push("vs-" + (state.level === "nuts2" ? state.compare.slice(0, 4) : state.compare));
   const years = metricYears();
   if (state.year != null && state.year !== years[years.length - 1]) parts.push(state.year);
   const hash = "#" + parts.join("/");
   if (location.hash !== hash) {
     try { history.replaceState(null, "", hash); } catch { /* σε κάποιες προβολές δεν επιτρέπεται */ }
   }
+}
+
+// --- Κοινοποίηση, εικόνα, CSV, ενσωμάτωση (02/12/2026) ------------------------------
+const MAP_URL = "https://tools.statistikosatlantas.com/xartis/";
+const shareUrl = () => MAP_URL + location.hash;
+const sourceText = () => $("sourceLine").textContent.replace(/^\s*Πηγή:\s*/, "").replace(/\s*Σελίδα της πηγής\s*$/, "").trim();
+let msgTimer = null;
+function shareMsg(text) {
+  $("shareMsg").textContent = text;
+  clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => { $("shareMsg").textContent = ""; }, 4000);
+}
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+}
+const fileStem = () => `atlantas-${ind.id}-${state.year}${state.selected ? "-" + (state.level === "nuts2" ? state.selected.slice(0, 4) : state.selected) : ""}`;
+
+async function shareLink() {
+  const url = shareUrl();
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: $("headline").textContent, text: "Στατιστικός Άτλαντας", url }); return; } catch (e) { if (e?.name === "AbortError") return; }
+  }
+  shareMsg((await copyText(url)) ? "Ο σύνδεσμος αντιγράφηκε. Ανοίγει ακριβώς αυτή την εικόνα του χάρτη." : url);
+}
+
+function rankedBlocks() {
+  const ascending = state.metric === "change" || isBalance();
+  return viewBlocks.filter((b) => b.metric != null).sort((a, b) => (ascending ? a.metric - b.metric : b.metric - a.metric));
+}
+
+function makeCsv() {
+  const q = (v) => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const num = (v) => (v == null ? "" : String(+v.toFixed(6)).replace(".", ","));
+  const lines = [
+    [`${ind.title}`], [$("rankTitle").textContent], [`Πηγή: ${sourceText()}`], [`Σύνδεσμος: ${shareUrl()}`], [],
+    ["Θέση", "Περιοχή", "Κωδικοί NUTS", "Τιμή (όπως στον χάρτη)", "Τιμή (αριθμός)", `${ind.short} (σύνολο)`],
+    ...rankedBlocks().map((b, i) => [i + 1, b.name, state.level === "nuts2" ? b.members[0].slice(0, 4) : b.members.join(" "), fmtMetric(b.metric), num(b.metric), num(b.value)]),
+  ];
+  download(new Blob(["\ufeff" + lines.map((l) => l.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `${fileStem()}.csv`);
+  shareMsg("Το CSV κατέβηκε (ανοίγει στο Excel με ελληνικούς χαρακτήρες).");
+}
+
+// Εικόνα 1200 px για social: τίτλος, υπόμνημα, χάρτης, πηγή. Τα χρώματα του θέματος (ανοιχτό/σκούρο) όπως τα βλέπεις.
+async function makePng() {
+  await document.fonts.ready;
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const svgEl = $("map");
+  const clone = svgEl.cloneNode(true);
+  const src = svgEl.querySelectorAll("*"), dst = clone.querySelectorAll("*");
+  src.forEach((el, i) => {
+    const cs = getComputedStyle(el), d = dst[i];
+    for (const prop of ["fill", "stroke", "stroke-width", "fill-opacity", "stroke-opacity", "stroke-dasharray", "stroke-linejoin", "opacity", "vector-effect"]) d.setAttribute(prop, cs.getPropertyValue(prop));
+    d.removeAttribute("class");
+  });
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", "1000");
+  clone.setAttribute("height", "900");
+  const svgUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
+  const img = new Image();
+  await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = svgUrl; });
+  URL.revokeObjectURL(svgUrl);
+
+  const W = 1200, P = 56, inner = W - 2 * P;
+  const measure = document.createElement("canvas").getContext("2d");
+  const wrap = (text, font, max) => {
+    measure.font = font;
+    const out = []; let line = "";
+    for (const w of text.split(/\s+/)) { const t = line ? `${line} ${w}` : w; if (measure.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; }
+    if (line) out.push(line);
+    return out;
+  };
+  const fTitle = '400 50px "GFS Didot", Georgia, serif', fSub = '500 24px Commissioner, system-ui, sans-serif', fSmall = '400 19px Commissioner, system-ui, sans-serif';
+  const title = wrap($("headline").textContent, fTitle, inner);
+  const legendTitle = $("legend").querySelector(".legend-title")?.textContent ?? "";
+  const swatches = [...$("legend").querySelectorAll(".legend-scale span")].map((sp) => getComputedStyle(sp).backgroundColor);
+  const ticks = [...$("legend").querySelectorAll(".legend-ticks span")].map((sp) => sp.textContent);
+  const region = state.selected ? $("detailName").textContent : "";
+  const source = wrap(`Πηγή: ${sourceText()}`, fSmall, inner);
+  const mapH = Math.round(inner * 0.9);
+  const H = P + title.length * 58 + 16 + 34 + (swatches.length ? 56 : 0) + 12 + mapH + 20 + source.length * 26 + 48 + P / 2;
+
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  c.fillStyle = css("--bg"); c.fillRect(0, 0, W, H);
+  let y = P;
+  c.fillStyle = css("--ink"); c.font = fTitle; c.textBaseline = "top";
+  for (const l of title) { c.fillText(l, P, y); y += 58; }
+  y += 16;
+  c.font = fSub; c.fillStyle = css("--ink-2");
+  c.fillText(region ? `${legendTitle} · ${region}` : legendTitle, P, y); y += 34;
+  if (swatches.length) {
+    const sw = Math.min(118, inner / swatches.length);
+    swatches.forEach((col, i) => { c.fillStyle = col; c.fillRect(P + i * sw, y, sw - 2, 16); });
+    c.font = '400 16px Commissioner, system-ui, sans-serif'; c.fillStyle = css("--muted"); c.textAlign = "center";
+    ticks.forEach((t, i) => c.fillText(t, P + i * sw + sw / 2, y + 24));
+    c.textAlign = "left"; y += 56;
+  }
+  y += 12;
+  c.drawImage(img, P, y, inner, mapH); y += mapH + 20;
+  c.font = fSmall; c.fillStyle = css("--muted");
+  for (const l of source) { c.fillText(l, P, y); y += 26; }
+  y += 14;
+  c.font = '700 21px Commissioner, system-ui, sans-serif'; c.fillStyle = css("--ink");
+  c.fillText("Στατιστικός Άτλαντας", P, y);
+  c.font = '400 19px Commissioner, system-ui, sans-serif'; c.fillStyle = css("--muted"); c.textAlign = "right";
+  c.fillText("tools.statistikosatlantas.com/xartis", W - P, y + 2); c.textAlign = "left";
+  cv.toBlob((blob) => { if (blob) { download(blob, `${fileStem()}.png`); shareMsg("Η εικόνα κατέβηκε. Αναφέρετε την πηγή όταν τη δημοσιεύετε."); } }, "image/png");
+}
+
+function embedCode() {
+  const t = $("headline").textContent.replace(/"/g, "&quot;");
+  return `<iframe src="${MAP_URL}?embed=1${location.hash}" title="${t} · Στατιστικός Άτλαντας" width="100%" height="760" style="border:0;max-width:100%" loading="lazy"></iframe>`;
+}
+function syncShare() {
+  $("embedCredit").href = shareUrl();
+  if (!$("embedBox").hidden) $("embedCode").value = embedCode();
+}
+
+function bindShare() {
+  $("shareLink").addEventListener("click", shareLink);
+  $("shareCsv").addEventListener("click", () => { if (ind) makeCsv(); });
+  $("sharePng").addEventListener("click", () => { if (ind) makePng().catch((e) => { console.error(e); shareMsg("Η εικόνα δεν φτιάχτηκε. Δοκίμασε ξανά."); }); });
+  $("shareEmbed").addEventListener("click", () => {
+    const box = $("embedBox"), open = box.hidden;
+    box.hidden = !open;
+    $("shareEmbed").setAttribute("aria-expanded", String(open));
+    if (open) { $("embedCode").value = embedCode(); $("embedCode").select(); }
+  });
+  $("embedCopy").addEventListener("click", async () => {
+    $("embedCode").select();
+    shareMsg((await copyText($("embedCode").value)) ? "Ο κώδικας αντιγράφηκε." : "Επίλεξε τον κώδικα και αντέγραψέ τον.");
+  });
 }
 
 // --- Αναζήτηση (Ctrl K) -----------------------------------------------------------
@@ -1960,6 +2202,7 @@ async function openStory(id, saved = {}) {
   stop();
   state.story = story.id;
   state.selected = saved.selected ?? null;
+  state.compare = saved.compare ?? null;
   state.baseChosen = false;
   document.querySelectorAll("[data-story]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.story === story.id)));
   $("eyebrowTopic").textContent = story.title;
@@ -1982,8 +2225,9 @@ async function start(saved = {}) {
     // Δείκτες με hidden (π.χ. οι ετήσιες εκτιμήσεις πληθυσμού) δεν είναι επιλογές του χάρτη.
     renderStoryNav();
     bindPalette();
+    bindShare();
     const link = linkTarget();
-    if (link.indicator || link.selected || link.year) saved = { ...saved, ...link };
+    if (link.indicator || link.selected || link.year || link.compare) saved = { ...saved, ...link };
     Object.assign(state, {
       preferredMetric: saved.preferredMetric ?? saved.metric ?? "change",
       level: saved.level ?? state.level,
@@ -1996,7 +2240,7 @@ async function start(saved = {}) {
     await openStory(fromLink ?? fromSaved ?? list[0].id, saved);
     window.addEventListener("hashchange", () => {
       const t = linkTarget();
-      if (stories().some((s) => s.id === t.story) && (t.story !== state.story || t.indicator || t.selected || t.year)) {
+      if (stories().some((s) => s.id === t.story) && (t.story !== state.story || t.indicator || t.selected || t.year || t.compare)) {
         if (t.level) { state.level = t.level; state.preferredLevel = t.level; setPressed("level", t.level); }
         openStory(t.story, t);
       }
