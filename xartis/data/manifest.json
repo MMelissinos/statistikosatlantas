@@ -803,9 +803,69 @@
         "sha256": "01e0d9e531f12e9a86cebadca6b9cd9a105f5819092893fd3457469d542bf112",
         "retrieved": "2026-11-23T00:01:54+00:00"
       }
+    },
+    {
+      "id": "air_passengers",
+      "title": "Επιβάτες αεροδρομίων",
+      "short": "Αεροπορικοί επιβάτες",
+      "kind": "count",
+      "hidden": false,
+      "file": "data/indicators/air_passengers.json",
+      "years": [
+        2003,
+        2024
+      ],
+      "updatedAt": "2026-12-01T14:56:09+00:00",
+      "source": {
+        "org": "Eurostat",
+        "table": "tran_r_avpa_nm (επιβάτες αεροπορικών μεταφορών ανά περιφέρεια NUTS2)",
+        "page": "https://ec.europa.eu/eurostat/databrowser/view/tran_r_avpa_nm/default/table",
+        "sha256": "a6cb3e51d826c0cb0a0778a4d8699324a01d9d3035ea6b9e22ec93394ea9f033",
+        "retrieved": "2026-12-01T14:54:10+00:00"
+      }
+    },
+    {
+      "id": "severe_deprivation",
+      "title": "Σοβαρή υλική και κοινωνική στέρηση",
+      "short": "Σοβαρή στέρηση",
+      "kind": "level",
+      "hidden": false,
+      "file": "data/indicators/severe_deprivation.json",
+      "years": [
+        2018,
+        2025
+      ],
+      "updatedAt": "2026-12-01T14:56:09+00:00",
+      "source": {
+        "org": "Eurostat",
+        "table": "ilc_mdsd18 (σοβαρή υλική και κοινωνική στέρηση ανά περιφέρεια NUTS2)",
+        "page": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mdsd18/default/table",
+        "sha256": "7b0ee1f9beab7a1b8b2aaabee2af86b4d6a0ee88fc9f6992394452ff37148fdf",
+        "retrieved": "2026-12-01T14:54:11+00:00"
+      }
+    },
+    {
+      "id": "employment_rate_women",
+      "title": "Απασχόληση γυναικών 20–64 ετών",
+      "short": "Απασχόληση γυναικών",
+      "kind": "level",
+      "hidden": false,
+      "file": "data/indicators/employment_rate_women.json",
+      "years": [
+        1999,
+        2025
+      ],
+      "updatedAt": "2026-12-01T14:56:09+00:00",
+      "source": {
+        "org": "Eurostat",
+        "table": "lfst_r_lfe2emprt (ποσοστό απασχόλησης γυναικών 20–64 ανά περιφέρεια NUTS2)",
+        "page": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table",
+        "sha256": "9e26f03a0476071a740712799a44956bbea35a52e18884a113f35d03fe9b9993",
+        "retrieved": "2026-12-01T14:54:12+00:00"
+      }
     }
   ],
-  "checkedAt": "2026-11-21T15:00:33.894631+00:00",
+  "checkedAt": "2026-12-01T14:56:09+00:00",
   "scales": {
     "events": 55584,
     "births_mothers_40plus": 3987,
@@ -838,7 +898,10 @@
     "research_expenditure": 2.27,
     "researchers_employment": 1.7,
     "knowledge_intensive_services": 51,
-    "lung_cancer_mortality": 72.03
+    "lung_cancer_mortality": 72.03,
+    "air_passengers": 31599500,
+    "severe_deprivation": 28.0,
+    "employment_rate_women": 67.3
   },
   "stories": [
     {
@@ -868,10 +931,12 @@
       "indicators": [
         "unemployment",
         "employment_rate",
+        "employment_rate_women",
         "gdp",
         "gdp_census_population",
         "household_income",
-        "poverty_risk"
+        "poverty_risk",
+        "severe_deprivation"
       ]
     },
     {
@@ -880,7 +945,8 @@
       "indicators": [
         "agri_employment",
         "tourism_employment",
-        "tourism_nights"
+        "tourism_nights",
+        "air_passengers"
       ]
     },
     {
