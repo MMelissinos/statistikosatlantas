@@ -1795,7 +1795,9 @@
   favs = loadStore(FAVS_KEY, {});
   renderSubs();
 
-  const unlocked = localStorage.getItem(UNLOCK_KEY) === MASTER_PIN_HASH;
+  // 02/12/2026 (απόφαση χρήστη): χωρίς PIN: ανοίγει κατευθείαν.
+  $('lockNowBtn').hidden = true;
+  const unlocked = true;
   if (!unlocked) {
     $('lockScreen').hidden = false;
   } else if (subs.length > 0) {

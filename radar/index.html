@@ -971,13 +971,11 @@
     $('installBtn').hidden = true;
   });
 
-  // Init — πάντα κλειδωμένο σε νέα/ανώνυμη συσκευή μέχρι να μπει το PIN
+  // 02/12/2026 (απόφαση χρήστη): χωρίς PIN: ανοίγει κατευθείαν (τα στοιχεία μένουν μόνο σε αυτή τη συσκευή).
   loadItems();
   syncPinButtons();
-  $('lockNowBtn').hidden = false;
-  if (localStorage.getItem(UNLOCK_KEY) !== activePinHash()) {
-    $('lockScreen').hidden = false;
-  }
+  $('lockNowBtn').hidden = true;
+  $('lockScreen').hidden = true;
   renderAll();
 })();
 </script>

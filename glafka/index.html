@@ -355,7 +355,7 @@
     }
 
     function selectApp(id, forceReload = false) {
-      if (!APPS[id]) id = 'anagnostis';
+      if (!APPS[id]) id = 'xartis';
       const viewport = document.getElementById('viewport');
 
       if (!frames[id]) {
@@ -388,7 +388,7 @@
       document.getElementById('appShell').classList.remove('hidden');
 
       const hashTab = (location.hash || '').replace(/^#/, '');
-      let startTab = 'anagnostis';
+      let startTab = 'xartis'; // 02/12/2026: ο Αναγνώστης θέλει ακόμη PIN (κρυπτογραφημένα άρθρα)
       if (APPS[hashTab]) {
         startTab = hashTab;
       } else {
@@ -440,13 +440,8 @@
 
     // Auto-unlock if device already verified
     (function init() {
-      let ok = false;
-      try { ok = localStorage.getItem(GLAFKA_UNLOCK_KEY) === MASTER_SALTED_HASH; } catch {}
-      if (ok) {
-        openShell();
-      } else {
-        setTimeout(() => document.getElementById('pinInput').focus(), 120);
-      }
+      // 02/12/2026 (απόφαση χρήστη): χωρίς PIN: η Γλαύκα ανοίγει κατευθείαν στις εφαρμογές.
+      openShell();
     })();
 
     // Install prompt

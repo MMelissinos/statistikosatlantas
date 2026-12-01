@@ -371,9 +371,9 @@
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); dp = e; $('installBtn').hidden = false; });
   $('installBtn').addEventListener('click', async () => { if (!dp) return; dp.prompt(); try { await dp.userChoice; } catch {} dp = null; $('installBtn').hidden = true; });
 
-  if (localStorage.getItem(UNLOCK_KEY) === MASTER_HASH) {
-    bootApp();
-  }
+  // 02/12/2026 (απόφαση χρήστη): χωρίς PIN: ανοίγει κατευθείαν.
+  $('lockNowBtn').hidden = true;
+  bootApp();
 })();
 </script>
 </body>
