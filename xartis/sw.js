@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xartis-atlanta-v6';
+const CACHE_NAME = 'xartis-atlanta-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,9 +7,10 @@ const CORE_ASSETS = [
   './icon-192.png?v=root1',
   './icon-512.png?v=root1',
   './icon-maskable-512.png?v=root1',
-  './vendor/d3.min.js',
+  './vendor/d3.xartis.min.js',
   './vendor/topojson-client.min.js',
-  './fonts/GFSDidot-Regular.ttf',
+  './fonts/GFSDidot-GrLat.woff2',
+  './icon-art-68.webp',
   './fonts/Commissioner-GrLat.woff2',
   './data/manifest.json',
   './data/geo/greece.topo.json',
