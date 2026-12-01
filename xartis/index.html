@@ -199,7 +199,7 @@ button, select, input { font: inherit; color: inherit; }
    και ο χάρτης ανεβαίνει 16–43px, αντί να σπάει σε δύο γραμμές με κεφαλαία και απόσταση γραμμάτων.
    Το θέμα κρύβεται μόνο όταν φαίνονται οι καρτέλες (με έναν χάρτη η πλοήγηση κρύβεται και το θέμα μένει). */
 @media (max-width: 639px) {
-  .stories:not([hidden]) ~ .masthead .eyebrow-topic { display: none; }
+  .page:has(.stories:not([hidden])) .masthead .eyebrow-topic { display: none; }
   .masthead { gap: 8px; }
 }
 .masthead h1 { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.12; }
@@ -388,6 +388,101 @@ select {
 .notes .checked { display: inline-flex; align-items: center; gap: 6px; }
 .notes .checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0ca30c; }
 
+/* ---------------------------------------------------------------------------
+   02/12/2026 · Φάση 2: ο χάρτης μένει μπροστά σου.
+   Desktop ≥1100px: στήλη αριστερά με αναζήτηση και θεματικές· ο χάρτης «κολλάει» όσο κάνεις κύλιση στη δεξιά στήλη.
+   Κινητό <640px: ο χάρτης με τη χρονιά και το υπόμνημα κολλάει κάτω από το header και οι επιλογές, η περιοχή
+   και η κατάταξη περνούν από κάτω του σαν φύλλο. Έτσι κάθε αλλαγή φαίνεται αμέσως στον χάρτη.
+   --------------------------------------------------------------------------- */
+:root { --hdr: 57px; }
+@media (max-width: 860px) { :root { --hdr: 61px; } }
+.main { display: grid; gap: 20px; min-width: 0; }
+.rail { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 12px; }
+.rail .stories { grid-column: 1; grid-row: 1; }
+.search-btn {
+  grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--surface); color: var(--ink-2); cursor: pointer; font-size: var(--step--1); white-space: nowrap;
+}
+.search-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+.search-btn svg, .pal-in svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+.search-btn kbd { font: inherit; font-size: 0.7rem; border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; color: var(--muted); }
+.search-label { display: none; }
+@media (hover: none) { .search-btn kbd { display: none; } }
+@media (min-width: 1100px) { .search-label { display: inline; } }
+
+@media (min-width: 1100px) {
+  .page {
+    max-width: 1440px; column-gap: 32px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas: "rail main" "rail notes";
+    align-items: start;
+  }
+  .rail {
+    grid-area: rail; grid-template-columns: 1fr; gap: 12px;
+    position: sticky; top: calc(var(--hdr) + 16px);
+    max-height: calc(100vh - var(--hdr) - 32px); overflow-y: auto; overflow-x: hidden; padding-bottom: 8px;
+  }
+  .rail .stories, .search-btn { grid-column: 1; grid-row: auto; }
+  .search-btn { width: 100%; border-radius: 10px; }
+  .search-btn kbd { margin-left: auto; }
+  .main { grid-area: main; }
+  .notes { grid-area: notes; }
+  .stories { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; border-bottom: 0; }
+  .stories button {
+    min-height: 40px; padding: 8px 10px; margin: 0; border: 0; border-radius: 8px;
+    line-height: 1.25; text-align: start;
+  }
+  .stories button:hover { background: var(--surface); color: var(--ink); }
+  .stories button[aria-current="true"] { background: var(--surface); color: var(--ink); border: 0; padding-bottom: 8px; box-shadow: inset 3px 0 0 var(--ink); }
+  .stories.loading { min-height: 440px; }
+}
+
+/* Ο χάρτης κολλάει δίπλα στις επιλογές (desktop) */
+@media (min-width: 900px) {
+  .map-col { position: sticky; top: calc(var(--hdr) + 12px); align-self: start; }
+  #map { max-height: calc(100vh - var(--hdr) - 190px); }
+}
+
+/* Κινητό: ο χάρτης κολλάει πάνω, τα υπόλοιπα περνούν από κάτω σαν φύλλο */
+@media (max-width: 639px) {
+  .map-col {
+    position: sticky; top: calc(var(--hdr) - 1px); z-index: 20; align-self: start; /* -1px: χωρίς κενό κάτω από το header */
+    background: var(--bg); margin-inline: -16px; padding: 6px 16px 10px; gap: 8px;
+    box-shadow: 0 12px 14px -14px rgba(0, 0, 0, 0.35);
+  }
+  #map { max-height: 34vh; max-height: 34svh; }
+  .timeline { gap: 10px; }
+  .play { width: 40px; height: 40px; }
+  .year-label { font-size: 1.75rem; }
+  .legend { gap: 4px 12px; }
+  .layout > .controls { padding-top: 6px; }
+}
+
+/* Αναζήτηση */
+.palette {
+  position: fixed; inset: 0; z-index: 300; background: rgba(8, 14, 13, 0.42);
+  display: grid; justify-items: center; align-content: start;
+  padding: max(12vh, calc(env(safe-area-inset-top, 0px) + 16px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+}
+.pal {
+  width: min(560px, 100%); background: var(--surface); border: 1px solid var(--rule); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); overflow: hidden; display: grid;
+}
+.pal-in { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.pal-in input { flex: 1; min-width: 0; border: 0; background: none; padding: 15px 0; font-size: 1rem; color: var(--ink); outline: none; }
+.pal-in input::-webkit-search-cancel-button { display: none; }
+.pal-close { border: 1px solid var(--rule); background: var(--bg); border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; color: var(--muted); cursor: pointer; }
+#palList { list-style: none; margin: 0; padding: 6px; max-height: min(420px, 60vh); overflow-y: auto; }
+#palList .grp { padding: 10px 10px 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+#palList [role="option"] {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: var(--step-0);
+}
+#palList [role="option"] small { color: var(--muted); font-size: var(--step--1); text-align: right; }
+#palList [role="option"][aria-selected="true"] { background: var(--bg); box-shadow: inset 3px 0 0 var(--bubble-edge); }
+#palList .empty { padding: 14px 10px; color: var(--muted); font-size: var(--step--1); }
+
 @media (prefers-reduced-motion: reduce) {
   #map .block, #map .bubble { transition: none; }
 }
@@ -436,7 +531,14 @@ select {
 </header>
 
 <div class="page">
-  <nav class="stories loading" id="storyNav" aria-label="Χάρτες"></nav>
+  <aside class="rail" aria-label="Θεματικές και αναζήτηση">
+    <button type="button" class="search-btn" id="searchBtn" aria-haspopup="dialog" aria-keyshortcuts="Control+K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="search-label">Περιοχή ή δείκτης…</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav class="stories loading" id="storyNav" aria-label="Χάρτες"></nav>
+  </aside>
+  <div class="main">
   <header class="masthead">
     <p class="eyebrow">Στατιστικός Άτλας Ελλάδας<span class="eyebrow-topic"> · <span id="eyebrowTopic">Δημογραφία</span></span></p>
     <h1 id="headline">Οι γεννήσεις στην Ελλάδα, περιοχή προς περιοχή</h1>
@@ -522,6 +624,7 @@ select {
       <button type="button" class="more" id="rankMore" hidden></button>
     </section>
   </div>
+  </div><!-- /.main -->
 
   <footer class="notes">
     <h2>Πηγές και σημειώσεις</h2>
@@ -531,6 +634,18 @@ select {
     <p class="checked" id="checkedLine"></p>
     <p>Χάρτης: όρια NUTS 2021 της Eurostat (GISCO, μέσω Nuts2json). Προβολή: εγκάρσια Μερκατορική με κεντρικό μεσημβρινό 24° Α, όπως το ΕΓΣΑ87.</p>
   </footer>
+</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="pal" role="dialog" aria-modal="true" aria-label="Αναζήτηση περιοχής ή δείκτη">
+    <div class="pal-in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="palInput" type="search" autocomplete="off" spellcheck="false" placeholder="Γράψε περιοχή ή δείκτη, π.χ. «Κοζάνη» ή «φτώχεια»"
+        role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list">
+      <button type="button" class="pal-close" id="palClose" aria-label="Κλείσιμο">Esc</button>
+    </div>
+    <ul id="palList" role="listbox" aria-label="Αποτελέσματα"></ul>
+  </div>
 </div>
 
 <script src="vendor/d3.xartis.min.js"></script>
@@ -1054,6 +1169,7 @@ function render() {
   $("yearPeriod").hidden = !ind.window;
   $("yearPeriod").textContent = ind.window ? `${ind.window.name[0].toUpperCase()}${ind.window.name.slice(1)} ${period(state.year)}` : "";
   $("year").value = metricYears().indexOf(state.year);
+  syncHash();
 }
 
 function showTooltip(event, block) {
@@ -1679,16 +1795,145 @@ function renderIndicatorPicker(story) {
 
 // 17/11: link σε συγκεκριμένο σημείο του χάρτη: #θέμα/δείκτης/περιοχή (π.χ. #residents/census/EL53).
 // Περιοχή με 4 χαρακτήρες = περιφέρεια (NUTS2), με 5 = περιφερειακή ενότητα (NUTS3).
+// 02/12/2026: και χρονιά, π.χ. #economy/unemployment/EL53/2013 ή #economy/unemployment/2013 (χωρίς περιοχή).
 function linkTarget() {
-  const [story, indicator, code] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const [story, indicator, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/");
   const out = { story };
   if (indicator && manifest.indicators.some((i) => i.id === indicator)) out.indicator = indicator;
-  if (code && /^EL[0-9A-Z]{2,3}$/.test(code)) {
-    const level = code.length === 4 ? "nuts2" : "nuts3";
-    const member = level === "nuts2" ? NUTS3.find((c) => c.startsWith(code)) : (NUTS3.includes(code) ? code : null);
+  for (const part of rest) {
+    if (/^\d{4}$/.test(part)) { out.year = +part; continue; }
+    if (!/^EL[0-9A-Z]{2,3}$/.test(part)) continue;
+    const level = part.length === 4 ? "nuts2" : "nuts3";
+    const member = level === "nuts2" ? NUTS3.find((c) => c.startsWith(part)) : (NUTS3.includes(part) ? part : null);
     if (member) Object.assign(out, { selected: member, level, preferredLevel: level });
   }
   return out;
+}
+
+// Το URL ακολουθεί ό,τι βλέπεις (θεματική/δείκτης/περιοχή/χρονιά), ώστε όποιο link μοιραστείς να ανοίγει ακριβώς εκεί.
+// replaceState: δεν γεμίζει το ιστορικό και δεν προκαλεί hashchange.
+function syncHash() {
+  if (!state.story || !state.indicator) return;
+  const parts = [state.story, state.indicator];
+  if (state.selected) parts.push(state.level === "nuts2" ? state.selected.slice(0, 4) : state.selected);
+  const years = metricYears();
+  if (state.year != null && state.year !== years[years.length - 1]) parts.push(state.year);
+  const hash = "#" + parts.join("/");
+  if (location.hash !== hash) {
+    try { history.replaceState(null, "", hash); } catch { /* σε κάποιες προβολές δεν επιτρέπεται */ }
+  }
+}
+
+// --- Αναζήτηση (Ctrl K) -----------------------------------------------------------
+// Ένα πεδίο για όλες τις περιοχές (13 περιφέρειες, 52 περιφερειακές ενότητες) και όλους τους ορατούς δείκτες.
+const plain = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ς/g, "σ");
+let palItems = [], palHits = [], palActive = 0, palReturn = null;
+
+function buildPalette() {
+  const storyOf = new Map();
+  for (const s of stories()) for (const id of s.indicators) if (!storyOf.has(id)) storyOf.set(id, s);
+  palItems = [
+    ...Object.entries(R.nuts2).map(([code, name]) => ({ kind: "region", code, name, note: "Περιφέρεια" })),
+    ...Object.entries(R.nuts3).map(([code, name]) => ({ kind: "region", code, name, note: `Π.Ε. · ${R.nuts2[code.slice(0, 4)] ?? ""}` })),
+    ...manifest.indicators.filter((i) => storyOf.has(i.id)).map((i) => ({
+      kind: "indicator", id: i.id, story: storyOf.get(i.id).id, name: i.title, alt: i.short, note: storyOf.get(i.id).title,
+    })),
+  ].map((it) => ({ ...it, key: plain(`${it.name} ${it.alt ?? ""} ${it.note}`) }));
+}
+
+function renderPalette() {
+  const q = plain($("palInput").value.trim());
+  const words = q.split(/\s+/).filter(Boolean);
+  const match = (it) => words.every((w) => it.key.includes(w));
+  const score = (it) => (plain(it.name).startsWith(words[0] ?? "") ? 0 : 1);
+  const hits = palItems.filter(match).sort((a, b) => score(a) - score(b));
+  const regions = hits.filter((h) => h.kind === "region").slice(0, q ? 6 : 4);
+  const inds = hits.filter((h) => h.kind === "indicator").slice(0, q ? 6 : 5);
+  palHits = [...regions, ...inds];
+  palActive = Math.min(palActive, Math.max(0, palHits.length - 1));
+  const list = $("palList");
+  list.innerHTML = "";
+  const group = (title, items, offset) => {
+    if (!items.length) return;
+    const g = document.createElement("li"); g.className = "grp"; g.setAttribute("role", "presentation"); g.textContent = title; list.append(g);
+    items.forEach((it, i) => {
+      const li = document.createElement("li");
+      li.id = `pal-${offset + i}`; li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", String(offset + i === palActive));
+      li.innerHTML = "<span></span><small></small>";
+      li.firstChild.textContent = it.name; li.lastChild.textContent = it.note;
+      li.addEventListener("click", () => choosePalette(offset + i));
+      li.addEventListener("pointermove", () => { if (palActive !== offset + i) { palActive = offset + i; markPalette(); } });
+      list.append(li);
+    });
+  };
+  group("Περιοχές", regions, 0);
+  group("Δείκτες", inds, regions.length);
+  if (!palHits.length) list.innerHTML = `<li class="empty" role="presentation">Δεν βρέθηκε τίποτα. Δοκίμασε όνομα νομού, περιφέρειας ή θέματος (π.χ. «ανεργία»).</li>`;
+  markPalette();
+}
+
+function markPalette() {
+  $("palList").querySelectorAll('[role="option"]').forEach((li) => li.setAttribute("aria-selected", String(li.id === `pal-${palActive}`)));
+  const active = $(`pal-${palActive}`);
+  if (active) { $("palInput").setAttribute("aria-activedescendant", active.id); active.scrollIntoView({ block: "nearest" }); }
+  else $("palInput").removeAttribute("aria-activedescendant");
+}
+
+function openPalette() {
+  if (!palItems.length) return;
+  palReturn = document.activeElement;
+  $("palette").hidden = false;
+  $("palInput").value = "";
+  palActive = 0;
+  renderPalette();
+  $("palInput").focus();
+}
+
+function closePalette() {
+  $("palette").hidden = true;
+  palReturn?.focus?.();
+}
+
+function pickRegion(code) {
+  const levels = Object.keys(ind.levels);
+  let level = code.length === 4 ? "nuts2" : "nuts3";
+  if (!levels.includes(level)) level = levels.includes("nuts2") ? "nuts2" : levels[0];
+  state.level = state.preferredLevel = level;
+  setPressed("level", level);
+  state.selected = code.length === 4 ? NUTS3.find((c) => c.startsWith(code)) : code;
+  render();
+}
+
+async function choosePalette(i) {
+  const it = palHits[i];
+  if (!it) return;
+  closePalette();
+  stop();
+  if (it.kind === "region") return pickRegion(it.code);
+  // Νέος δείκτης από την αναζήτηση: κρατάμε την περιοχή, ανοίγει στην πιο πρόσφατη χρονιά του.
+  const keep = { selected: state.selected };
+  if (it.story === state.story) await loadIndicator(it.id, keep);
+  else await openStory(it.story, { ...keep, indicator: it.id });
+}
+
+function bindPalette() {
+  buildPalette();
+  $("searchBtn").addEventListener("click", openPalette);
+  $("palClose").addEventListener("click", closePalette);
+  $("palette").addEventListener("pointerdown", (e) => { if (e.target === $("palette")) closePalette(); });
+  $("palInput").addEventListener("input", () => { palActive = 0; renderPalette(); });
+  $("palInput").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); palActive = Math.min(palActive + 1, palHits.length - 1); markPalette(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palActive = Math.max(palActive - 1, 0); markPalette(); }
+    else if (e.key === "Enter") { e.preventDefault(); choosePalette(palActive); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("palette").hidden ? openPalette() : closePalette(); }
+    else if (e.key === "/" && $("palette").hidden && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) { e.preventDefault(); openPalette(); }
+    else if (e.key === "Escape" && !$("palette").hidden) closePalette();
+    else if (e.key === "Tab" && !$("palette").hidden) { e.preventDefault(); $(e.target === $("palInput") ? "palClose" : "palInput").focus(); }
+  });
 }
 
 async function openStory(id, saved = {}) {
@@ -1718,8 +1963,9 @@ async function start(saved = {}) {
 
     // Δείκτες με hidden (π.χ. οι ετήσιες εκτιμήσεις πληθυσμού) δεν είναι επιλογές του χάρτη.
     renderStoryNav();
+    bindPalette();
     const link = linkTarget();
-    if (link.indicator || link.selected) saved = { ...saved, ...link };
+    if (link.indicator || link.selected || link.year) saved = { ...saved, ...link };
     Object.assign(state, {
       preferredMetric: saved.preferredMetric ?? saved.metric ?? "change",
       level: saved.level ?? state.level,
@@ -1732,7 +1978,7 @@ async function start(saved = {}) {
     await openStory(fromLink ?? fromSaved ?? list[0].id, saved);
     window.addEventListener("hashchange", () => {
       const t = linkTarget();
-      if (stories().some((s) => s.id === t.story) && (t.story !== state.story || t.indicator || t.selected)) {
+      if (stories().some((s) => s.id === t.story) && (t.story !== state.story || t.indicator || t.selected || t.year)) {
         if (t.level) { state.level = t.level; state.preferredLevel = t.level; setPressed("level", t.level); }
         openStory(t.story, t);
       }

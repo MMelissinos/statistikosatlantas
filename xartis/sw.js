@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xartis-atlanta-v7';
+const CACHE_NAME = 'xartis-atlanta-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
