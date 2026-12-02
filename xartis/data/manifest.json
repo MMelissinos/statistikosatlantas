@@ -863,6 +863,26 @@
         "sha256": "9e26f03a0476071a740712799a44956bbea35a52e18884a113f35d03fe9b9993",
         "retrieved": "2026-12-01T14:54:12+00:00"
       }
+    },
+    {
+      "id": "vocational_lykeio_share",
+      "title": "Μαθητές Λυκείου σε Επαγγελματικά Λύκεια (ΕΠΑΛ)",
+      "short": "Μαθητές σε ΕΠΑΛ (%)",
+      "kind": "ratio",
+      "hidden": false,
+      "file": "data/indicators/vocational_lykeio_share.json",
+      "years": [
+        2013,
+        2024
+      ],
+      "updatedAt": "2026-12-02T19:28:11+00:00",
+      "source": {
+        "org": "Eurostat",
+        "table": "educ_uoe_enra13 (ποσοστό μαθητών ανώτερης δευτεροβάθμιας εκπαίδευσης σε επαγγελματική εκπαίδευση ISCED 35 ανά περιφέρεια NUTS2)",
+        "page": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enra13/default/table",
+        "sha256": "ddb417acb63788ca07bff76eba4019a20ebae6f6b04c33db8f7d02c41820e94e",
+        "retrieved": "2026-12-02T19:28:11+00:00"
+      }
     }
   ],
   "checkedAt": "2026-12-01T14:56:09+00:00",
@@ -966,7 +986,8 @@
       "title": "Πόσοι σπούδασαν",
       "indicators": [
         "tertiary_census",
-        "tertiary_lfs"
+        "tertiary_lfs",
+        "vocational_lykeio_share"
       ]
     },
     {
