@@ -407,6 +407,12 @@ select {
 /* Πηγές */
 .notes { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 10px; color: var(--ink-2); font-size: var(--step--1); max-width: 46rem; }
 .notes h2 { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; color: var(--ink); }
+.notes { gap: 8px; }
+.notes-more summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+.notes-more summary::-webkit-details-marker { display: none; }
+.notes-more summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
+.notes-more[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.notes-body { display: grid; gap: 10px; padding-top: 6px; }
 .notes ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
 .notes a { color: inherit; }
 .notes .checked { display: inline-flex; align-items: center; gap: 6px; }
@@ -805,13 +811,18 @@ select {
   </div><!-- /.main -->
 
   <footer class="notes">
-    <h2>Πηγές και σημειώσεις</h2>
-    <p id="definition"></p>
-    <ul id="noteList"></ul>
+    <!-- 02/12/2026 (αίτημα χρήστη): χωρίς «κατεβατό». Ορατή μόνο η πηγή· ορισμός, σημειώσεις και μέθοδος ανοίγουν με πάτημα. -->
     <p id="sourceLine"></p>
-    <p class="checked" id="checkedLine"></p>
-    <p><a href="perioxes/">Όλες οι περιοχές σε αριθμούς</a>: μία σελίδα για κάθε περιφέρεια και περιφερειακή ενότητα, με όλους τους δείκτες.</p>
-    <p>Χάρτης: όρια NUTS 2021 της Eurostat (GISCO, μέσω Nuts2json). Προβολή: εγκάρσια Μερκατορική με κεντρικό μεσημβρινό 24° Α, όπως το ΕΓΣΑ87.</p>
+    <details class="notes-more">
+      <summary>Πηγές και σημειώσεις</summary>
+      <div class="notes-body">
+        <p id="definition"></p>
+        <ul id="noteList"></ul>
+        <p class="checked" id="checkedLine"></p>
+        <p>Χάρτης: όρια NUTS 2021 της Eurostat (GISCO, μέσω Nuts2json). Προβολή: εγκάρσια Μερκατορική με κεντρικό μεσημβρινό 24° Α, όπως το ΕΓΣΑ87.</p>
+      </div>
+    </details>
+    <p><a href="perioxes/">Όλες οι περιοχές σε αριθμούς</a></p>
   </footer>
 </div>
 
